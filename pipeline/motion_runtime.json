@@ -1,0 +1,24 @@
+{
+  "normal": {
+    "touch": {
+      "menuToggle": 44,
+      "langButton": 44,
+      "navLink": 47,
+      "guestLink": 53,
+      "heroBtn": 48,
+      "floatingWA": 50
+    },
+    "transicion": {
+      "btn": "0.14s, 0.14s, 0.14s, 0.14s",
+      "propiedadesBtn": "transform, background-color, border-color, box-shadow",
+      "amenity": "0.18s, 0.18s",
+      "wa": "0.14s"
+    },
+    "overflowX": false
+  },
+  "reducido": {
+    "propiedad": "background-color, color, border-color, opacity",
+    "duracion": "0.14s",
+    "scroll": "auto"
+  }
+}

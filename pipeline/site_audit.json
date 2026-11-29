@@ -1,0 +1,117 @@
+{
+  "https://www.tokyoplusbogota.com/": {
+    "url": "https://www.tokyoplusbogota.com/",
+    "status": 200,
+    "final_url": "https://www.tokyoplusbogota.com/",
+    "ms": 1377,
+    "bytes": 918078,
+    "lang": "es",
+    "title": "Edificio Tokyo Plus",
+    "h1": [
+      "Tokyo\nPlus\nBogot&aacute;"
+    ],
+    "hreflang": [
+      "x-default",
+      "en-us",
+      "es-co"
+    ],
+    "canonical": "https://www.tokyoplusbogota.com",
+    "schema_types": [
+      "WebSite"
+    ],
+    "description": "Experience Tokyo Plus, where luxury meets convenience in the heart of Bogotá. Enjoy your short-term stay at Bogota."
+  },
+  "https://www.tokyoplusbogota.com/en": {
+    "url": "https://www.tokyoplusbogota.com/en",
+    "status": 200,
+    "final_url": "https://www.tokyoplusbogota.com/en",
+    "ms": 432,
+    "bytes": 924232,
+    "lang": "en",
+    "title": "Edificio Tokyo Plus",
+    "h1": [
+      "Tokyo\nPlus\nBogot&aacute;"
+    ],
+    "hreflang": [
+      "x-default",
+      "en-us",
+      "es-co"
+    ],
+    "canonical": "https://www.tokyoplusbogota.com/en",
+    "schema_types": [],
+    "description": "Experience Tokyo Plus, where luxury meets convenience in the heart of Bogotá. Enjoy your short-term stay at Bogota."
+  },
+  "https://www.tokyoplusbogota.com/es": {
+    "url": "https://www.tokyoplusbogota.com/es",
+    "status": 200,
+    "final_url": "https://www.tokyoplusbogota.com/",
+    "ms": 638,
+    "bytes": 918078,
+    "lang": "es",
+    "title": "Edificio Tokyo Plus",
+    "h1": [
+      "Tokyo\nPlus\nBogot&aacute;"
+    ],
+    "hreflang": [
+      "x-default",
+      "en-us",
+      "es-co"
+    ],
+    "canonical": "https://www.tokyoplusbogota.com",
+    "schema_types": [
+      "WebSite"
+    ],
+    "description": "Experience Tokyo Plus, where luxury meets convenience in the heart of Bogotá. Enjoy your short-term stay at Bogota."
+  },
+  "https://www.tokyoplusbogota.com/en/properties": {
+    "url": "https://www.tokyoplusbogota.com/en/properties",
+    "status": 200,
+    "final_url": "https://www.tokyoplusbogota.com/en/properties",
+    "ms": 395,
+    "bytes": 828152,
+    "lang": "en",
+    "title": "Properties (List) | Tokyo Plus Bogota",
+    "h1": [
+      "Tokyo\nPlus\nBogot&aacute;",
+      "Apartamentos Tokyo Plus"
+    ],
+    "hreflang": [
+      "x-default",
+      "en-us",
+      "es-co"
+    ],
+    "canonical": "https://www.tokyoplusbogota.com/en/properties",
+    "schema_types": [],
+    "description": null
+  },
+  "sitemaps": {
+    "https://www.tokyoplusbogota.com/sitemap.xml": {
+      "status": 200,
+      "urls": 2,
+      "sample": [
+        "https://www.tokyoplusbogota.com/dynamic-properties_p_ff922ff4_828f_4ce0_a569_d2919a4e8497_0_5000-sitemap.xml",
+        "https://www.tokyoplusbogota.com/pages-sitemap.xml"
+      ]
+    },
+    "https://www.tokyoplusbogota.com/en_en-sitemap.xml": {
+      "status": 200,
+      "urls": 2,
+      "sample": [
+        "https://www.tokyoplusbogota.com/en_en-dynamic-properties_p_ff922ff4_828f_4ce0_a569_d2919a4e8497_0_5000-sitemap.xml",
+        "https://www.tokyoplusbogota.com/en_en-pages-sitemap.xml"
+      ]
+    },
+    "https://www.tokyoplusbogota.com/pages-sitemap.xml": {
+      "status": 200,
+      "urls": 15,
+      "sample": [
+        "https://www.tokyoplusbogota.com",
+        "https://www.tokyoplusbogota.com/lava-y-seca",
+        "https://www.tokyoplusbogota.com/instructivos",
+        "https://www.tokyoplusbogota.com/properties",
+        "https://www.tokyoplusbogota.com/areapropietarios"
+      ]
+    }
+  },
+  "robots": "User-agent: *\nAllow: /\nDisallow: *?lightbox=\n\n# Optimization for Google Ads Bot\nUser-agent: AdsBot-Google-Mobile\nUser-agent: AdsBot-Google\nDisallow: /_partials*\nDisallow: /pro-gallery-webapp/v1/galleries/*\n\n# Block PetalBot\nUser-agent: PetalBot\nDisallow: /\n\n# Crawl delay for overly enthusiastic bots\nUser-agent: dotbot\nCrawl-delay: 10\nUser-agent: AhrefsBot\nCrawl-delay: 10\n\nSitemap: https://www.toky"
+}

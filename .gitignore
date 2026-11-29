@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+*.zip
+*.xlsx
+*.log
+*.err
+*.bak
+pipeline/capturas/
+~$*
+.DS_Store

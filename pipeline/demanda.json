@@ -1,0 +1,198 @@
+{
+  "apartamentos pequeños en Bogotá": {
+    "prefijo": "apartamentos pequeños en",
+    "demanda": false,
+    "sugerencias": [
+      "apartamentos pequeños en arriendo bogotá economicos",
+      "apartamentos pequeños en arriendo suba baratos",
+      "apartamentos pequeños en arriendo en el 20 de julio",
+      "apartamentos pequeños en arriendo bosque popular",
+      "apartamentos pequeños en arriendo en barrios unidos bogotá",
+      "apartamentos pequeños en arriendo en prado veraniego",
+      "apartamentos pequeños en arriendo en la granja",
+      "apartamentos pequeños en arriendo la clarita",
+      "apartamentos pequeños en arriendo en suba",
+      "apartamentos pequeños en arriendo girardot"
+    ]
+  },
+  "apartamentos pequeños norte de Bogotá": {
+    "prefijo": "apartamentos pequeños norte de",
+    "demanda": false,
+    "sugerencias": [
+      "permuta de apartamentos pequeños en el norte de bogotá"
+    ]
+  },
+  "apartamentos amoblados en Bogotá": {
+    "prefijo": "apartamentos amoblados en",
+    "demanda": true,
+    "sugerencias": [
+      "apartamentos amoblados en arriendo bogota",
+      "apartamentos amoblados en bogota",
+      "apartamentos amoblados en arriendo",
+      "apartamentos amoblados en medellin",
+      "apartamentos amoblados en cali",
+      "apartamentos amoblados en barranquilla",
+      "apartamentos amoblados en pereira",
+      "apartamentos amoblados en cartagena",
+      "apartamentos amoblados en bucaramanga",
+      "apartamentos amoblados en bucaramanga por meses"
+    ]
+  },
+  "alojamiento en el norte de Bogotá": {
+    "prefijo": "alojamiento en el norte de",
+    "demanda": false,
+    "sugerencias": [
+      "alojamiento en el norte de españa",
+      "alojamiento en el norte de tenerife",
+      "alojamiento en el norte de portugal",
+      "alojamiento en el norte de gran canaria",
+      "alojamiento en el norte de cerdeña",
+      "alojamiento en el norte de caceres",
+      "alojamiento barato en el norte de españa",
+      "alojamiento rural en el norte de españa",
+      "trabajo con alojamiento en el norte de españa",
+      "alojamiento en sierra norte de sevilla"
+    ]
+  },
+  "apartamentos para estadías cortas en Bogotá": {
+    "prefijo": "apartamentos para estadías cortas en",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "alquiler temporal de apartamentos en Bogotá": {
+    "prefijo": "alquiler temporal de apartamentos en",
+    "demanda": false,
+    "sugerencias": [
+      "alquiler temporal de apartamentos en madrid",
+      "apartamentos de alquiler temporal en barcelona",
+      "apartamentos de alquiler temporal en cambrils"
+    ]
+  },
+  "apartamentos de corta estancia en Bogotá": {
+    "prefijo": "apartamentos de corta estancia en",
+    "demanda": false,
+    "sugerencias": [
+      "apartamentos de corta estancia en madrid",
+      "apartamentos de corta estancia en barcelona"
+    ]
+  },
+  "alojamiento cerca de la Autopista Norte Bogotá": {
+    "prefijo": "alojamiento cerca de la Autopista Norte",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "apartamentos cerca de la calle 104 Bogotá": {
+    "prefijo": "apartamentos cerca de la calle 104",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "apartamentos Autopista Norte con calle 104": {
+    "prefijo": "apartamentos Autopista Norte con calle",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "apartamentos edificio Tokio Bogotá": {
+    "prefijo": "apartamentos edificio Tokio",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "alojamiento edificio Tokio Bogotá": {
+    "prefijo": "alojamiento edificio Tokio",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "apartamentos en arriendo temporal norte Bogotá": {
+    "prefijo": "apartamentos en arriendo temporal norte",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "alojamiento para una persona en Bogotá": {
+    "prefijo": "alojamiento para una persona en",
+    "demanda": false,
+    "sugerencias": [
+      "alojamiento en madrid para una persona"
+    ]
+  },
+  "apartamentos compactos en Bogotá": {
+    "prefijo": "apartamentos compactos en",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "alojamientos compactos norte Bogotá": {
+    "prefijo": "alojamientos compactos norte",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "apartamentos para viajeros en Bogotá": {
+    "prefijo": "apartamentos para viajeros en",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "alojamiento temporal para viajeros Bogotá": {
+    "prefijo": "alojamiento temporal para viajeros",
+    "demanda": false,
+    "sugerencias": [
+      "lugar relacionado con el alojamiento temporal para viajeros"
+    ]
+  },
+  "apartamentos para visitas cortas Bogotá": {
+    "prefijo": "apartamentos para visitas cortas",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "alojamiento urbano norte de Bogotá": {
+    "prefijo": "alojamiento urbano norte de",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "apartamentos pequeños cerca de la calle 100 Bogotá": {
+    "prefijo": "apartamentos pequeños cerca de la calle 100",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "alojamiento cerca de la calle 104 y Autopista Norte": {
+    "prefijo": "alojamiento cerca de la calle 104 y Autopista",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "estadías temporales Autopista Norte Bogotá": {
+    "prefijo": "estadías temporales Autopista Norte",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "apartamentos turísticos pequeños en Bogotá": {
+    "prefijo": "apartamentos turísticos pequeños en",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "alojamiento para estancias de pocos días Bogotá": {
+    "prefijo": "alojamiento para estancias de pocos días",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "apartamentos para estancias semanales Bogotá": {
+    "prefijo": "apartamentos para estancias semanales",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "alojamiento cerca del sector calle 104 Bogotá": {
+    "prefijo": "alojamiento cerca del sector calle 104",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "apartamentos en edificio Tokio Autopista Norte": {
+    "prefijo": "apartamentos en edificio Tokio Autopista",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "apartamentos pequeños para hospedaje en Bogotá": {
+    "prefijo": "apartamentos pequeños para hospedaje en",
+    "demanda": false,
+    "sugerencias": []
+  },
+  "alojamiento de corta duración norte Bogotá": {
+    "prefijo": "alojamiento de corta duración norte",
+    "demanda": false,
+    "sugerencias": []
+  }
+}
