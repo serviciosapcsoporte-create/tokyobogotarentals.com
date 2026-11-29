@@ -1,36 +1,28 @@
-# Tokyo Plus Bogotá — tokyobogotarentals.com
+# Tokyo Plus Bogotá — web pública
 
-Sitio web y pipeline SEO del cliente **Tokyo Plus Bogotá** (apartamentos amoblados en Chicó Norte).
+Sitio web de **Tokyo Plus Bogotá**, apartamentos amoblados en Chicó Norte.
+
+## Ver el sitio
+
+https://serviciosapcsoporte-create.github.io/tokyobogotarentals.com/
+
+> Enlace de pruebas mientras el dominio definitivo se confirma. **No se ha configurado dominio personalizado**
+> en GitHub Pages.
 
 ## Estructura
 
-- `tokyo-plus-site/` — landing principal (`/`) + 9 subpáginas operativas + 6 landings SEO.
-  Stack: React 19 + Vite 6 + TypeScript + CSS propio (sin dependencias de animación).
-- `pipeline/` — scripts, auditorías e informes del análisis de keywords y rendimiento.
-
-## Rutas publicadas
-
-`/` · `/apartamentos/` · `/co-working/` · `/desayunos/` · `/instructivos/` · `/transporte/` ·
-`/aseos/` · `/lava-y-seca/` · `/politicas/` · `/propietarios/` · 6 landings por keyword (ver `sitemap.xml`).
+- `docs/` — sitio construido y listo para GitHub Pages (home + 15 rutas, CSS, fuentes e imágenes).
+- `tokyo-plus-site/` — código fuente (React + Vite + TypeScript + CSS propio).
 
 ## Desarrollo
 
 ```powershell
 cd tokyo-plus-site
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # genera dist/
+npm run dev
+npm run build   # genera dist/; copiar a docs/ para publicar
 ```
 
-Las subpáginas son HTML estático en `public/<ruta>/index.html` y usan `public/css/site.css`.
-Regenerarlas con los scripts de `pipeline/`: `12_generar_landings.py` y `14_generar_subpaginas.py`.
+## Nota
 
-## SEO
-
-Canonical, Open Graph, JSON-LD (`ApartmentComplex`, `ItemList`/`Apartment`, `WebSite`, `WebPage`, `FAQPage`),
-`robots.txt`, `sitemap.xml` (16 URLs) y `llms.txt` apuntan a `https://tokyobogotarentals.com/`.
-
-## Privacidad
-
-Repositorio público: no contiene tokens, credenciales, ZIPs de fotografías del cliente ni Excel con
-estrategia comercial. Las fuentes de datos sensibles quedan fuera del repo.
+Este repo contiene únicamente la web. No incluye credenciales, Excel ni informes internos de keywords.

@@ -1,0 +1,64 @@
+# Tokyo Plus Bogotá
+
+> Apartamentos amoblados y apartahotel boutique en Chicó Norte, Bogotá. Estadías por días o por meses con cocina equipada, coworking, gimnasio, terraza y asistencia 24/7. Diseño inspirado en la serenidad japonesa.
+
+## Datos principales
+
+- Dominio oficial: https://tokyobogotarentals.com
+- Canonical: https://tokyobogotarentals.com/
+- Ubicación: Chicó Norte, Bogotá D.C., Colombia
+- WhatsApp / teléfono: +57 302 223 1908
+- Idiomas: español (por defecto) e inglés
+- Tipo de negocio: alojamiento turístico y apartamentos de estadía media (ApartmentComplex / LocalBusiness)
+
+## Servicios y amenidades
+
+- Apartamentos amoblados por días y por meses
+- Cocina equipada y Wi-Fi de alta velocidad
+- Salas de co-working y gimnasio 24/7
+- Terraza panorámica y parqueadero privado
+- Seguridad y asistencia 24/7
+- Guías locales del huésped: instructivos de lavadora y estufa de inducción, desayunos, transporte, servicio de aseo, lava y seca, parqueadero
+- Soluciones corporativas y área de propietarios
+
+## Keywords objetivo (investigación APC-008)
+
+- apartamentos amoblados en Bogotá (keyword principal, ~1.900 búsquedas/mes estimadas)
+- apartahotel Bogotá, hotel boutique Bogotá
+- apartamentos por días Bogotá, apartamentos turísticos Bogotá
+- apartamentos amoblados Bogotá norte, apartamentos Chicó Norte
+- guías locales: cómo usar la lavadora, estufa de inducción, traslados al aeropuerto El Dorado
+
+## Subpáginas operativas
+
+- /apartamentos/ — catálogo y reserva directa
+- /co-working/ — salas de trabajo y juntas
+- /desayunos/ — opciones y horarios
+- /instructivos/ — lavadora y estufa de inducción
+- /transporte/ — traslados y movilidad en Chicó Norte
+- /aseos/ — limpieza y reposición
+- /lava-y-seca/ — lavandería
+- /politicas/ — políticas de estadía, datos y términos
+- /propietarios/ — gestión patrimonial y estadías corporativas
+
+## Landings por keyword (ES)
+
+- /apartahotel-bogota/ — apartahotel en Bogotá
+- /hotel-boutique-bogota/ — hotel boutique en Bogotá
+- /apartamentos-por-dias-bogota/ — apartamentos por días
+- /apartamentos-turisticos-bogota/ — apartamentos turísticos
+- /apartamentos-amoblados-bogota-por-meses/ — estadías por meses
+- /apartamentos-chico-norte/ — apartamentos en Chicó Norte
+
+## Notas de precisión
+
+- No es una empresa de seguridad ni de vigilancia; es alojamiento y automatización de la estadía.
+- No se publican testimonios, calificaciones ni metros cuadrados sin fuente verificable y autorización del cliente.
+- Los precios y tarifas se consultan por WhatsApp; no se inventan en el sitio.
+- WhatsApp y Airbnb son los únicos enlaces externos; todos los demás son internos.
+
+## Recursos
+
+- [Sitemap](https://tokyobogotarentals.com/sitemap.xml)
+- [Robots](https://tokyobogotarentals.com/robots.txt)
+- Imagen principal: https://tokyobogotarentals.com/images/hero/hero-panoramico-tokyo-plus-chico-norte-21-1920x1080.webp

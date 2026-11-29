@@ -1,0 +1,798 @@
+{
+  "total": 61,
+  "imagenes": [
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/10.jpg",
+      "web": "/images/amenities/coworking/coworking-espacio-colaborativo-sillon.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 64780
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/19.jpg",
+      "web": "/images/amenities/coworking/coworking-puesto-trabajo-y-sillas.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 53036
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/22.jpg",
+      "web": "/images/amenities/coworking/coworking-sala-colaborativa-sillas-naranjas.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 48874
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/23.jpg",
+      "web": "/images/amenities/coworking/coworking-sala-juntas-mesa-blanca.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 46016
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/12.jpg",
+      "web": "/images/amenities/coworking/coworking-sala-juntas-pizarra.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 35290
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/11.jpg",
+      "web": "/images/amenities/coworking/coworking-sala-reunion-con-cocina.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 107088
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/8.jpg",
+      "web": "/images/amenities/coworking/coworking-sala-reunion-madera-tokyo-plus.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 79622
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/7.jpg",
+      "web": "/images/amenities/gym/gimnasio-24-7-cintas-y-pesas-tokyo-plus.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 136918
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/13.jpg",
+      "web": "/images/amenities/gym/gimnasio-cintas-vista-terraza-tokyo-plus.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 145600
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/17.jpg",
+      "web": "/images/amenities/gym/gimnasio-equipamiento-pesas-tokyo-plus.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 145164
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/15.jpg",
+      "web": "/images/amenities/gym/gimnasio-muros-deportivos-tokyo-plus.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 105814
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/27.jpg",
+      "web": "/images/amenities/recepcion/lobby-recepcion-luz-natural.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 76280
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/26.jpg",
+      "web": "/images/amenities/recepcion/lobby-tokyo-plus-diseno-japandi.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 84322
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/25.jpg",
+      "web": "/images/amenities/recepcion/recepcion-pared-decorativa-escritorio.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 52446
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/16.jpg",
+      "web": "/images/amenities/recepcion/recepcion-sala-estar-sillon-azul.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 51306
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/24.jpg",
+      "web": "/images/amenities/recepcion/recepcion-tokyo-plus-sillon-azul.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 94950
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/6.jpg",
+      "web": "/images/amenities/terraza/terraza-detalle-arquitectura-roja.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 142580
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/4.jpg",
+      "web": "/images/amenities/terraza/terraza-mobiliario-urbano-tokyo-plus.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 166276
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/18.jpg",
+      "web": "/images/amenities/terraza/terraza-muebles-colores-vista-bogota.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 65376
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/1.jpg",
+      "web": "/images/amenities/terraza/terraza-panoramica-acceso-tokyo-plus.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 158576
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/2.jpg",
+      "web": "/images/amenities/terraza/terraza-panoramica-vista-ciudad-bogota.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 144120
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/5.jpg",
+      "web": "/images/amenities/terraza/terraza-pasarela-y-vista-bogota.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 153222
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/3.jpg",
+      "web": "/images/amenities/terraza/terraza-puertas-rojas-edificio-tokyo-plus.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 152462
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/46.jpg",
+      "web": "/images/apartamentos/apartamento-bano-banera-y-lavamanos.webp",
+      "original_px": [
+        1024,
+        1536
+      ],
+      "web_px": [
+        1024,
+        1536
+      ],
+      "bytes": 63248
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/58.jpg",
+      "web": "/images/apartamentos/apartamento-bano-banera-y-toallas.webp",
+      "original_px": [
+        1024,
+        1536
+      ],
+      "web_px": [
+        1024,
+        1536
+      ],
+      "bytes": 70248
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/30.jpg",
+      "web": "/images/apartamentos/apartamento-bano-ducha-amoblado-bogota.webp",
+      "original_px": [
+        1024,
+        1536
+      ],
+      "web_px": [
+        1024,
+        1536
+      ],
+      "bytes": 63248
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/39.jpg",
+      "web": "/images/apartamentos/apartamento-bano-lavamanos-y-espejo.webp",
+      "original_px": [
+        1024,
+        1536
+      ],
+      "web_px": [
+        1024,
+        1536
+      ],
+      "bytes": 46496
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/50.jpg",
+      "web": "/images/apartamentos/apartamento-bano-moderno-ducha.webp",
+      "original_px": [
+        1024,
+        1536
+      ],
+      "web_px": [
+        1024,
+        1536
+      ],
+      "bytes": 46496
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/49.jpg",
+      "web": "/images/apartamentos/apartamento-cocina-barra-y-electrodomesticos.webp",
+      "original_px": [
+        1536,
+        1024
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 76350
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/29.jpg",
+      "web": "/images/apartamentos/apartamento-cocina-equipada-bano-completo-bogota.webp",
+      "original_px": [
+        5976,
+        3984
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 60610
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/31.jpg",
+      "web": "/images/apartamentos/apartamento-cocina-estanteria-electrodomesticos.webp",
+      "original_px": [
+        3982,
+        5973
+      ],
+      "web_px": [
+        1200,
+        1800
+      ],
+      "bytes": 104008
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/57.jpg",
+      "web": "/images/apartamentos/apartamento-cocina-lavadora-y-refrigerador.webp",
+      "original_px": [
+        1448,
+        1086
+      ],
+      "web_px": [
+        1200,
+        900
+      ],
+      "bytes": 54144
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/36.jpg",
+      "web": "/images/apartamentos/apartamento-cocina-lavaplatos-negra.webp",
+      "original_px": [
+        1536,
+        1024
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 76350
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/33.jpg",
+      "web": "/images/apartamentos/apartamento-cocina-moderna-grifo-negro.webp",
+      "original_px": [
+        5976,
+        3984
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 56876
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/44.jpg",
+      "web": "/images/apartamentos/apartamento-cocina-y-comedor-integrados.webp",
+      "original_px": [
+        1536,
+        1024
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 67974
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/48.jpg",
+      "web": "/images/apartamentos/apartamento-cocina-y-zona-de-estar.webp",
+      "original_px": [
+        1536,
+        1024
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 72106
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/41.jpg",
+      "web": "/images/apartamentos/apartamento-comedor-abierto-a-cocina.webp",
+      "original_px": [
+        1024,
+        1536
+      ],
+      "web_px": [
+        1024,
+        1536
+      ],
+      "bytes": 90128
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/32.jpg",
+      "web": "/images/apartamentos/apartamento-comedor-mesa-dos-sillas-bogota.webp",
+      "original_px": [
+        1024,
+        1536
+      ],
+      "web_px": [
+        1024,
+        1536
+      ],
+      "bytes": 98014
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/47.jpg",
+      "web": "/images/apartamentos/apartamento-comedor-mesa-redonda.webp",
+      "original_px": [
+        1024,
+        1536
+      ],
+      "web_px": [
+        1024,
+        1536
+      ],
+      "bytes": 98014
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/34.jpg",
+      "web": "/images/apartamentos/apartamento-comedor-mesa-y-sillas.webp",
+      "original_px": [
+        1536,
+        1024
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 72106
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/53.jpg",
+      "web": "/images/apartamentos/apartamento-comedor-para-dos-personas.webp",
+      "original_px": [
+        1024,
+        1536
+      ],
+      "web_px": [
+        1024,
+        1536
+      ],
+      "bytes": 90128
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/35.jpg",
+      "web": "/images/apartamentos/apartamento-dormitorio-cama-y-escritorio.webp",
+      "original_px": [
+        1536,
+        1024
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 82224
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/54.jpg",
+      "web": "/images/apartamentos/apartamento-dormitorio-con-comedor-amoblado.webp",
+      "original_px": [
+        1536,
+        1024
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 64758
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/42.jpg",
+      "web": "/images/apartamentos/apartamento-dormitorio-con-vista-a-comedor.webp",
+      "original_px": [
+        1536,
+        1024
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 64758
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/51.jpg",
+      "web": "/images/apartamentos/apartamento-dormitorio-ventanal-ciudad.webp",
+      "original_px": [
+        1536,
+        1024
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 82224
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/59.jpg",
+      "web": "/images/apartamentos/apartamento-dormitorio-ventanales-amplios.webp",
+      "original_px": [
+        1536,
+        1024
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 74550
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/56.jpg",
+      "web": "/images/apartamentos/apartamento-estudio-cocina-y-comedor.webp",
+      "original_px": [
+        1536,
+        1024
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 67974
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/60.jpg",
+      "web": "/images/apartamentos/apartamento-estudio-pared-verde-y-cama.webp",
+      "original_px": [
+        1536,
+        1025
+      ],
+      "web_px": [
+        1200,
+        801
+      ],
+      "bytes": 65464
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/43.jpg",
+      "web": "/images/apartamentos/apartamento-pasillo-y-puertas-interiores.webp",
+      "original_px": [
+        1024,
+        1536
+      ],
+      "web_px": [
+        1024,
+        1536
+      ],
+      "bytes": 52812
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/52.jpg",
+      "web": "/images/apartamentos/apartamento-puerta-corrediza-interior.webp",
+      "original_px": [
+        1024,
+        1536
+      ],
+      "web_px": [
+        1024,
+        1536
+      ],
+      "bytes": 72648
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/37.jpg",
+      "web": "/images/apartamentos/apartamento-puerta-entrada-minimalista.webp",
+      "original_px": [
+        1024,
+        1536
+      ],
+      "web_px": [
+        1024,
+        1536
+      ],
+      "bytes": 72648
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/55.jpg",
+      "web": "/images/apartamentos/apartamento-puertas-interiores-detalle.webp",
+      "original_px": [
+        1024,
+        1536
+      ],
+      "web_px": [
+        1024,
+        1536
+      ],
+      "bytes": 52812
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/45.jpg",
+      "web": "/images/apartamentos/apartamento-refrigerador-y-cocina-equipada.webp",
+      "original_px": [
+        1448,
+        1086
+      ],
+      "web_px": [
+        1200,
+        900
+      ],
+      "bytes": 54144
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/40.jpg",
+      "web": "/images/apartamentos/apartamento-sala-dormitorio-luz-natural.webp",
+      "original_px": [
+        1536,
+        1024
+      ],
+      "web_px": [
+        1200,
+        800
+      ],
+      "bytes": 84506
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/21.jpg",
+      "web": "/images/entorno/vista-bogota-norte-desde-terraza-tokyo-plus.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1400,
+        933
+      ],
+      "bytes": 96348
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/20.jpg",
+      "web": "/images/entorno/vista-urbana-chico-norte-desde-terraza.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1400,
+        933
+      ],
+      "bytes": 95744
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Habitacion/28.jpg",
+      "web": "/images/hero/hero-apartamento-amoblado-diseno-japones.webp",
+      "original_px": [
+        5979,
+        3986
+      ],
+      "web_px": [
+        1920,
+        1280
+      ],
+      "bytes": 156728
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/14.jpg",
+      "web": "/images/hero/hero-panoramico-tokyo-plus-chico-norte-1920x1080.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1920,
+        1080
+      ],
+      "bytes": 186090
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/20.jpg",
+      "web": "/images/hero/hero-panoramico-tokyo-plus-chico-norte-20-1920x1080.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1920,
+        1080
+      ],
+      "bytes": 152358
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/21.jpg",
+      "web": "/images/hero/hero-panoramico-tokyo-plus-chico-norte-21-1920x1080.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1920,
+        1080
+      ],
+      "bytes": 151252
+    },
+    {
+      "origen": "Entrega Final TOKYO_02/Areas comunes/14.jpg",
+      "web": "/images/hero/hero-terraza-panoramica-tokyo-plus-chico-norte.webp",
+      "original_px": [
+        2000,
+        1333
+      ],
+      "web_px": [
+        1920,
+        1280
+      ],
+      "bytes": 190030
+    }
+  ]
+}
