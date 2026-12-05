@@ -3,6 +3,7 @@ import {
   SITE,
   apartments,
   amenities,
+  bookingWaLink,
   copy,
   landings,
   waLink,
@@ -23,9 +24,17 @@ export default function App() {
   const [locale, setLocale] = useState<Locale>("es");
   const [menuOpen, setMenuOpen] = useState(false);
   const [guidesOpen, setGuidesOpen] = useState(false);
+  const [arrival, setArrival] = useState("");
+  const [departure, setDeparture] = useState("");
+  const [guests, setGuests] = useState("2");
   const c = copy[locale];
   const isEs = locale === "es";
   const tx = (es: string, en: string) => (isEs ? es : en);
+  const hasValidDates = Boolean(arrival && departure && departure > arrival);
+  const guestLabel = c.guestOptions[Number(guests) - 1] ?? c.guestOptions[1];
+  const bookingWhatsappHref = bookingWaLink(
+    hasValidDates ? c.bookingMessage(arrival, departure, guestLabel) : c.bookingWaMessage,
+  );
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -43,17 +52,14 @@ export default function App() {
 
   function submitInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const arrival = String(data.get("arrival"));
-    const departure = String(data.get("departure"));
-    if (departure <= arrival) {
+    if (arrival && departure && departure <= arrival) {
       const input = event.currentTarget.elements.namedItem("departure") as HTMLInputElement;
       input.setCustomValidity(c.dateError);
       input.reportValidity();
       return;
     }
-    const guestLabel = c.guestOptions[Number(data.get("guests")) - 1] ?? c.guestOptions[1];
-    window.open(waLink(c.bookingMessage(arrival, departure, guestLabel)), "_blank", "noopener,noreferrer");
+    // Hospitri recibe fechas y huéspedes por POST, no por URL: se abre la ficha limpia.
+    window.open(SITE.hospitri, "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -108,7 +114,14 @@ export default function App() {
               onClick={() => setLocale("en")}
             >EN</button>
           </label>
-          <a className="btn btn-primary btn-sm" href="#disponibilidad">{c.reserve}</a>
+          <a
+            className="btn btn-primary btn-sm"
+            href={SITE.hospitri}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {c.reserve}
+          </a>
           <button
             className="menu-toggle"
             type="button"
@@ -145,7 +158,14 @@ export default function App() {
               <h1 id="hero-title" className="hero-title">{c.heroTitle}</h1>
               <p className="hero-lead">{c.heroLead}</p>
               <div className="hero-actions">
-                <a className="btn btn-primary" href="#disponibilidad">{c.heroPrimary}</a>
+                <a
+                  className="btn btn-primary"
+                  href={SITE.hospitri}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {c.heroPrimary}
+                </a>
                 <a className="btn btn-quiet" href="#apartamentos">{c.heroSecondary} <span aria-hidden="true">↗</span></a>
               </div>
               <p className="hero-note">{c.heroNote}</p>
@@ -155,22 +175,55 @@ export default function App() {
 
         <section className="booking-wrap" id="disponibilidad" aria-label={c.bookingTitle}>
           <form className="booking-panel" onSubmit={submitInquiry}>
-            <p className="booking-heading">{c.bookingTitle}</p>
+            <p className="booking-heading">
+              {c.bookingTitle}
+              <span className="booking-price">{c.bookingPrice}</span>
+            </p>
             <label className="booking-field">
               <small>{c.checkIn}</small>
-              <input aria-label={c.checkIn} type="date" name="arrival" required />
+              <input
+                aria-label={c.checkIn}
+                type="date"
+                name="arrival"
+                value={arrival}
+                onChange={(e) => setArrival(e.currentTarget.value)}
+              />
             </label>
             <label className="booking-field">
               <small>{c.checkOut}</small>
-              <input aria-label={c.checkOut} type="date" name="departure" required onChange={(e) => e.currentTarget.setCustomValidity("")} />
+              <input
+                aria-label={c.checkOut}
+                type="date"
+                name="departure"
+                value={departure}
+                onChange={(e) => {
+                  e.currentTarget.setCustomValidity("");
+                  setDeparture(e.currentTarget.value);
+                }}
+              />
             </label>
             <label className="booking-field">
               <small>{c.guests}</small>
-              <select aria-label={c.guests} name="guests" defaultValue="2">
+              <select
+                aria-label={c.guests}
+                name="guests"
+                value={guests}
+                onChange={(e) => setGuests(e.currentTarget.value)}
+              >
                 {c.guestOptions.map((option, i) => <option value={i + 1} key={option}>{option}</option>)}
               </select>
             </label>
-            <button type="submit" className="btn btn-primary btn-submit">{c.heroPrimary}</button>
+            <div className="booking-actions">
+              <button type="submit" className="btn btn-primary btn-submit">{c.heroPrimary}</button>
+              <a
+                className="btn btn-quiet btn-submit"
+                href={bookingWhatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {c.bookingWaCta} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
             <p className="booking-note">{c.bookingNote}</p>
           </form>
         </section>

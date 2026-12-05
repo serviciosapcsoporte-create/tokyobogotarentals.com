@@ -13,6 +13,11 @@
 export const SITE = {
   domain: "https://tokyobogotarentals.com",
   whatsapp: "573022231908",
+  /** Canal de reservas: WhatsApp internacional indicado por el cliente. */
+  bookingWhatsapp: "17874343424",
+  /** Motor de reservas del apartamento (Hospitri). Parámetros de fecha no se aceptan por URL: el motor los recibe por POST. */
+  hospitri:
+    "https://booking.hospitri.com/vacation/apartment-bogota-modern-studio-central-area-gym-north-chico-802566.html",
   airbnb: "https://www.airbnb.com/wishlists/v/1448605223?",
   legacy: "https://www.tokyoplusbogota.com",
 } as const;
@@ -21,6 +26,10 @@ export type Locale = "es" | "en";
 
 export const waLink = (message: string) =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
+
+/** WhatsApp exclusivo de reservas (número internacional del cliente). */
+export const bookingWaLink = (message: string) =>
+  `https://wa.me/${SITE.bookingWhatsapp}?text=${encodeURIComponent(message)}`;
 
 export const apartments = [
   {
@@ -345,14 +354,18 @@ export const copy = {
     heroSecondary: "Explorar apartamentos",
     heroCaption: "Tokyo Plus · Chicó Norte, Bogotá",
     bookingTitle: "Consulta tu estadía",
+    bookingPrice: "Desde US$ 30 / noche",
     checkIn: "Llegada",
     checkOut: "Salida",
     guests: "Huéspedes",
     guestOptions: ["1 huésped", "2 huéspedes", "3 huéspedes", "4 huéspedes"],
-    bookingNote: "Te respondemos por WhatsApp con las opciones disponibles para tus fechas.",
+    bookingNote: "La reserva se confirma en Hospitri. Si prefieres hablar con nosotros, escríbenos por WhatsApp.",
+    bookingWaCta: "Reservar por WhatsApp",
+    bookingWaMessage:
+      "Hola, quiero reservar un estudio amoblado en Tokyo Plus, Chicó (Bogotá). ¿Me ayudan con la disponibilidad?",
     dateError: "La salida debe ser posterior a la llegada.",
     bookingMessage: (arrival: string, departure: string, guests: string) =>
-      `Hola, quiero consultar disponibilidad en Tokyo Plus Bogotá. Llegada: ${arrival}. Salida: ${departure}. Huéspedes: ${guests}.`,
+      `Hola, quiero reservar en Tokyo Plus, Chicó (Bogotá). Llegada: ${arrival}. Salida: ${departure}. Huéspedes: ${guests}.`,
 
     proofEyebrow: "UNA ESTADÍA PENSADA PARA VIVIRLA",
     proofTitle: "Todo lo que necesitas, sin hacer ruido.",
@@ -476,14 +489,18 @@ export const copy = {
     heroSecondary: "Explore apartments",
     heroCaption: "Tokyo Plus · Chicó Norte, Bogotá",
     bookingTitle: "Plan your stay",
+    bookingPrice: "From US$ 30 / night",
     checkIn: "Check-in",
     checkOut: "Check-out",
     guests: "Guests",
     guestOptions: ["1 guest", "2 guests", "3 guests", "4 guests"],
-    bookingNote: "We’ll reply on WhatsApp with the options available for your dates.",
+    bookingNote: "Bookings are confirmed on Hospitri. If you prefer to talk to us, message us on WhatsApp.",
+    bookingWaCta: "Book on WhatsApp",
+    bookingWaMessage:
+      "Hi, I'd like to book a furnished studio at Tokyo Plus, Chicó (Bogotá). Could you help me with availability?",
     dateError: "Check-out must be after check-in.",
     bookingMessage: (arrival: string, departure: string, guests: string) =>
-      `Hello, I'd like to check availability at Tokyo Plus Bogotá. Check-in: ${arrival}. Check-out: ${departure}. Guests: ${guests}.`,
+      `Hi, I'd like to book at Tokyo Plus, Chicó (Bogotá). Check-in: ${arrival}. Check-out: ${departure}. Guests: ${guests}.`,
 
     proofEyebrow: "A STAY MADE TO BE LIVED IN",
     proofTitle: "Everything you need, quietly.",
