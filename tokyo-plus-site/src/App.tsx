@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import {
   SITE,
   apartments,
@@ -20,6 +20,80 @@ function setMeta(selector: string, content: string, attr: "name" | "property" = 
   if (el) el.content = content;
 }
 
+type FactBlock = { id: string; label: string; items: readonly string[] };
+
+function FactTabs({
+  blocks,
+  eyebrow,
+  title,
+}: {
+  blocks: readonly FactBlock[];
+  eyebrow: string;
+  title: string;
+}) {
+  const [active, setActive] = useState(0);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    const last = blocks.length - 1;
+    let next: number | null = null;
+    if (event.key === "ArrowRight") next = active === last ? 0 : active + 1;
+    else if (event.key === "ArrowLeft") next = active === 0 ? last : active - 1;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = last;
+    if (next === null) return;
+    event.preventDefault();
+    setActive(next);
+    tabRefs.current[next]?.focus();
+  }
+
+  return (
+    <section className="section section-facts" id="ficha" aria-labelledby="facts-title">
+      <div className="section-heading">
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 id="facts-title">{title}</h2>
+      </div>
+      <div className="facts-tabs" role="tablist" aria-label={title} onKeyDown={onKeyDown}>
+        {blocks.map((block, i) => (
+          <button
+            key={block.id}
+            ref={(el) => {
+              tabRefs.current[i] = el;
+            }}
+            type="button"
+            role="tab"
+            id={`facts-tab-${block.id}`}
+            className="facts-tab"
+            aria-selected={i === active}
+            aria-controls={`facts-panel-${block.id}`}
+            tabIndex={i === active ? 0 : -1}
+            onClick={() => setActive(i)}
+          >
+            {block.label}
+          </button>
+        ))}
+      </div>
+      {blocks.map((block, i) => (
+        <div
+          key={block.id}
+          role="tabpanel"
+          id={`facts-panel-${block.id}`}
+          className="facts-panel"
+          aria-labelledby={`facts-tab-${block.id}`}
+          tabIndex={0}
+          hidden={i !== active}
+        >
+          <ul className="facts-list">
+            {block.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 export default function App() {
   const [locale, setLocale] = useState<Locale>("es");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -39,11 +113,11 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = locale;
     document.title = isEs
-      ? "Apartamentos amoblados en Bogotá | Tokyo Plus Chicó Norte"
-      : "Furnished Apartments in Bogotá | Tokyo Plus Chicó Norte";
+      ? "Tokyo Plus – Apartamentos tipo estudio amoblados en Bogotá"
+      : "Tokyo Plus – Furnished Studio Apartments in Bogotá";
     const description = isEs
-      ? "Apartamentos amoblados en Chicó Norte, Bogotá: estadías por días o meses, cocina, coworking, gimnasio y terraza. Guías locales de lavadora, aseo y parqueadero."
-      : "Furnished apartments and boutique apart-hotel in Chicó Norte, Bogotá. Stays by the day or month with equipped kitchen, co-working, gym and terrace. Book direct.";
+      ? "Modernos apartamentos tipo estudio amoblados en Tokyo Plus, Bogotá, que ofrecen alojamiento para viajeros de negocios, turistas y estadías prolongadas."
+      : "Modern furnished studio apartments at Tokyo Plus, Bogotá, offering accommodation for business travelers, tourists and extended stays.";
     setMeta("description", description);
     setMeta("og:title", document.title, "property");
     setMeta("og:description", description, "property");
@@ -228,6 +302,8 @@ export default function App() {
           </form>
         </section>
 
+        <FactTabs blocks={c.factBlocks} eyebrow={c.factsEyebrow} title={c.factsTitle} />
+
         {/* 2. PROPUESTA DE VALOR + AMENIDADES */}
                 <section className="section section-amenities" id="amenidades" aria-labelledby="amenities-title">
           <div className="section-heading">
@@ -355,11 +431,11 @@ export default function App() {
         </a>
         <div className="footer-col">
           <p className="footer-line">{c.footerTagline}</p>
-          <p>Chicó Norte, Bogotá D.C., Colombia</p>
+          <p>Chicó Norte (Chapinero), Bogotá D.C., Colombia</p>
           <p><a href={SITE.domain} rel="noopener noreferrer">{SITE.domain.replace("https://", "")}</a></p>
         </div>
         <div className="footer-col">
-          <a href={waLink(c.finalBody)} target="_blank" rel="noopener noreferrer">WhatsApp · +57 302 223 1908</a>
+          <a href={waLink(c.finalBody)} target="_blank" rel="noopener noreferrer">WhatsApp · +1 787 434 3424</a>
           {c.legal.map((label) => (
             <a key={label} href="/politicas/">{label}</a>
           ))}

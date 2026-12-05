@@ -484,6 +484,68 @@ h3 { font-size: 1.15rem; }
 .booking-actions .btn { flex: 1 1 11rem; min-height: 44px; justify-content: center; }
 .booking-note { grid-column: 1 / -1; color: var(--color-text-muted); font-size: 0.75rem; line-height: 1.45; }
 
+/* ---------- ficha del estudio (pestañas) ---------- */
+.section-facts { scroll-margin-top: 5rem; }
+.facts-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  max-width: 780px;
+  margin: 0 auto 1rem;
+}
+.facts-tab {
+  min-height: 44px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: color 140ms var(--ease-out), border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+.facts-tab[aria-selected="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+}
+.facts-tab:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .facts-tab:hover { color: var(--color-text); border-color: var(--color-text-muted); }
+  .facts-tab[aria-selected="true"]:hover { border-color: var(--color-accent); }
+}
+.facts-tab:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.facts-panel[hidden] { display: none; }
+.facts-panel {
+  max-width: 780px;
+  margin-inline: auto;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.facts-list { display: grid; gap: 0.55rem; }
+.facts-list li {
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.facts-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
 /* ---------- secciones ---------- */
 .section { padding: 4rem 1.25rem; }
 .section-heading { margin-bottom: 2.25rem; }
@@ -603,6 +665,8 @@ h3 { font-size: 1.15rem; }
   .booking-heading { grid-column: 1 / -1; margin-bottom: 0.2rem; }
   .booking-actions .btn { flex: 0 0 auto; min-width: 12rem; }
   .booking-note { grid-column: 1 / -1; }
+  .facts-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .facts-tab { flex: 1 1 auto; }
   .section { padding: 5.5rem 2rem; }
   .proof-grid { grid-template-columns: repeat(3, 1fr); }
   .amenities-grid { grid-template-columns: repeat(3, 1fr); }

@@ -12,9 +12,8 @@
 
 export const SITE = {
   domain: "https://tokyobogotarentals.com",
-  whatsapp: "573022231908",
-  /** Canal de reservas: WhatsApp internacional indicado por el cliente. */
-  bookingWhatsapp: "17874343424",
+  /** WhatsApp de contacto/reservas (número indicado por el cliente). */
+  whatsapp: "17874343424",
   /** Motor de reservas del apartamento (Hospitri). Parámetros de fecha no se aceptan por URL: el motor los recibe por POST. */
   hospitri:
     "https://booking.hospitri.com/vacation/apartment-bogota-modern-studio-central-area-gym-north-chico-802566.html",
@@ -27,9 +26,9 @@ export type Locale = "es" | "en";
 export const waLink = (message: string) =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
 
-/** WhatsApp exclusivo de reservas (número internacional del cliente). */
+/** Alias de compatibilidad: mismo número de WhatsApp del cliente. */
 export const bookingWaLink = (message: string) =>
-  `https://wa.me/${SITE.bookingWhatsapp}?text=${encodeURIComponent(message)}`;
+  `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
 
 export const apartments = [
   {
@@ -346,7 +345,7 @@ export const copy = {
     reserve: "Reservar",
     langLabel: "Idioma",
     heroEyebrow: "TOKYO PLUS · CHICÓ, BOGOTÁ",
-    heroTitle: "Estudios y apartamentos amoblados en Tokyo Plus, Chicó, Bogotá",
+    heroTitle: "Tokyo Plus – Apartamentos tipo estudio amoblados en Bogotá",
     heroLead:
       "Estudios y apartamentos con servicios para estadías cortas o extendidas en Chicó, norte de Bogotá, cerca de la Calle 100 y la Autopista Norte. Una opción práctica para viajes de negocio, con cocina equipada, coworking, gimnasio y terraza.",
     heroNote: "Alquiler por días o meses · una unidad privada en Tokyo Plus, no el edificio completo",
@@ -366,6 +365,57 @@ export const copy = {
     dateError: "La salida debe ser posterior a la llegada.",
     bookingMessage: (arrival: string, departure: string, guests: string) =>
       `Hola, quiero reservar en Tokyo Plus, Chicó (Bogotá). Llegada: ${arrival}. Salida: ${departure}. Huéspedes: ${guests}.`,
+
+    factsEyebrow: "NORTH CHICÓ · CHAPINERO · BOGOTÁ",
+    factsTitle: "Ficha del estudio",
+    factBlocks: [
+      {
+        id: "estudio",
+        label: "El estudio",
+        items: [
+          "205 ft² (19 m²) · 5.º piso con ascensor · unidad esquinera posterior",
+          "Cama queen, cocina moderna y comedor para dos",
+          "Lavadora-secadora todo en uno y caja fuerte",
+          "Wi-Fi de alta velocidad, escritorio integrado y TV con Netflix",
+          "Flores y fruta fresca a la llegada",
+          "A 30–45 min del aeropuerto El Dorado, según el tráfico",
+        ],
+      },
+      {
+        id: "edificio",
+        label: "Edificio",
+        items: [
+          "Coworking, gimnasio y sala de conferencias (reserva previa en recepción)",
+          "Lavandería y terraza panorámica con vista a la ciudad y las montañas",
+          "Parqueadero del edificio: COP 40.000/noche (aprox. US$ 12)",
+          "Parqueadero lun–sáb de 6:00 AM a 10:00 PM · salida posible los domingos · lote público al lado",
+        ],
+      },
+      {
+        id: "entorno",
+        label: "Entorno",
+        items: [
+          "Parada de TransMilenio al frente; Subway y Dunkin' Donuts en el edificio",
+          "Farmacias y Olímpica a pocos pasos; Smart Fit a ~15 min a pie",
+          "Ciclorrutas, Zona G y Zona T",
+          "Museos, centro histórico y Paloquemao",
+          "Mercado de Usaquén: fines de semana y festivos, ~15 min en taxi",
+        ],
+      },
+      {
+        id: "horarios",
+        label: "Horarios y tarifas",
+        items: [
+          "Check-in: 3:00 PM a 6:00 AM, todos los días",
+          "Check-out: antes de las 11:00 AM",
+          "Limpieza final: US$ 25 por reserva",
+          "Tarifa de plataforma: 4 %",
+          "Depósito reembolsable: 20 %",
+          "No fumar · no mascotas",
+          "Cancelación: 30 % desde la reserva hasta 29 días antes del check-in",
+        ],
+      },
+    ],
 
     proofEyebrow: "UNA ESTADÍA PENSADA PARA VIVIRLA",
     proofTitle: "Todo lo que necesitas, sin hacer ruido.",
@@ -481,7 +531,7 @@ export const copy = {
     reserve: "Book now",
     langLabel: "Language",
     heroEyebrow: "TOKYO PLUS · CHICÓ, BOGOTÁ",
-    heroTitle: "Furnished studio apartments in Tokyo Plus, Chicó, North Bogotá",
+    heroTitle: "Tokyo Plus – Furnished Studio Apartments in Bogotá",
     heroLead:
       "Serviced studio apartments for short-term rentals, business travel and extended stays in Chicó, North Bogotá — minutes from Calle 100 and Autopista Norte. Your private unit inside Tokyo Plus, with equipped kitchen, coworking, gym and terrace.",
     heroNote: "Daily or monthly stays · one private unit at Tokyo Plus, not the entire building",
@@ -501,6 +551,57 @@ export const copy = {
     dateError: "Check-out must be after check-in.",
     bookingMessage: (arrival: string, departure: string, guests: string) =>
       `Hi, I'd like to book at Tokyo Plus, Chicó (Bogotá). Check-in: ${arrival}. Check-out: ${departure}. Guests: ${guests}.`,
+
+    factsEyebrow: "NORTH CHICÓ · CHAPINERO · BOGOTÁ",
+    factsTitle: "Studio facts",
+    factBlocks: [
+      {
+        id: "estudio",
+        label: "The studio",
+        items: [
+          "205 ft² (19 m²) · 5th floor with elevator · rear corner unit",
+          "Queen bed, modern kitchen and dining for two",
+          "All-in-one washer-dryer and in-room safe",
+          "High-speed Wi-Fi, built-in desk and TV with Netflix",
+          "Flowers and fresh fruit on arrival",
+          "30–45 min from El Dorado airport, depending on traffic",
+        ],
+      },
+      {
+        id: "edificio",
+        label: "Building",
+        items: [
+          "Coworking, gym and conference room (book at reception)",
+          "Laundry and rooftop terrace with city and mountain views",
+          "Building parking: COP 40,000/night (about US$ 12)",
+          "Parking Mon–Sat 6:00 AM–10:00 PM · Sunday exit possible · public lot next door",
+        ],
+      },
+      {
+        id: "entorno",
+        label: "Neighborhood",
+        items: [
+          "TransMilenio stop across the street; Subway and Dunkin' Donuts in the building",
+          "Pharmacies and Olímpica steps away; Smart Fit about 15 min on foot",
+          "Bike lanes, Zona G and Zona T",
+          "Museums, historic center and Paloquemao",
+          "Usaquén market: weekends and holidays, about 15 min by taxi",
+        ],
+      },
+      {
+        id: "horarios",
+        label: "Hours and fees",
+        items: [
+          "Check-in: 3:00 PM to 6:00 AM, daily",
+          "Check-out: before 11:00 AM",
+          "Final cleaning: US$ 25 per booking",
+          "Platform fee: 4 %",
+          "Refundable deposit: 20 %",
+          "No smoking · no pets",
+          "Cancellation: 30 % from booking until 29 days before check-in",
+        ],
+      },
+    ],
 
     proofEyebrow: "A STAY MADE TO BE LIVED IN",
     proofTitle: "Everything you need, quietly.",
