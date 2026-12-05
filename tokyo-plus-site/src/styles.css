@@ -381,7 +381,7 @@ h3 { font-size: 1.15rem; }
 }
 
 .hero-title { max-width: 22ch; font-size: clamp(1.72rem, 6.1vw, 2.6rem); }
-.hero-lead { max-width: 46ch; color: var(--color-text-muted); font-size: clamp(0.92rem, 2.6vw, 1.02rem); }
+.hero-lead { max-width: 46ch; color: var(--color-text-muted); font-size: clamp(0.92rem, 2.6vw, 1.02rem); font-family: var(--font-ui); font-weight: 400; line-height: 1.6; letter-spacing: normal; }
 .hero-actions { flex-wrap: wrap; gap: 0.65rem; margin-top: 0.35rem; }
 .hero-actions .btn { min-height: 44px; }
 
@@ -598,6 +598,69 @@ h3 { font-size: 1.15rem; }
   .gallery-scroll { gap: 4.5rem; }
   .gallery-row { gap: 3rem; }
 }
+
+
+/* ---------- showcase disperso (imagen + texto) ---------- */
+.showcase { scroll-margin-top: 5rem; }
+.showcase-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+.showcase-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #E7E6E5;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.showcase-media img { display:block; width:100%; height:auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 220ms var(--ease-out); }
+.showcase-media:hover img { transform: scale(1.01); }
+.showcase-zoom {
+  position: absolute; right: 0.85rem; bottom: 0.85rem;
+  width: 40px; height: 40px; display:grid; place-items:center;
+  border-radius: 999px; background: rgba(47,46,46,.72); color:#fff; font-size:1.3rem; line-height:1;
+}
+.showcase-copy { display:grid; gap:0.6rem; }
+.showcase-list { list-style:none; padding:0; margin:0.25rem 0 0; display:grid; gap:0.55rem; }
+.showcase-list li { position:relative; padding-left:1rem; color:var(--color-text-muted); font-size:0.92rem; line-height:1.65; }
+.showcase-list li::before { content:""; position:absolute; left:0; top:0.65em; width:5px; height:5px; border-radius:999px; background:var(--color-accent); }
+
+@media (min-width: 48rem) {
+  .showcase-inner { grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 2rem; }
+  .showcase.is-reverse .showcase-media { order: 2; }
+  .showcase.is-reverse .showcase-copy { order: 1; }
+}
+@media (min-width: 64rem) {
+  .showcase-inner { gap: 3rem; }
+}
+
+/* ---------- lightbox ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 1rem; background: rgba(47,46,46,.72); }
+.lightbox-panel { width: min(100%, 980px); max-height: calc(100dvh - 2rem); overflow: auto; border-radius: var(--radius-lg); background: var(--color-surface); border: 1px solid var(--color-border); box-shadow: 0 20px 60px rgb(0 0 0 / 28%); }
+.lightbox-top { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0.75rem 1rem; border-bottom:1px solid var(--color-border); }
+.lightbox-counter { color:var(--color-text-muted); font-size:0.78rem; font-weight:700; letter-spacing:0.06em; }
+.lightbox-close { min-width:44px; min-height:44px; border:1px solid var(--color-border); border-radius:0.5rem; background:#fff; color:var(--color-text); font-size:1.4rem; line-height:1; cursor:pointer; }
+.lightbox-figure { margin:0; background:#F7F6F5; display:grid; place-items:center; }
+.lightbox-figure img { display:block; width:100%; max-height:min(68vh,720px); object-fit:contain; background:#F7F6F5; }
+.lightbox-copy { display:grid; gap:0.45rem; padding:1rem 1rem 0.5rem; }
+.lightbox-title { font-family:var(--font-display); font-size:1.1rem; font-weight:700; color:var(--color-text); margin:0; }
+.lightbox-text { color:var(--color-text-muted); font-size:0.9rem; line-height:1.6; max-width:62ch; margin:0; }
+.lightbox-actions { display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:0.35rem; }
+.lightbox-actions .btn { min-height:44px; }
+.lightbox-nav { display:flex; justify-content:space-between; gap:0.75rem; padding:0.75rem 1rem 1rem; }
+.lightbox-nav-btn { min-width:48px; min-height:48px; border:1px solid var(--color-border); border-radius:0.6rem; background:#fff; color:var(--color-text); font-size:1.5rem; line-height:1; cursor:pointer; }
 
 .location-media { position: relative; overflow: hidden; border-radius: var(--radius-lg); }
 .location-media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }

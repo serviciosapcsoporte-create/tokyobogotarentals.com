@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useEffect, useState } from "react";
 import {
   SITE,
   apartments,
   amenities,
   copy,
-  gallery,
   landings,
   waLink,
   type Locale,
@@ -20,84 +19,66 @@ function setMeta(selector: string, content: string, attr: "name" | "property" = 
   if (el) el.content = content;
 }
 
-type FactBlock = { id: string; label: string; items: readonly string[] };
 
-function FactTabs({
-  blocks,
-  eyebrow,
-  title,
-}: {
-  blocks: readonly FactBlock[];
-  eyebrow: string;
-  title: string;
-}) {
-  const [active, setActive] = useState(0);
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  function onKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
-    const last = blocks.length - 1;
-    let next: number | null = null;
-    if (event.key === "ArrowRight") next = active === last ? 0 : active + 1;
-    else if (event.key === "ArrowLeft") next = active === 0 ? last : active - 1;
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = last;
-    if (next === null) return;
-    event.preventDefault();
-    setActive(next);
-    tabRefs.current[next]?.focus();
-  }
+type Showcase = { id: string; eyebrow: string; title: string; body: string; items: readonly string[]; src: string; alt: string };
 
+function ShowcaseBlock({ block, index, onOpen, reverse }: { block: Showcase; index: number; onOpen: (i: number) => void; reverse: boolean }) {
   return (
-    <section className="section section-facts" id="ficha" aria-labelledby="facts-title">
-      <div className="section-heading">
-        <p className="eyebrow">{eyebrow}</p>
-        <h2 id="facts-title">{title}</h2>
-      </div>
-      <div className="facts-tabs" role="tablist" aria-label={title} onKeyDown={onKeyDown}>
-        {blocks.map((block, i) => (
-          <button
-            key={block.id}
-            ref={(el) => {
-              tabRefs.current[i] = el;
-            }}
-            type="button"
-            role="tab"
-            id={`facts-tab-${block.id}`}
-            className="facts-tab"
-            aria-selected={i === active}
-            aria-controls={`facts-panel-${block.id}`}
-            tabIndex={i === active ? 0 : -1}
-            onClick={() => setActive(i)}
-          >
-            {block.label}
-          </button>
-        ))}
-      </div>
-      {blocks.map((block, i) => (
-        <div
-          key={block.id}
-          role="tabpanel"
-          id={`facts-panel-${block.id}`}
-          className="facts-panel"
-          aria-labelledby={`facts-tab-${block.id}`}
-          tabIndex={0}
-          hidden={i !== active}
-        >
-          <ul className="facts-list">
-            {block.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
+    <section className={`section showcase${reverse ? " is-reverse" : ""}`} id={`bloque-${block.id}`} aria-labelledby={`showcase-${block.id}-title`}>
+      <div className="showcase-inner">
+        <button type="button" className="showcase-media" onClick={() => onOpen(index)} aria-label={`Ampliar imagen: ${block.title}`}>
+          <img src={block.src} alt={block.alt} loading="lazy" decoding="async" width={1600} height={1067} />
+          <span className="showcase-zoom" aria-hidden="true">+</span>
+        </button>
+        <div className="showcase-copy">
+          <p className="eyebrow">{block.eyebrow}</p>
+          <h2 id={`showcase-${block.id}-title`}>{block.title}</h2>
+          <p className="section-intro">{block.body}</p>
+          <ul className="showcase-list">
+            {block.items.map((item) => <li key={item}>{item}</li>)}
           </ul>
         </div>
-      ))}
+      </div>
     </section>
   );
 }
 
+function Lightbox({ blocks, index, onClose, onPrev, onNext, ctaLabel, waLabel, waHref, hospitri }: { blocks: readonly Showcase[]; index: number; onClose: () => void; onPrev: () => void; onNext: () => void; ctaLabel: string; waLabel: string; waHref: string; hospitri: string }) {
+  const block = blocks[index];
+  if (!block) return null;
+  return (
+    <div className="lightbox" role="dialog" aria-modal="true" aria-label={block.title} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="lightbox-panel">
+        <div className="lightbox-top">
+          <p className="lightbox-counter">{index + 1} / {blocks.length}</p>
+          <button type="button" className="lightbox-close" onClick={onClose} aria-label="Cerrar">×</button>
+        </div>
+        <figure className="lightbox-figure">
+          <img src={block.src} alt={block.alt} />
+        </figure>
+        <div className="lightbox-copy">
+          <p className="eyebrow">{block.eyebrow}</p>
+          <h3 className="lightbox-title">{block.title}</h3>
+          <p className="lightbox-text">{block.body}</p>
+          <div className="lightbox-actions">
+            <a className="btn btn-primary btn-sm" href={hospitri} target="_blank" rel="noopener noreferrer">{ctaLabel}</a>
+            <a className="btn btn-quiet btn-sm" href={waHref} target="_blank" rel="noopener noreferrer">{waLabel}</a>
+          </div>
+        </div>
+        <div className="lightbox-nav">
+          <button type="button" className="lightbox-nav-btn" onClick={onPrev} aria-label="Anterior">‹</button>
+          <button type="button" className="lightbox-nav-btn" onClick={onNext} aria-label="Siguiente">›</button>
+        </div>
+      </div>
+    </div>
+  );
+}
 export default function App() {
   const [locale, setLocale] = useState<Locale>("es");
   const [menuOpen, setMenuOpen] = useState(false);
   const [guidesOpen, setGuidesOpen] = useState(false);
+  const [lightbox, setLightbox] = useState<number | null>(null);
   const c = copy[locale];
   const isEs = locale === "es";
   const tx = (es: string, en: string) => (isEs ? es : en);
@@ -115,6 +96,19 @@ export default function App() {
     setMeta("og:description", description, "property");
     setMeta("og:locale", isEs ? "es_CO" : "en_US", "property");
   }, [locale, isEs]);
+
+  const showcase = c.showcaseBlocks;
+  useEffect(() => {
+    if (lightbox === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightbox(null);
+      if (e.key === "ArrowRight") setLightbox((i) => (i === null ? i : (i + 1) % showcase.length));
+      if (e.key === "ArrowLeft") setLightbox((i) => (i === null ? i : (i - 1 + showcase.length) % showcase.length));
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
+  }, [lightbox, showcase.length]);
 
   return (
     <div className="site-shell">
@@ -210,7 +204,7 @@ export default function App() {
             <div className="hero-card">
               <p className="eyebrow">{c.heroEyebrow}</p>
               <h1 id="hero-title" className="hero-title">{c.heroTitle}</h1>
-              <p className="hero-lead">{c.heroLead}</p>
+              <h2 className="hero-lead">{c.heroLead}</h2>
               <div className="hero-actions">
                 <a
                   className="btn btn-primary"
@@ -220,98 +214,20 @@ export default function App() {
                 >
                   {c.heroPrimary}
                 </a>
-                <a className="btn btn-quiet" href="#apartamentos">{c.heroSecondary} <span aria-hidden="true">↗</span></a>
+                <a className="btn btn-quiet" href="#bloque-estudio">{c.heroSecondary} <span aria-hidden="true">↗</span></a>
               </div>
               <p className="hero-note">{c.heroNote}</p>
             </div>
           </div>
         </section>
 
-        <FactTabs blocks={c.factBlocks} eyebrow={c.factsEyebrow} title={c.factsTitle} />
+        {showcase[0] && <ShowcaseBlock block={showcase[0]} index={0} onOpen={setLightbox} reverse={false} />}
 
-        {/* 2. PROPUESTA DE VALOR + AMENIDADES */}
-                <section className="section section-amenities" id="amenidades" aria-labelledby="amenities-title">
-          <div className="section-heading">
-            <p className="eyebrow">{c.amenitiesEyebrow}</p>
-            <h2 id="amenities-title">{c.amenitiesTitle}</h2>
-            <p className="section-intro">{c.amenitiesBody}</p>
-          </div>
-          <div className="amenities-grid">
-            {amenities.map((a) => (
-              <article className="amenity-card" key={a.id}>
-                {a.image ? (
-                  <figure className="amenity-media">
-                    <img src={a.image} alt={tx(a.alt, a.altEn)} loading="lazy" decoding="async" width={1200} height={800} />
-                  </figure>
-                ) : (
-                  <p className="amenity-icon" aria-hidden="true">{a.icon}</p>
-                )}
-                <h3>{tx(a.title, a.titleEn)}</h3>
-                <p>{tx(a.body, a.bodyEn)}</p>
-              </article>
-            ))}
-          </div>
-        </section>
 
-        {/* 3. COLECCIÓN DE APARTAMENTOS */}
-        <section className="section section-apartments" id="apartamentos" aria-labelledby="apartments-title">
-          <div className="section-heading">
-            <p className="eyebrow">{c.apartmentsEyebrow}</p>
-            <h2 id="apartments-title">{c.apartmentsTitle}</h2>
-            <p className="section-intro">{c.apartmentsBody}</p>
-          </div>
-          <div className="apartments-grid">
-            {apartments.map((a) => (
-              <article className="apartment-card" key={a.id}>
-                <figure className="apartment-media">
-                  <img src={a.image} alt={tx(a.alt, a.altEn)} loading="lazy" decoding="async" width={1200} height={800} />
-                  <span className="apartment-badge">{tx(a.kind, a.kindEn)}</span>
-                </figure>
-                <div className="apartment-body">
-                  <h3>{tx(a.name, a.nameEn)}</h3>
-                  <p className="apartment-guests">{tx(a.guests, a.guestsEn)}</p>
-                  <ul className="chip-list">
-                    {a.features.map((f, i) => <li key={f}>{tx(f, a.featuresEn[i])}</li>)}
-                  </ul>
-                  <div className="apartment-actions">
-                    <a href="/apartamentos/" className="text-link">{c.viewApartment} <span aria-hidden="true">↗</span></a>
-                    <a className="btn btn-primary btn-sm" href={waLink(tx(a.name, a.nameEn))} rel="noopener noreferrer">{c.bookDirect}</a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        {showcase[1] && <ShowcaseBlock block={showcase[1]} index={1} onOpen={setLightbox} reverse={true} />}
 
-        {/* 4. GALERÍA (scroll, sin modal) */}
-        <section className="section section-gallery" id="galeria" aria-labelledby="gallery-title">
-          <div className="section-heading">
-            <p className="eyebrow">{c.galleryEyebrow}</p>
-            <h2 id="gallery-title">{c.galleryTitle}</h2>
-            <p className="section-intro">{c.galleryBody}</p>
-          </div>
-          <div className="gallery-scroll">
-            {gallery.map((photo, index) => (
-              <article className={`gallery-row${index % 2 === 1 ? " is-reverse" : ""}`} key={photo.src}>
-                <figure className="gallery-row-media">
-                  <img
-                    src={photo.src}
-                    alt={tx(photo.alt, photo.altEn)}
-                    loading="lazy"
-                    decoding="async"
-                    width={1600}
-                    height={1067}
-                  />
-                </figure>
-                <div className="gallery-row-copy">
-                  <p className="gallery-row-index">{String(index + 1).padStart(2, "0")} / {String(gallery.length).padStart(2, "0")}</p>
-                  <h3 className="gallery-row-title">{tx(photo.caption, photo.captionEn)}</h3>
-                  <p className="gallery-row-text">{tx(photo.body, photo.bodyEn)}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+
+        {showcase[2] && <ShowcaseBlock block={showcase[2]} index={2} onOpen={setLightbox} reverse={false} />}
 
         {/* 5. UBICACIÓN Y GUÍA LOCAL */}
                 <section className="section section-location" id="guia-chico" aria-labelledby="location-title">
@@ -377,6 +293,8 @@ export default function App() {
           </ul>
         </section>
 
+        {showcase[3] && <ShowcaseBlock block={showcase[3]} index={3} onOpen={setLightbox} reverse={true} />}
+
       </main>
 
       <footer className="site-footer">
@@ -402,7 +320,21 @@ export default function App() {
         <p className="footer-rights">© {new Date().getFullYear()} {c.footerRights}</p>
       </footer>
 
-      <a
+              {lightbox !== null && (
+          <Lightbox
+            blocks={showcase}
+            index={lightbox}
+            onClose={() => setLightbox(null)}
+            onPrev={() => setLightbox((i) => (i === null ? i : (i - 1 + showcase.length) % showcase.length))}
+            onNext={() => setLightbox((i) => (i === null ? i : (i + 1) % showcase.length))}
+            ctaLabel={c.heroPrimary}
+            waLabel="WhatsApp"
+            waHref={waLink(c.finalBody)}
+            hospitri={SITE.hospitri}
+          />
+        )}
+
+<a
         className="floating-whatsapp"
         href={waLink(c.finalBody)}
         target="_blank"

@@ -426,6 +426,67 @@ export const copy = {
     bookingMessage: (arrival: string, departure: string, guests: string) =>
       `Hola, quiero reservar en Tokyo Plus, Chicó (Bogotá). Llegada: ${arrival}. Salida: ${departure}. Huéspedes: ${guests}.`,
 
+
+    showcaseBlocks: [
+      {
+        id: "estudio",
+        eyebrow: "EL ESTUDIO",
+        title: "Un estudio amoblado, listo para llegar",
+        body: "Apartamento tipo estudio en Tokyo Plus (no es todo el edificio), en North Chicó, Chapinero, Bogotá. 205 ft² (19 m²), 5.º piso con ascensor, unidad esquinera posterior.",
+        items: [
+          "Cama queen, cocina moderna y comedor para dos",
+          "Lavadora-secadora todo en uno y caja fuerte",
+          "Wi-Fi de alta velocidad, escritorio integrado y TV con Netflix",
+          "Flores y fruta fresca a la llegada",
+          "A 30–45 min del aeropuerto El Dorado, según el tráfico",
+        ],
+        src: "/images/galeria/galeria-estudio-01.webp",
+        alt: "Apartamento tipo estudio amoblado en Tokyo Plus, North Chicó, Bogotá",
+      },
+      {
+        id: "edificio",
+        eyebrow: "SERVICIOS DEL EDIFICIO",
+        title: "Comodidades que facilitan tu estadía",
+        body: "Áreas comunes y servicios del edificio Tokyo Plus en North Chicó, Bogotá, disponibles para los huéspedes del estudio.",
+        items: [
+          "Coworking, gimnasio y sala de conferencias (reserva en recepción)",
+          "Lavandería y terraza panorámica con vista a la ciudad y montañas",
+          "Parqueadero: COP 40.000/noche (aprox. US$ 12)",
+          "Lun–sáb 6:00 AM a 10:00 PM; salida posible domingos; lote público al lado",
+        ],
+        src: "/images/galeria/galeria-areas-comunes-01.webp",
+        alt: "Áreas comunes y servicios del edificio Tokyo Plus en North Chicó, Bogotá",
+      },
+      {
+        id: "entorno",
+        eyebrow: "UBICACIÓN Y ENTORNO",
+        title: "North Chicó, conectado con lo que necesitas",
+        body: "El estudio queda en North Chicó, Chapinero, Bogotá: una zona práctica para viajes de negocios, turismo o estadías largas.",
+        items: [
+          "Parada de TransMilenio al frente; Subway y Dunkin' Donuts en el edificio",
+          "Farmacias y Olímpica a pocos pasos; Smart Fit a ~15 min a pie",
+          "Ciclorrutas, Zona G, Zona T, museos y centro histórico",
+          "Mercado de Usaquén: fines de semana y festivos, ~15 min en taxi",
+        ],
+        src: "/images/galeria/galeria-areas-comunes-03.webp",
+        alt: "Entorno y ubicación de Tokyo Plus en North Chicó, Chapinero, Bogotá",
+      },
+      {
+        id: "condiciones",
+        eyebrow: "HORARIOS Y CONDICIONES",
+        title: "Condiciones claras antes de reservar",
+        body: "Información clave del apartamento tipo estudio en Tokyo Plus para que planifiques tu llegada con tranquilidad.",
+        items: [
+          "Check-in: 3:00 PM a 6:00 AM, todos los días",
+          "Check-out: antes de las 11:00 AM",
+          "Limpieza final US$ 25/reserva · Tarifa de plataforma 4 %",
+          "Depósito reembolsable 20 % · No fumar · No mascotas",
+          "Cancelación: 30 % desde la reserva hasta 29 días antes del check-in",
+        ],
+        src: "/images/galeria/galeria-estudio-03.webp",
+        alt: "Interior del apartamento tipo estudio en Tokyo Plus Bogotá, condiciones de estadía",
+      },
+    ],
     factsEyebrow: "NORTH CHICÓ · CHAPINERO · BOGOTÁ",
     factsTitle: "Ficha del estudio",
     factBlocks: [
@@ -618,6 +679,67 @@ export const copy = {
     bookingMessage: (arrival: string, departure: string, guests: string) =>
       `Hi, I'd like to book at Tokyo Plus, Chicó (Bogotá). Check-in: ${arrival}. Check-out: ${departure}. Guests: ${guests}.`,
 
+
+    showcaseBlocks: [
+      {
+        id: "estudio",
+        eyebrow: "THE STUDIO",
+        title: "A furnished studio, ready when you arrive",
+        body: "A studio apartment at Tokyo Plus (not the whole building), in North Chicó, Chapinero, Bogotá. 205 ft² (19 m²), 5th floor with elevator, rear corner unit.",
+        items: [
+          "Queen bed, modern kitchen and dining for two",
+          "All-in-one washer-dryer and in-room safe",
+          "High-speed Wi-Fi, built-in desk and TV with Netflix",
+          "Flowers and fresh fruit on arrival",
+          "30–45 min from El Dorado airport, depending on traffic",
+        ],
+        src: "/images/galeria/galeria-estudio-01.webp",
+        alt: "Furnished studio apartment at Tokyo Plus, North Chicó, Bogotá",
+      },
+      {
+        id: "edificio",
+        eyebrow: "BUILDING AMENITIES",
+        title: "Amenities that make your stay easier",
+        body: "Common areas and building services at Tokyo Plus in North Chicó, Bogotá, available to studio guests.",
+        items: [
+          "Coworking, gym and conference room (book at reception)",
+          "Laundry and rooftop terrace with city and mountain views",
+          "Parking: COP 40,000/night (about US$ 12)",
+          "Mon–Sat 6:00 AM–10:00 PM; Sunday exit possible; public lot next door",
+        ],
+        src: "/images/galeria/galeria-areas-comunes-01.webp",
+        alt: "Common areas and building amenities at Tokyo Plus in North Chicó, Bogotá",
+      },
+      {
+        id: "entorno",
+        eyebrow: "LOCATION & AREA",
+        title: "North Chicó, connected to what you need",
+        body: "The studio is in North Chicó, Chapinero, Bogotá: a practical area for business travel, tourism or longer stays.",
+        items: [
+          "TransMilenio stop across the street; Subway and Dunkin' Donuts in the building",
+          "Pharmacies and Olímpica steps away; Smart Fit about 15 min on foot",
+          "Bike lanes, Zona G, Zona T, museums and historic center",
+          "Usaquén market: weekends and holidays, about 15 min by taxi",
+        ],
+        src: "/images/galeria/galeria-areas-comunes-03.webp",
+        alt: "Location and surroundings of Tokyo Plus in North Chicó, Chapinero, Bogotá",
+      },
+      {
+        id: "condiciones",
+        eyebrow: "HOURS & POLICIES",
+        title: "Clear details before you book",
+        body: "Key information for the Tokyo Plus studio apartment so you can plan your arrival with confidence.",
+        items: [
+          "Check-in: 3:00 PM to 6:00 AM, daily",
+          "Check-out: before 11:00 AM",
+          "Final cleaning US$ 25/booking · Platform fee 4%",
+          "Refundable deposit 20% · No smoking · No pets",
+          "Cancellation: 30% from booking until 29 days before check-in",
+        ],
+        src: "/images/galeria/galeria-estudio-03.webp",
+        alt: "Tokyo Plus studio apartment interior in Bogotá, stay conditions",
+      },
+    ],
     factsEyebrow: "NORTH CHICÓ · CHAPINERO · BOGOTÁ",
     factsTitle: "Studio facts",
     factBlocks: [
