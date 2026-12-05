@@ -326,7 +326,7 @@ h3 { font-size: 1.15rem; }
 
 /* ---------- hero panorámico a ancho completo + tarjeta translúcida ---------- */
 .hero {
-  --hero-position: center 45%; /* configurable por foto */
+  --hero-position: 66% 42%; /* foto exterior del edificio: encuadre alto para no cortar la torre en móvil */
   position: relative;
   width: 100%;
   min-height: clamp(500px, 74vh, 600px);
@@ -380,10 +380,31 @@ h3 { font-size: 1.15rem; }
   color: var(--color-text);
 }
 
-.hero-title { max-width: 18ch; font-size: clamp(2rem, 7vw, 3.25rem); }
+.hero-title { max-width: 22ch; font-size: clamp(1.72rem, 6.1vw, 2.6rem); }
 .hero-lead { max-width: 46ch; color: var(--color-text-muted); font-size: clamp(0.92rem, 2.6vw, 1.02rem); }
 .hero-actions { flex-wrap: wrap; gap: 0.65rem; margin-top: 0.35rem; }
 .hero-actions .btn { min-height: 44px; }
+
+/* Micro-texto de transparencia: se alquila una unidad privada, no el edificio */
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--color-border);
+  color: #5c5b5a;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+.hero-note::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
 
 .hero-caption {
   position: absolute;
@@ -400,6 +421,15 @@ h3 { font-size: 1.15rem; }
   letter-spacing: 0.06em;
 }
 .hero-caption i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); }
+
+/* Móvil: la foto se ve completa (16:9) y la tarjeta va debajo, no encima */
+@media (max-width: 47.99rem) {
+  .hero { min-height: 0; }
+  .hero-media { position: relative; inset: auto; aspect-ratio: 16 / 9; }
+  .hero-overlay { display: block; min-height: 0; padding: 0; }
+  .hero-card { margin: -1.75rem 0.75rem 3.25rem; padding: 22px 20px; }
+  .hero-caption { top: 0.75rem; right: 0.75rem; bottom: auto; }
+}
 
 /* ---------- reserva ---------- */
 .booking-wrap {
@@ -568,7 +598,7 @@ h3 { font-size: 1.15rem; }
   .hero-overlay { padding: clamp(24px, 3vw, 48px) clamp(24px, 4vw, 64px); }
   .hero-card { max-width: 560px; }
   h1 { font-size: clamp(3.6rem, 4.6vw, 5.1rem); }
-  .hero-title { max-width: 12ch; font-size: clamp(2.6rem, 3.7vw, 3.9rem); }
+  .hero-title { max-width: 18ch; font-size: clamp(2.15rem, 2.85vw, 3rem); }
   .booking-wrap { max-width: 1120px; }
   .section { padding-inline: clamp(2rem, 5vw, 5rem); }
   .section-heading { margin-bottom: 3.25rem; }

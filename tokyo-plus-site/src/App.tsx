@@ -10,9 +10,9 @@ import {
 } from "./content";
 
 const HERO_ALT_ES =
-  "Terraza panorámica del edificio Tokyo Plus en Chicó Norte, Bogotá";
+  "Vista exterior del edificio Tokyo Plus con apartamentos estudio amoblados en Chicó, Bogotá";
 const HERO_ALT_EN =
-  "Panoramic rooftop terrace at Tokyo Plus in Chicó Norte, Bogotá";
+  "Exterior of the Tokyo Plus building with furnished studio apartments in Chicó, Bogotá";
 
 function setMeta(selector: string, content: string, attr: "name" | "property" = "name") {
   const el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${selector}"]`);
@@ -126,7 +126,9 @@ export default function App() {
         <section className="hero" id="inicio" aria-labelledby="hero-title">
           <figure className="hero-media">
             <img
-              src="/images/hero/hero-panoramico-tokyo-plus-chico-norte-21-1920x1080.webp"
+              src="/images/hero/hero-edificio-tokyo-plus-chico-norte-1920x1080.webp"
+              srcSet="/images/hero/hero-edificio-tokyo-plus-chico-norte-960x540.webp 960w, /images/hero/hero-edificio-tokyo-plus-chico-norte-1280x720.webp 1280w, /images/hero/hero-edificio-tokyo-plus-chico-norte-1920x1080.webp 1920w"
+              sizes="100vw"
               alt={tx(HERO_ALT_ES, HERO_ALT_EN)}
               width={1920}
               height={1080}
@@ -146,6 +148,7 @@ export default function App() {
                 <a className="btn btn-primary" href="#disponibilidad">{c.heroPrimary}</a>
                 <a className="btn btn-quiet" href="#apartamentos">{c.heroSecondary} <span aria-hidden="true">↗</span></a>
               </div>
+              <p className="hero-note">{c.heroNote}</p>
             </div>
           </div>
         </section>
