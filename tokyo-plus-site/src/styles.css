@@ -427,62 +427,9 @@ h3 { font-size: 1.15rem; }
   .hero { min-height: 0; }
   .hero-media { position: relative; inset: auto; aspect-ratio: 16 / 9; }
   .hero-overlay { display: block; min-height: 0; padding: 0; }
-  .hero-card { margin: -1.75rem 0.75rem 3.25rem; padding: 22px 20px; }
+  .hero-card { margin: -1.75rem 0.75rem 1rem; padding: 22px 20px; }
   .hero-caption { top: 0.75rem; right: 0.75rem; bottom: auto; }
 }
-
-/* ---------- reserva ---------- */
-.booking-wrap {
-  position: relative;
-  z-index: 5;
-  width: calc(100% - 1.5rem);
-  max-width: 1080px;
-  margin: -1.25rem auto 0;
-}
-.booking-panel {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.4rem;
-  padding: 1.1rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-}
-.booking-heading {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.35rem 0.75rem;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1rem;
-}
-.booking-price {
-  color: var(--color-accent);
-  font-family: var(--font-ui);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: none;
-  white-space: nowrap;
-}
-.booking-field { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.55rem 0.75rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
-.booking-field small { color: var(--color-text-muted); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.booking-field input,
-.booking-field select { width: 100%; border: 0; background: transparent; color: var(--color-text); font-size: 0.92rem; outline: none; }
-.booking-panel .btn-submit { border-radius: var(--radius-sm); }
-.booking-actions {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.15rem;
-}
-.booking-actions .btn { flex: 1 1 11rem; min-height: 44px; justify-content: center; }
-.booking-note { grid-column: 1 / -1; color: var(--color-text-muted); font-size: 0.75rem; line-height: 1.45; }
 
 /* ---------- ficha del estudio (pestañas) ---------- */
 .section-facts { scroll-margin-top: 5rem; }
@@ -725,11 +672,7 @@ h3 { font-size: 1.15rem; }
   .hero { min-height: clamp(520px, 52vw, 620px); }
   .hero-overlay { padding-inline: 2rem; }
   .hero-card { max-width: 520px; margin-bottom: 2rem; }
-  .booking-wrap { width: calc(100% - 4rem); margin-top: -2.5rem; }
-  .booking-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: 0.5rem; }
-  .booking-heading { grid-column: 1 / -1; margin-bottom: 0.2rem; }
-  .booking-actions .btn { flex: 0 0 auto; min-width: 12rem; }
-  .booking-note { grid-column: 1 / -1; }
+
   .facts-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .facts-tab { flex: 1 1 auto; }
   .section { padding: 5.5rem 2rem; }
@@ -756,7 +699,6 @@ h3 { font-size: 1.15rem; }
   .hero-card { max-width: 560px; }
   h1 { font-size: clamp(3.6rem, 4.6vw, 5.1rem); }
   .hero-title { max-width: 18ch; font-size: clamp(2.15rem, 2.85vw, 3rem); }
-  .booking-wrap { max-width: 1120px; }
   .section { padding-inline: clamp(2rem, 5vw, 5rem); }
   .section-heading { margin-bottom: 3.25rem; }
   .amenities-grid { grid-template-columns: repeat(3, 1fr); max-width: var(--page); margin-inline: auto; }
@@ -839,7 +781,6 @@ h3 { font-size: 1.15rem; }
 /* Contraste reforzado: bordes definidos en superficies flotantes */
 @media (prefers-contrast: more) {
   .hero-card,
-  .booking-panel,
   .amenity-card,
   .apartment-card,
   .hub-card {
