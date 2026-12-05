@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import {
   SITE,
   apartments,
   amenities,
   bookingWaLink,
   copy,
+  gallery,
   landings,
   waLink,
   type Locale,
@@ -34,7 +35,7 @@ function FactTabs({
   const [active, setActive] = useState(0);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+  function onKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
     const last = blocks.length - 1;
     let next: number | null = null;
     if (event.key === "ArrowRight") next = active === last ? 0 : active + 1;
@@ -101,6 +102,7 @@ export default function App() {
   const [arrival, setArrival] = useState("");
   const [departure, setDeparture] = useState("");
   const [guests, setGuests] = useState("2");
+  const [lightbox, setLightbox] = useState<number | null>(null);
   const c = copy[locale];
   const isEs = locale === "es";
   const tx = (es: string, en: string) => (isEs ? es : en);
@@ -123,6 +125,22 @@ export default function App() {
     setMeta("og:description", description, "property");
     setMeta("og:locale", isEs ? "es_CO" : "en_US", "property");
   }, [locale, isEs]);
+
+  useEffect(() => {
+    if (lightbox === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setLightbox(null);
+      if (event.key === "ArrowRight") setLightbox((i) => (i === null ? i : (i + 1) % gallery.length));
+      if (event.key === "ArrowLeft") setLightbox((i) => (i === null ? i : (i - 1 + gallery.length) % gallery.length));
+    }
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [lightbox]);
 
   function submitInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -358,7 +376,100 @@ export default function App() {
           </div>
         </section>
 
-        {/* 4. UBICACIÓN Y GUÍA LOCAL */}
+        {/* 4. GALERÍA INTERACTIVA */}
+        <section className="section section-gallery" id="galeria" aria-labelledby="gallery-title">
+          <div className="section-heading">
+            <p className="eyebrow">{c.galleryEyebrow}</p>
+            <h2 id="gallery-title">{c.galleryTitle}</h2>
+            <p className="section-intro">{c.galleryBody}</p>
+          </div>
+          <div className="gallery-grid">
+            {gallery.map((photo, index) => (
+              <button
+                type="button"
+                className="gallery-card"
+                key={photo.src}
+                onClick={() => setLightbox(index)}
+                aria-label={`${c.galleryOpen}: ${tx(photo.caption, photo.captionEn)}`}
+              >
+                <figure className="gallery-media">
+                  <img
+                    src={photo.src}
+                    alt={tx(photo.alt, photo.altEn)}
+                    loading="lazy"
+                    decoding="async"
+                    width={1600}
+                    height={1067}
+                  />
+                </figure>
+                <div className="gallery-card-copy">
+                  <p className="gallery-card-title">{tx(photo.caption, photo.captionEn)}</p>
+                  <p className="gallery-card-text">{tx(photo.body, photo.bodyEn)}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {lightbox !== null && gallery[lightbox] && (
+          <div
+            className="lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={tx(gallery[lightbox].caption, gallery[lightbox].captionEn)}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setLightbox(null);
+            }}
+          >
+            <div className="lightbox-panel">
+              <div className="lightbox-top">
+                <p className="lightbox-counter">{lightbox + 1} / {gallery.length}</p>
+                <button type="button" className="lightbox-close" onClick={() => setLightbox(null)} aria-label={c.galleryClose}>
+                  <span aria-hidden="true">×</span>
+                </button>
+              </div>
+              <figure className="lightbox-figure">
+                <img
+                  src={gallery[lightbox].src}
+                  alt={tx(gallery[lightbox].alt, gallery[lightbox].altEn)}
+                  decoding="async"
+                />
+              </figure>
+              <div className="lightbox-copy">
+                <p className="lightbox-title">{tx(gallery[lightbox].caption, gallery[lightbox].captionEn)}</p>
+                <p className="lightbox-text">{tx(gallery[lightbox].body, gallery[lightbox].bodyEn)}</p>
+                <div className="lightbox-actions">
+                  <a className="btn btn-primary btn-sm" href={SITE.hospitri} target="_blank" rel="noopener noreferrer">
+                    {c.heroPrimary}
+                  </a>
+                  <a className="btn btn-quiet btn-sm" href={bookingWhatsappHref} target="_blank" rel="noopener noreferrer">
+                    {c.bookingWaCta}
+                  </a>
+                </div>
+              </div>
+              <div className="lightbox-nav">
+                <button
+                  type="button"
+                  className="lightbox-nav-btn"
+                  onClick={() => setLightbox((i) => (i === null ? i : (i - 1 + gallery.length) % gallery.length))}
+                  aria-label={c.galleryPrev}
+                >
+                  <span aria-hidden="true">‹</span>
+                </button>
+                <button
+                  type="button"
+                  className="lightbox-nav-btn"
+                  onClick={() => setLightbox((i) => (i === null ? i : (i + 1) % gallery.length))}
+                  aria-label={c.galleryNext}
+                >
+                  <span aria-hidden="true">›</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* 5. UBICACIÓN Y GUÍA LOCAL */}
                 <section className="section section-location" id="guia-chico" aria-labelledby="location-title">
           <figure className="location-media">
             <img
