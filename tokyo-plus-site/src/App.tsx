@@ -4,7 +4,6 @@ import {
   apartments,
   amenities,
   copy,
-  landings,
   waLink,
   type Locale,
 } from "./content";
@@ -124,25 +123,9 @@ export default function App() {
         </a>
 
         <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label={isEs ? "Navegación principal" : "Main navigation"}>
-          <a href="/apartamentos/" onClick={() => setMenuOpen(false)}>{c.navApartamentos}</a>
-          <a href="/co-working/" onClick={() => setMenuOpen(false)}>{c.navCoworking}</a>
-          <div className={`nav-guides${guidesOpen ? " is-open" : ""}`}>
-            <button
-              type="button"
-              className="nav-guides-toggle"
-              aria-expanded={guidesOpen}
-              aria-controls="nav-guides-panel"
-              onClick={() => setGuidesOpen(!guidesOpen)}
-            >
-              {c.navGuias} <span aria-hidden="true">▾</span>
-            </button>
-            <ul id="nav-guides-panel" className="nav-guides-panel">
-              {c.guestLinks.map(([label, path]) => (
-                <li key={path}><a href={path} onClick={() => { setGuidesOpen(false); setMenuOpen(false); }}>{label}</a></li>
-              ))}
-            </ul>
-          </div>
-          <a href="/propietarios/" onClick={() => setMenuOpen(false)}>{c.navPropietarios}</a>
+          <a href="#bloque-estudio" onClick={() => setMenuOpen(false)}>{isEs ? "El estudio" : "The studio"}</a>
+          <a href="#bloque-entorno" onClick={() => setMenuOpen(false)}>{isEs ? "Ubicación" : "Location"}</a>
+          <a href="#guia-chico" onClick={() => setMenuOpen(false)}>{isEs ? "Guía" : "Guide"}</a>
         </nav>
 
         <div className="header-actions">
@@ -284,13 +267,7 @@ export default function App() {
             <h2 id="guides-title">{c.hubTitle}</h2>
             <p className="section-intro">{c.guideBody}</p>
           </div>
-          <ul className="guest-links">
-            {c.guestLinks.map(([label, path]) => (
-              <li key={path}>
-                <a href={path}>{label} <span aria-hidden="true">↗</span></a>
-              </li>
-            ))}
-          </ul>
+
         </section>
 
         {showcase[3] && <ShowcaseBlock block={showcase[3]} index={3} onOpen={setLightbox} reverse={true} />}
@@ -309,13 +286,7 @@ export default function App() {
         </div>
         <div className="footer-col">
           <a href={waLink(c.finalBody)} target="_blank" rel="noopener noreferrer">WhatsApp · +1 787 434 3424</a>
-          {c.legal.map((label) => (
-            <a key={label} href="/politicas/">{label}</a>
-          ))}
-          <span className="footer-label">{isEs ? "Explora por necesidad" : "Explore by need"}</span>
-          {landings.map((l) => (
-            <a key={l.slug} href={`/${l.slug}/`}>{tx(l.es, l.en)}</a>
-          ))}
+          <a href={SITE.hospitri} target="_blank" rel="noopener noreferrer">{isEs ? "Ver disponibilidad" : "Check availability"}</a>
         </div>
         <p className="footer-rights">© {new Date().getFullYear()} {c.footerRights}</p>
       </footer>
