@@ -51,7 +51,7 @@ function Lightbox({ blocks, index, onClose, onPrev, onNext, ctaLabel, waLabel, w
       <div className="lightbox-panel">
         <div className="lightbox-top">
           <p className="lightbox-counter">{index + 1} / {blocks.length}</p>
-          <button type="button" className="lightbox-close" onClick={onClose} aria-label="Cerrar">×</button>
+          <button type="button" className="lightbox-close" onClick={onClose} aria-label="Cerrar / Close">×</button>
         </div>
         <figure className="lightbox-figure">
           <img src={block.src} alt={block.alt} />
@@ -66,8 +66,8 @@ function Lightbox({ blocks, index, onClose, onPrev, onNext, ctaLabel, waLabel, w
           </div>
         </div>
         <div className="lightbox-nav">
-          <button type="button" className="lightbox-nav-btn" onClick={onPrev} aria-label="Anterior">‹</button>
-          <button type="button" className="lightbox-nav-btn" onClick={onNext} aria-label="Siguiente">›</button>
+          <button type="button" className="lightbox-nav-btn" onClick={onPrev} aria-label="Anterior / Previous">‹</button>
+          <button type="button" className="lightbox-nav-btn" onClick={onNext} aria-label="Siguiente / Next">›</button>
         </div>
       </div>
     </div>
@@ -187,7 +187,6 @@ export default function App() {
             <div className="hero-card">
               <p className="eyebrow">{c.heroEyebrow}</p>
               <h1 id="hero-title" className="hero-title">{c.heroTitle}</h1>
-              <h2 className="hero-lead">{c.heroLead}</h2>
               <div className="hero-actions">
                 <a
                   className="btn btn-primary"
@@ -201,6 +200,12 @@ export default function App() {
               </div>
               <p className="hero-note">{c.heroNote}</p>
             </div>
+          </div>
+        </section>
+
+        <section className="hero-intro" aria-label={isEs ? "Descripción del estudio" : "Studio overview"}>
+          <div className="hero-intro-inner">
+            <h2 className="hero-lead">{c.heroLead}</h2>
           </div>
         </section>
 
@@ -299,7 +304,7 @@ export default function App() {
             onPrev={() => setLightbox((i) => (i === null ? i : (i - 1 + showcase.length) % showcase.length))}
             onNext={() => setLightbox((i) => (i === null ? i : (i + 1) % showcase.length))}
             ctaLabel={c.heroPrimary}
-            waLabel="WhatsApp"
+            waLabel={isEs ? "Consultar por WhatsApp" : "Ask on WhatsApp"}
             waHref={waLink(c.finalBody)}
             hospitri={SITE.hospitri}
           />
