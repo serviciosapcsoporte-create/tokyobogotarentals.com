@@ -380,8 +380,8 @@ h3 { font-size: 1.15rem; }
   color: var(--color-text);
 }
 
-.hero-title { max-width: 22ch; font-size: clamp(1.72rem, 6.1vw, 2.6rem); }
-.hero-lead { max-width: 46ch; color: var(--color-text-muted); font-size: clamp(0.92rem, 2.6vw, 1.02rem); font-family: var(--font-ui); font-weight: 400; line-height: 1.6; letter-spacing: normal; }
+.hero-title { max-width: 22ch; font-size: clamp(1.72rem, 6.1vw, 2.6rem); line-height: 1.15; margin-bottom: 0.9rem; }
+.hero-lead { max-width: 46ch; margin-top: 0; color: var(--color-text-muted); font-size: clamp(0.92rem, 2.6vw, 1.02rem); font-family: var(--font-ui); font-weight: 400; line-height: 1.6; letter-spacing: normal; }
 .hero-actions { flex-wrap: wrap; gap: 0.65rem; margin-top: 0.35rem; }
 .hero-actions .btn { min-height: 44px; }
 
