@@ -1,17 +1,15 @@
 import { useEffect, useState } from "react";
 import {
   SITE,
-  apartments,
-  amenities,
   copy,
   waLink,
   type Locale,
 } from "./content";
 
 const HERO_ALT_ES =
-  "Vista exterior del edificio Tokyo Plus con apartamentos estudio amoblados en Chicó, Bogotá";
+  "Vista exterior del edificio Tokyo Plus, con el aparta-studio 507 amoblado en Chicó, Bogotá";
 const HERO_ALT_EN =
-  "Exterior of the Tokyo Plus building with furnished studio apartments in Chicó, Bogotá";
+  "Exterior of the Tokyo Plus building, home of the furnished aparta-studio 507 in Chicó, Bogotá";
 
 function setMeta(selector: string, content: string, attr: "name" | "property" = "name") {
   const el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${selector}"]`);
@@ -43,7 +41,7 @@ function ShowcaseBlock({ block, index, onOpen, reverse }: { block: Showcase; ind
   );
 }
 
-function Lightbox({ blocks, index, onClose, onPrev, onNext, ctaLabel, waLabel, waHref, hospitri }: { blocks: readonly Showcase[]; index: number; onClose: () => void; onPrev: () => void; onNext: () => void; ctaLabel: string; waLabel: string; waHref: string; hospitri: string }) {
+function Lightbox({ blocks, index, onClose, onPrev, onNext, ctaLabel, waHref }: { blocks: readonly Showcase[]; index: number; onClose: () => void; onPrev: () => void; onNext: () => void; ctaLabel: string; waHref: string }) {
   const block = blocks[index];
   if (!block) return null;
   return (
@@ -61,8 +59,7 @@ function Lightbox({ blocks, index, onClose, onPrev, onNext, ctaLabel, waLabel, w
           <h3 className="lightbox-title">{block.title}</h3>
           <p className="lightbox-text">{block.body}</p>
           <div className="lightbox-actions">
-            <a className="btn btn-primary btn-sm" href={hospitri} target="_blank" rel="noopener noreferrer">{ctaLabel}</a>
-            <a className="btn btn-quiet btn-sm" href={waHref} target="_blank" rel="noopener noreferrer">{waLabel}</a>
+            <a className="btn btn-primary btn-sm" href={waHref} target="_blank" rel="noopener noreferrer">{ctaLabel}</a>
           </div>
         </div>
         <div className="lightbox-nav">
@@ -76,7 +73,6 @@ function Lightbox({ blocks, index, onClose, onPrev, onNext, ctaLabel, waLabel, w
 export default function App() {
   const [locale, setLocale] = useState<Locale>("es");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [guidesOpen, setGuidesOpen] = useState(false);
   const [lightbox, setLightbox] = useState<number | null>(null);
   const c = copy[locale];
   const isEs = locale === "es";
@@ -85,11 +81,11 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = locale;
     document.title = isEs
-      ? "Tokyo Plus – Apartamentos tipo estudio amoblados en Bogotá"
-      : "Tokyo Plus – Furnished Studio Apartments in Bogotá";
+      ? "Tokyo Plus – Aparta-studio 507 amoblado en Bogotá"
+      : "Tokyo Plus – Furnished Aparta-studio 507 in Bogotá";
     const description = isEs
-      ? "Modernos apartamentos tipo estudio amoblados en Tokyo Plus, Bogotá, que ofrecen alojamiento para viajeros de negocios, turistas y estadías prolongadas."
-      : "Modern furnished studio apartments at Tokyo Plus, Bogotá, offering accommodation for business travelers, tourists and extended stays.";
+      ? "Aparta-studio 507 amoblado en Tokyo Plus, Chicó Norte, Bogotá: una unidad privada con cocina equipada, Wi-Fi, coworking, gimnasio y terraza. Reserva directa."
+      : "Furnished aparta-studio 507 at Tokyo Plus, Chicó Norte, Bogotá: a private unit with equipped kitchen, Wi-Fi, coworking, gym and terrace. Book direct.";
     setMeta("description", description);
     setMeta("og:title", document.title, "property");
     setMeta("og:description", description, "property");
@@ -147,7 +143,7 @@ export default function App() {
           </label>
           <a
             className="btn btn-primary btn-sm"
-            href={SITE.hospitri}
+            href={waLink(c.bookingDirectMessage)}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -190,7 +186,7 @@ export default function App() {
               <div className="hero-actions">
                 <a
                   className="btn btn-primary"
-                  href={SITE.hospitri}
+                  href={waLink(c.bookingDirectMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -257,14 +253,14 @@ export default function App() {
             <p className="eyebrow">{c.trustEyebrow}</p>
             <h2 id="trust-title">{c.trustTitle}</h2>
             <p className="section-intro">{c.trustBody}</p>
-            <a className="btn btn-outline" href={SITE.airbnb} target="_blank" rel="noopener noreferrer">
-              {c.trustAirbnb} <span aria-hidden="true">↗</span>
+            <a className="btn btn-outline" href={waLink(c.bookingDirectMessage)} target="_blank" rel="noopener noreferrer">
+              {c.trustDirect} <span aria-hidden="true">↗</span>
             </a>
           </div>
         </section>
 
                 {/* 7. GUÍA DEL HUÉSPED (enlaces operativos, fuera del menú de ventas) */}
-                {/* CENTRO DE GUÍAS LOCALES: sin enlaces salientes, vuelve a #apartamentos */}
+                {/* CENTRO DE GUÍAS LOCALES: sin enlaces salientes, vuelve al bloque del 507 */}
                 {/* FAQ */}
                         <section className="section section-guides" aria-labelledby="guides-title">
           <div className="section-heading">
@@ -272,7 +268,18 @@ export default function App() {
             <h2 id="guides-title">{c.hubTitle}</h2>
             <p className="section-intro">{c.guideBody}</p>
           </div>
-
+          <h3>{c.faqTitle}</h3>
+          <p className="section-intro">{c.faqBody}</p>
+          <ul className="guide-list">
+            {c.faq.map(([q, a]) => (
+              <li key={q}>
+                <details>
+                  <summary>{q}</summary>
+                  <p>{a}</p>
+                </details>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {showcase[3] && <ShowcaseBlock block={showcase[3]} index={3} onOpen={setLightbox} reverse={true} />}
@@ -291,7 +298,7 @@ export default function App() {
         </div>
         <div className="footer-col">
           <a href={waLink(c.finalBody)} target="_blank" rel="noopener noreferrer">WhatsApp · +1 787 434 3424</a>
-          <a href={SITE.hospitri} target="_blank" rel="noopener noreferrer">{isEs ? "Ver disponibilidad" : "Check availability"}</a>
+          <a href={waLink(c.bookingDirectMessage)} target="_blank" rel="noopener noreferrer">{c.trustDirect}</a>
         </div>
         <p className="footer-rights">© {new Date().getFullYear()} {c.footerRights}</p>
       </footer>
@@ -304,9 +311,7 @@ export default function App() {
             onPrev={() => setLightbox((i) => (i === null ? i : (i - 1 + showcase.length) % showcase.length))}
             onNext={() => setLightbox((i) => (i === null ? i : (i + 1) % showcase.length))}
             ctaLabel={c.heroPrimary}
-            waLabel={isEs ? "Consultar por WhatsApp" : "Ask on WhatsApp"}
-            waHref={waLink(c.finalBody)}
-            hospitri={SITE.hospitri}
+            waHref={waLink(c.bookingDirectMessage)}
           />
         )}
 

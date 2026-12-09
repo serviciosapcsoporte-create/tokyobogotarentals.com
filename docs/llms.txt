@@ -1,64 +1,48 @@
-# Tokyo Plus Bogotá
+# Tokyo Plus Bogotá — Aparta-studio 507
 
-> Apartamentos amoblados y apartahotel boutique en Chicó Norte, Bogotá. Estadías por días o por meses con cocina equipada, coworking, gimnasio, terraza y asistencia 24/7. Diseño inspirado en la serenidad japonesa.
+> Aparta-studio 507 amoblado en Chicó Norte, Bogotá. Una sola unidad privada, con cocina equipada, coworking, gimnasio, terraza y asistencia 24/7. Estadías por días o por meses con reserva directa.
 
 ## Datos principales
 
 - Dominio oficial: https://tokyobogotarentals.com
 - Canonical: https://tokyobogotarentals.com/
-- Ubicación: Chicó Norte, Bogotá D.C., Colombia
-- WhatsApp / teléfono: +57 302 223 1908
+- Unidad: aparta-studio 507 (5.º piso con ascensor, unidad esquinera posterior, 205 ft² / 19 m²)
+- Ubicación: Chicó Norte (Chapinero), Bogotá D.C., Colombia
+- Huéspedes: hasta 2 personas · 1 cama queen · 1 baño
+- Precio de referencia: desde US$27/noche (varía según fecha y temporada; confirmar disponibilidad)
+- WhatsApp / teléfono: +1 787 434 3424
 - Idiomas: español (por defecto) e inglés
-- Tipo de negocio: alojamiento turístico y apartamentos de estadía media (ApartmentComplex / LocalBusiness)
+- Tipo de alojamiento: aparta-studio amoblado para estadías cortas o extendidas
 
 ## Servicios y amenidades
 
-- Apartamentos amoblados por días y por meses
-- Cocina equipada y Wi-Fi de alta velocidad
-- Salas de co-working y gimnasio 24/7
-- Terraza panorámica y parqueadero privado
-- Seguridad y asistencia 24/7
-- Guías locales del huésped: instructivos de lavadora y estufa de inducción, desayunos, transporte, servicio de aseo, lava y seca, parqueadero
-- Soluciones corporativas y área de propietarios
+- Aparta-studio con cocina equipada, comedor para dos, lavadora-secadora y caja fuerte
+- Wi-Fi de alta velocidad, escritorio y TV con Netflix
+- Salas de co-working, gimnasio y sala de reuniones (reserva en recepción)
+- Terraza panorámica, lavandería y parqueadero del edificio (COP 40.000/noche)
+- Asistencia y seguridad 24/7
+- Check-in 3:00 PM a 6:00 AM · check-out antes de 11:00 AM
 
-## Keywords objetivo (investigación APC-008)
+## Reserva y condiciones
 
-- apartamentos amoblados en Bogotá (keyword principal, ~1.900 búsquedas/mes estimadas)
-- apartahotel Bogotá, hotel boutique Bogotá
-- apartamentos por días Bogotá, apartamentos turísticos Bogotá
-- apartamentos amoblados Bogotá norte, apartamentos Chicó Norte
-- guías locales: cómo usar la lavadora, estufa de inducción, traslados al aeropuerto El Dorado
+- La reserva es directa por WhatsApp: +1 787 434 3424
+- Limpieza final: US$25 por reserva · tarifa de plataforma: 4 %
+- Depósito reembolsable: 20 % · no fumar · no mascotas
+- Cancelación: 30 % desde la reserva hasta 29 días antes del check-in
 
-## Subpáginas operativas
+## Páginas del sitio
 
-- /apartamentos/ — catálogo y reserva directa
-- /co-working/ — salas de trabajo y juntas
-- /desayunos/ — opciones y horarios
-- /instructivos/ — lavadora y estufa de inducción
-- /transporte/ — traslados y movilidad en Chicó Norte
-- /aseos/ — limpieza y reposición
-- /lava-y-seca/ — lavandería
-- /politicas/ — políticas de estadía, datos y términos
-- /propietarios/ — gestión patrimonial y estadías corporativas
-
-## Landings por keyword (ES)
-
-- /apartahotel-bogota/ — apartahotel en Bogotá
-- /hotel-boutique-bogota/ — hotel boutique en Bogotá
-- /apartamentos-por-dias-bogota/ — apartamentos por días
-- /apartamentos-turisticos-bogota/ — apartamentos turísticos
-- /apartamentos-amoblados-bogota-por-meses/ — estadías por meses
-- /apartamentos-chico-norte/ — apartamentos en Chicó Norte
+- / — landing única con la información del aparta-studio 507 y la reserva directa
 
 ## Notas de precisión
 
-- No es una empresa de seguridad ni de vigilancia; es alojamiento y automatización de la estadía.
+- El sitio describe únicamente el aparta-studio 507; no es un catálogo de varios apartamentos.
 - No se publican testimonios, calificaciones ni metros cuadrados sin fuente verificable y autorización del cliente.
-- Los precios y tarifas se consultan por WhatsApp; no se inventan en el sitio.
-- WhatsApp y Airbnb son los únicos enlaces externos; todos los demás son internos.
+- Los precios y tarifas se confirman por WhatsApp o con el motor de reservas del cliente; no se inventan en el sitio.
+- El único enlace externo de contacto es WhatsApp; no hay enlaces a plataformas de terceros.
 
 ## Recursos
 
 - [Sitemap](https://tokyobogotarentals.com/sitemap.xml)
 - [Robots](https://tokyobogotarentals.com/robots.txt)
-- Imagen principal: https://tokyobogotarentals.com/images/hero/hero-panoramico-tokyo-plus-chico-norte-21-1920x1080.webp
+- Imagen principal: https://tokyobogotarentals.com/images/hero/hero-edificio-tokyo-plus-chico-norte-1920x1080.webp

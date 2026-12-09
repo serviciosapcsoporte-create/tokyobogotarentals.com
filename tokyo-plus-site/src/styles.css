@@ -388,7 +388,7 @@ h3 { font-size: 1.15rem; }
 /* Micro-texto de transparencia: se alquila una unidad privada, no el edificio */
 .hero-note {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.5rem;
   margin-top: 0.9rem;
   padding-top: 0.7rem;
@@ -402,6 +402,7 @@ h3 { font-size: 1.15rem; }
   flex: 0 0 auto;
   width: 6px;
   height: 6px;
+  margin-top: 0.42em;
   border-radius: 50%;
   background: var(--color-accent);
 }
@@ -632,18 +633,23 @@ h3 { font-size: 1.15rem; }
 .showcase-media img { display:block; width:100%; height:auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 220ms var(--ease-out); }
 .showcase-media:hover img { transform: scale(1.01); }
 /* Terraza / bloque guía: imagen más contenida en landing (solo este bloque) */
+#bloque-condiciones.showcase { padding-top: 1.5rem; padding-bottom: 2rem; }
+#bloque-condiciones .showcase-media { margin: 0; align-self: start; }
 #bloque-condiciones .showcase-media img {
+  display: block;
   aspect-ratio: auto;
   width: 100%;
-  height: 260px;
-  max-height: 260px;
+  height: 230px;
+  max-height: 230px;
   object-fit: cover;
+  margin: 0;
 }
 @media (min-width: 768px) {
-  #bloque-condiciones .showcase-media img { height: 320px; max-height: 320px; }
+  #bloque-condiciones.showcase { padding-top: 1.75rem; padding-bottom: 2.5rem; }
+  #bloque-condiciones .showcase-media img { height: 280px; max-height: 280px; }
 }
 @media (min-width: 1200px) {
-  #bloque-condiciones .showcase-media img { height: 400px; max-height: 400px; }
+  #bloque-condiciones .showcase-media img { height: 320px; max-height: 320px; }
 }
 .showcase-zoom {
   position: absolute; right: 0.85rem; bottom: 0.85rem;
