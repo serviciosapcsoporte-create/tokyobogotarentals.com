@@ -45,4 +45,4 @@
 
 - [Sitemap](https://tokyobogotarentals.com/sitemap.xml)
 - [Robots](https://tokyobogotarentals.com/robots.txt)
-- Imagen principal: https://tokyobogotarentals.com/images/hero/hero-edificio-tokyo-plus-chico-norte-1920x1080.webp
+- Imagen principal: https://tokyobogotarentals.com/images/507/hero-tokyo-plus-edificio-atardecer-1000x1000.webp
