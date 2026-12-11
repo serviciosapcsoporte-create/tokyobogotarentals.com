@@ -10,21 +10,45 @@
  *   migrarlos a tokyobogotarentals.com cuando esas páginas existan en el dominio nuevo.
  */
 
+export type Locale = "es" | "en";
+
+/**
+ * Contactos autorizados por el cliente (SOP Pasos 1 y 7).
+ * El número +1 787 434 3424 NO existe y quedó retirado del sitio.
+ */
+export const CONTACTS = {
+  es: {
+    name: "Alex",
+    phone: "573012489659",
+    display: "+57 301 248 9659",
+    email: "",
+  },
+  en: {
+    name: "Bob",
+    phone: "573105638761",
+    display: "+57 310 563 8761",
+    email: "b.guilmartin@gmail.com",
+  },
+} as const;
+
+export const contactFor = (locale: Locale) => CONTACTS[locale];
+
 export const SITE = {
   domain: "https://tokyobogotarentals.com",
-  /** WhatsApp de contacto/reservas (número indicado por el cliente). */
-  whatsapp: "17874343424",
+  /** WhatsApp por defecto del sitio (español). */
+  whatsapp: CONTACTS.es.phone,
+  /** Ficha oficial de reserva del aparta-studio 507 en Hospitri. */
+  bookingUrl:
+    "https://booking.hospitri.com/vacation/apartment-bogota-modern-studio-central-area-gym-north-chico-802566.html",
   legacy: "https://www.tokyoplusbogota.com",
 } as const;
 
-export type Locale = "es" | "en";
+export const waLink = (message: string, locale: Locale = "es") =>
+  `https://wa.me/${CONTACTS[locale].phone}?text=${encodeURIComponent(message)}`;
 
-export const waLink = (message: string) =>
-  `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
-
-/** Alias de compatibilidad: mismo número de WhatsApp del cliente. */
-export const bookingWaLink = (message: string) =>
-  `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
+/** Alias de compatibilidad: mismo canal de WhatsApp por idioma. */
+export const bookingWaLink = (message: string, locale: Locale = "es") =>
+  `https://wa.me/${CONTACTS[locale].phone}?text=${encodeURIComponent(message)}`;
 
 export const gallery = [
   {
@@ -332,12 +356,12 @@ export const copy = {
     navPropietarios: "Propietarios",
     reserve: "Reservar",
     langLabel: "Idioma",
-    heroEyebrow: "TOKYO PLUS · APARTA-STUDIO 507",
+    heroEyebrow: "TOKYO PLUS · APTO #507 · CHICÓ NORTE, BOGOTÁ",
     heroTitle: "Tokyo Plus – Aparta-studio 507 amoblado en Bogotá",
     heroLead:
       "Aparta-studio 507 amoblado con servicios para estadías cortas o extendidas en Chicó, norte de Bogotá, cerca de la Calle 100 y la Autopista Norte. Una opción práctica para viajes de negocio, con cocina equipada, coworking, gimnasio y terraza.",
-    heroNote: "Desde US$27/noche · alquiler por días o meses · unidad privada: aparta-studio 507 de Tokyo Plus, no el edificio completo",
-    heroPrimary: "Reservar directo",
+    heroNote: "Desde US$27/noche · alquiler por días o meses · unidad privada: aparta-studio 507 de Tokyo Plus",
+    heroPrimary: "Reserva ahora",
     heroSecondary: "Conocer el 507",
     heroCaption: "Tokyo Plus · Aparta-studio 507 · Chicó Norte, Bogotá",
     bookingDirectMessage:
@@ -360,64 +384,114 @@ export const copy = {
     showcaseBlocks: [
       {
         id: "estudio",
-        eyebrow: "EL ESTUDIO",
-        title: "Un estudio amoblado, listo para llegar",
-        body: "Aparta-studio 507 de Tokyo Plus (no es todo el edificio), en North Chicó, Chapinero, Bogotá. 205 ft² (19 m²), 5.º piso con ascensor, unidad esquinera posterior.",
+        eyebrow: "EL APARTA-STUDIO 507",
+        title: "Un aparta-studio amoblado, listo para llegar",
+        body: "Apto #507 · Aparta-studio amoblado de Tokyo Plus en North Chicó, Chapinero, Bogotá. 205 ft² (19 m²), 5.º piso con ascensor, unidad esquinera posterior.",
         items: [
-          "Cama queen, cocina moderna y comedor para dos",
-          "Lavadora-secadora todo en uno y caja fuerte",
-          "Wi-Fi de alta velocidad, escritorio integrado y TV con Netflix",
-          "Flores y fruta fresca a la llegada",
-          "A 30–45 min del aeropuerto El Dorado, según el tráfico",
+          "Apto #507 · Cama queen con ropa de cama y almohadas",
+          "Espejo de cuerpo entero y ventanal con luz natural",
+          "Escritorio y silla para trabajar",
+          "Wi-Fi de alta velocidad y TV con Netflix",
+          "Caja fuerte y espacio de guardado",
         ],
-        src: "/images/galeria/galeria-estudio-01.webp",
-        alt: "Aparta-studio 507 amoblado en Tokyo Plus, North Chicó, Bogotá",
+        src: "/images/507/aparta-studio-507-dormitorio-cama-queen.webp",
+        alt: "Dormitorio del aparta-studio 507 con cama queen, espejo y ventanal en Tokyo Plus, Chicó Norte, Bogotá",
       },
       {
-        id: "edificio",
-        eyebrow: "SERVICIOS DEL EDIFICIO",
-        title: "Comodidades que facilitan tu estadía",
-        body: "Áreas comunes y servicios del edificio Tokyo Plus en North Chicó, Bogotá, disponibles para los huéspedes del estudio.",
+        id: "cocina",
+        eyebrow: "COCINA EQUIPADA",
+        title: "Cocina equipada para cocinar como en casa",
+        body: "Cocina lineal con inducción, microondas, nevera y lavadora-secadora integrada: todo lo necesario para una estadía corta o un mes completo.",
         items: [
-          "Coworking, gimnasio y sala de conferencias (reserva en recepción)",
-          "Lavandería y terraza panorámica con vista a la ciudad y montañas",
-          "Parqueadero: COP 40.000/noche (aprox. US$ 12)",
-          "Lun–sáb 6:00 AM a 10:00 PM; salida posible domingos; lote público al lado",
+          "Inducción y campana extractora",
+          "Microondas y nevera",
+          "Lavadora-secadora todo en uno",
+          "Lavaplatos con grifo negro",
+          "Menaje y utensilios básicos",
         ],
-        src: "/images/galeria/galeria-areas-comunes-01.webp",
-        alt: "Áreas comunes y servicios del edificio Tokyo Plus en North Chicó, Bogotá",
+        src: "/images/507/aparta-studio-507-cocina-equipada.webp",
+        alt: "Cocina equipada del aparta-studio 507 con lavadora-secadora, nevera y microondas en Tokyo Plus, Bogotá",
       },
       {
-        id: "entorno",
-        eyebrow: "UBICACIÓN Y ENTORNO",
-        title: "North Chicó, conectado con lo que necesitas",
-        body: "El estudio queda en North Chicó, Chapinero, Bogotá: una zona práctica para viajes de negocios, turismo o estadías largas.",
+        id: "comedor",
+        eyebrow: "COMEDOR Y ESTAR",
+        title: "Mesa para dos y un espacio que se adapta",
+        body: "Comedor para dos junto a la cocina, con TV y espejo de cuerpo entero. Un solo ambiente bien resuelto para comer, trabajar y descansar.",
         items: [
-          "Parada de TransMilenio al frente; Subway y Dunkin' Donuts en el edificio",
-          "Farmacias y Olímpica a pocos pasos; Smart Fit a ~15 min a pie",
-          "Ciclorrutas, Zona G, Zona T, museos y centro histórico",
-          "Mercado de Usaquén: fines de semana y festivos, ~15 min en taxi",
+          "Mesa redonda para dos personas",
+          "TV con Netflix",
+          "Espejo de cuerpo entero",
+          "Iluminación cálida y luz natural",
+          "Fruta fresca de bienvenida",
         ],
-        src: "/images/galeria/galeria-areas-comunes-03.webp",
-        alt: "Entorno y ubicación de Tokyo Plus en North Chicó, Chapinero, Bogotá",
+        src: "/images/507/aparta-studio-507-comedor-dos-personas.webp",
+        alt: "Comedor para dos personas con mesa redonda, TV y espejo en el aparta-studio 507, Chicó Norte, Bogotá",
       },
       {
-        id: "condiciones",
-        eyebrow: "HORARIOS Y CONDICIONES",
-        title: "Condiciones claras antes de reservar",
-        body: "Información clave del aparta-studio 507 de Tokyo Plus para que planifiques tu llegada con tranquilidad.",
+        id: "recepcion",
+        eyebrow: "RECEPCIÓN Y SERVICIOS",
+        title: "Check-in acompañado y asistencia 24/7",
+        body: "Lobby con recepción, sala de espera y acompañamiento del equipo Tokyo Plus. Check-in de 3:00 PM a 6:00 AM y asistencia durante toda la estadía.",
         items: [
-          "Check-in: 3:00 PM a 6:00 AM, todos los días",
-          "Check-out: antes de las 11:00 AM",
-          "Limpieza final US$ 25/reserva · Tarifa de plataforma 4 %",
-          "Depósito reembolsable 20 % · No fumar · No mascotas",
-          "Cancelación: 30 % desde la reserva hasta 29 días antes del check-in",
+          "Recepción y check-in acompañado",
+          "Asistencia 24/7",
+          "Sala de espera con sofá y sillón",
+          "Coworking, gimnasio y terraza en el edificio",
+          "Lavandería y parqueadero (COP 40.000/noche)",
         ],
-        src: "/images/amenities/terraza/terraza-panoramica-vista-ciudad-bogota.webp",
-        alt: "Terraza panorámica en Chicó Norte, Bogotá — Tokyo Plus",
+        src: "/images/507/tokyo-plus-recepcion-lobby.webp",
+        alt: "Recepción y lobby de Tokyo Plus con sofá azul y sala de espera en Chicó Norte, Bogotá",
+      },
+      {
+        id: "descanso",
+        eyebrow: "DESCANSO",
+        title: "Silencio, blackout y una cama queen",
+        body: "Dormitorio con cortina blackout, cama queen y escritorio junto a la ventana. Luz y ruido bajo control para descansar después de un día en Bogotá.",
+        items: [
+          "Cortina blackout",
+          "Cama queen con almohadas",
+          "Escritorio con silla",
+          "Flores frescas de bienvenida",
+          "Ventanal con vista a la ciudad",
+        ],
+        src: "/images/507/aparta-studio-507-dormitorio-blackout.webp",
+        alt: "Dormitorio del aparta-studio 507 con cama queen, cortina blackout y escritorio en Tokyo Plus, Bogotá",
+      },
+      {
+        id: "gimnasio",
+        eyebrow: "GIMNASIO",
+        title: "Gimnasio equipado en el edificio",
+        body: "Cintas, pesas, balones y zona funcional con vista a la ciudad y a las montañas. Disponible para los huéspedes del 507 dentro de Tokyo Plus.",
+        items: [
+          "Cinta de correr y bicicleta",
+          "Pesas, barras y balones",
+          "Zona funcional con ventanal",
+          "Vista a la ciudad y las montañas",
+          "Acceso para huéspedes del edificio",
+        ],
+        src: "/images/507/tokyo-plus-gimnasio-equipado.webp",
+        alt: "Gimnasio de Tokyo Plus con cinta de correr, pesas y vista a la ciudad en Chicó Norte, Bogotá",
       },
     ],
-    factsEyebrow: "NORTH CHICÓ · CHAPINERO · BOGOTÁ",
+
+    conditionsEyebrow: "HORARIOS Y CONDICIONES",
+    conditionsTitle: "Condiciones claras antes de reservar",
+    conditionsBody: "Información clave del Apto #507 de Tokyo Plus para que planifiques tu llegada con tranquilidad.",
+    conditionsItems: [
+      "Check-in: 3:00 PM a 6:00 AM, todos los días",
+      "Check-out: antes de las 11:00 AM",
+      "Limpieza final US$ 25/reserva · Tarifa de plataforma 4 %",
+      "Depósito reembolsable 20 % · No fumar · No mascotas",
+      "Cancelación: 30 % desde la reserva hasta 29 días antes del check-in",
+    ],
+
+    stripEyebrow: "GALERÍA",
+    stripTitle: "Lo que rodea al Apto #507",
+    stripBody:
+      "El aparta-studio, el coworking, la terraza y el edificio visto desde arriba.",
+    stripHint: "Pasa el cursor para detener la cinta.",
+
+    factsEyebrow: "APTO #507 · NORTH CHICÓ · CHAPINERO · BOGOTÁ",
     factsTitle: "Ficha del estudio",
     factBlocks: [
       {
@@ -587,12 +661,12 @@ export const copy = {
     navPropietarios: "Owners",
     reserve: "Book now",
     langLabel: "Language",
-    heroEyebrow: "TOKYO PLUS · APARTA-STUDIO 507",
+    heroEyebrow: "TOKYO PLUS · APT #507 · CHICÓ NORTE, BOGOTÁ",
     heroTitle: "Tokyo Plus – Furnished Aparta-studio 507 in Bogotá",
     heroLead:
       "Furnished aparta-studio 507 with services for short or extended stays in Chicó, north Bogotá, near Calle 100 and Autopista Norte. A practical option for business trips, with equipped kitchen, coworking, gym and terrace.",
-    heroNote: "From US$27/night · daily or monthly stays · private unit: Tokyo Plus aparta-studio 507, not the entire building",
-    heroPrimary: "Book direct",
+    heroNote: "From US$27/night · daily or monthly stays · private unit: Tokyo Plus aparta-studio 507",
+    heroPrimary: "Book now",
     heroSecondary: "See studio 507",
     heroCaption: "Tokyo Plus · Aparta-studio 507 · Chicó Norte, Bogotá",
     bookingDirectMessage:
@@ -615,64 +689,114 @@ export const copy = {
     showcaseBlocks: [
       {
         id: "estudio",
-        eyebrow: "THE STUDIO",
-        title: "A furnished studio, ready when you arrive",
-        body: "Tokyo Plus aparta-studio 507 (not the whole building), in North Chicó, Chapinero, Bogotá. 205 ft² (19 m²), 5th floor with elevator, rear corner unit.",
+        eyebrow: "APARTA-STUDIO 507",
+        title: "A furnished aparta-studio, ready to move in",
+        body: "Apt #507 · Furnished aparta-studio at Tokyo Plus in North Chicó, Chapinero, Bogotá. 205 ft² (19 m²), 5th floor with elevator, rear corner unit.",
         items: [
-          "Queen bed, modern kitchen and dining for two",
-          "All-in-one washer-dryer and in-room safe",
-          "High-speed Wi-Fi, built-in desk and TV with Netflix",
-          "Flowers and fresh fruit on arrival",
-          "30–45 min from El Dorado airport, depending on traffic",
+          "Queen bed with linens and pillows",
+          "Full-length mirror and a window with natural light",
+          "Desk and chair for working",
+          "High-speed Wi-Fi and TV with Netflix",
+          "Safe and storage space",
         ],
-        src: "/images/galeria/galeria-estudio-01.webp",
-        alt: "Furnished aparta-studio 507 at Tokyo Plus, North Chicó, Bogotá",
+        src: "/images/507/aparta-studio-507-dormitorio-cama-queen.webp",
+        alt: "Bedroom of aparta-studio 507 with a queen bed, mirror and window at Tokyo Plus, Chicó Norte, Bogotá",
       },
       {
-        id: "edificio",
-        eyebrow: "BUILDING AMENITIES",
-        title: "Amenities that make your stay easier",
-        body: "Common areas and building services at Tokyo Plus in North Chicó, Bogotá, available to studio guests.",
+        id: "cocina",
+        eyebrow: "EQUIPPED KITCHEN",
+        title: "An equipped kitchen to cook like at home",
+        body: "Linear kitchen with induction cooktop, microwave, fridge and a built-in washer-dryer: everything you need for a short stay or a full month.",
         items: [
-          "Coworking, gym and conference room (book at reception)",
-          "Laundry and rooftop terrace with city and mountain views",
-          "Parking: COP 40,000/night (about US$ 12)",
-          "Mon–Sat 6:00 AM–10:00 PM; Sunday exit possible; public lot next door",
+          "Induction cooktop and extractor hood",
+          "Microwave and fridge",
+          "All-in-one washer-dryer",
+          "Sink with black faucet",
+          "Basic cookware and utensils",
         ],
-        src: "/images/galeria/galeria-areas-comunes-01.webp",
-        alt: "Common areas and building amenities at Tokyo Plus in North Chicó, Bogotá",
+        src: "/images/507/aparta-studio-507-cocina-equipada.webp",
+        alt: "Equipped kitchen of aparta-studio 507 with washer-dryer, fridge and microwave at Tokyo Plus, Bogotá",
       },
       {
-        id: "entorno",
-        eyebrow: "LOCATION & AREA",
-        title: "North Chicó, connected to what you need",
-        body: "The studio is in North Chicó, Chapinero, Bogotá: a practical area for business travel, tourism or longer stays.",
+        id: "comedor",
+        eyebrow: "DINING AND LIVING",
+        title: "A table for two and a space that adapts",
+        body: "Dining for two next to the kitchen, with a TV and a full-length mirror. One well-resolved space to eat, work and rest.",
         items: [
-          "TransMilenio stop across the street; Subway and Dunkin' Donuts in the building",
-          "Pharmacies and Olímpica steps away; Smart Fit about 15 min on foot",
-          "Bike lanes, Zona G, Zona T, museums and historic center",
-          "Usaquén market: weekends and holidays, about 15 min by taxi",
+          "Round table for two",
+          "TV with Netflix",
+          "Full-length mirror",
+          "Warm lighting and natural light",
+          "Fresh welcome fruit",
         ],
-        src: "/images/galeria/galeria-areas-comunes-03.webp",
-        alt: "Location and surroundings of Tokyo Plus in North Chicó, Chapinero, Bogotá",
+        src: "/images/507/aparta-studio-507-comedor-dos-personas.webp",
+        alt: "Dining area for two with a round table, TV and mirror in aparta-studio 507, Chicó Norte, Bogotá",
       },
       {
-        id: "condiciones",
-        eyebrow: "HOURS & POLICIES",
-        title: "Clear details before you book",
-        body: "Key information for the Tokyo Plus studio apartment so you can plan your arrival with confidence.",
+        id: "recepcion",
+        eyebrow: "RECEPTION AND SERVICES",
+        title: "Assisted check-in and 24/7 support",
+        body: "Lobby with reception, waiting area and support from the Tokyo Plus team. Check-in from 3:00 PM to 6:00 AM and assistance throughout your stay.",
         items: [
-          "Check-in: 3:00 PM to 6:00 AM, daily",
-          "Check-out: before 11:00 AM",
-          "Final cleaning US$ 25/booking · Platform fee 4%",
-          "Refundable deposit 20% · No smoking · No pets",
-          "Cancellation: 30% from booking until 29 days before check-in",
+          "Reception and assisted check-in",
+          "24/7 assistance",
+          "Waiting area with sofa and armchair",
+          "Coworking, gym and terrace in the building",
+          "Laundry and parking (COP 40,000/night)",
         ],
-        src: "/images/amenities/terraza/terraza-panoramica-vista-ciudad-bogota.webp",
-        alt: "Panoramic terrace in Chicó Norte, Bogotá — Tokyo Plus",
+        src: "/images/507/tokyo-plus-recepcion-lobby.webp",
+        alt: "Tokyo Plus reception and lobby with a blue sofa and waiting area in Chicó Norte, Bogotá",
+      },
+      {
+        id: "descanso",
+        eyebrow: "REST",
+        title: "Quiet, blackout and a queen bed",
+        body: "Bedroom with a blackout blind, queen bed and a desk by the window. Light and noise under control to rest after a day in Bogotá.",
+        items: [
+          "Blackout blind",
+          "Queen bed with pillows",
+          "Desk with chair",
+          "Fresh welcome flowers",
+          "Window with city view",
+        ],
+        src: "/images/507/aparta-studio-507-dormitorio-blackout.webp",
+        alt: "Bedroom of aparta-studio 507 with a queen bed, blackout blind and desk at Tokyo Plus, Bogotá",
+      },
+      {
+        id: "gimnasio",
+        eyebrow: "GYM",
+        title: "A fully equipped gym in the building",
+        body: "Treadmills, weights, balls and a functional area with views of the city and the mountains. Available to guests of studio 507 at Tokyo Plus.",
+        items: [
+          "Treadmill and bike",
+          "Weights, bars and balls",
+          "Functional area with window",
+          "City and mountain views",
+          "Access for building guests",
+        ],
+        src: "/images/507/tokyo-plus-gimnasio-equipado.webp",
+        alt: "Tokyo Plus gym with treadmill, weights and city views in Chicó Norte, Bogotá",
       },
     ],
-    factsEyebrow: "NORTH CHICÓ · CHAPINERO · BOGOTÁ",
+
+    conditionsEyebrow: "TIMES AND CONDITIONS",
+    conditionsTitle: "Clear conditions before you book",
+    conditionsBody: "Key information about Apt #507 at Tokyo Plus so you can plan your arrival with peace of mind.",
+    conditionsItems: [
+      "Check-in: 3:00 PM to 6:00 AM, every day",
+      "Check-out: before 11:00 AM",
+      "Final cleaning US$ 25/booking · Platform fee 4%",
+      "Refundable deposit 20% · No smoking · No pets",
+      "Cancellation: 30% from booking until 29 days before check-in",
+    ],
+
+    stripEyebrow: "GALLERY",
+    stripTitle: "What surrounds Apt #507",
+    stripBody:
+      "The studio, the coworking room, the terrace and the building seen from above.",
+    stripHint: "Hover to pause the strip.",
+
+    factsEyebrow: "APT #507 · NORTH CHICÓ · CHAPINERO · BOGOTÁ",
     factsTitle: "Studio facts",
     factBlocks: [
       {

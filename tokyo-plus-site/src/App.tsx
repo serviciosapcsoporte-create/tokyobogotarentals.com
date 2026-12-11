@@ -1,15 +1,62 @@
 import { useEffect, useState } from "react";
 import {
   SITE,
+  contactFor,
   copy,
   waLink,
   type Locale,
 } from "./content";
 
 const HERO_ALT_ES =
-  "Vista exterior del edificio Tokyo Plus, con el aparta-studio 507 amoblado en Chicó, Bogotá";
+  "Fachada del edificio Tokyo Plus al atardecer, con la terraza iluminada y el aviso Tokyo+, en Chicó Norte, Bogotá";
 const HERO_ALT_EN =
-  "Exterior of the Tokyo Plus building, home of the furnished aparta-studio 507 in Chicó, Bogotá";
+  "Tokyo Plus building facade at dusk, with the lit rooftop terrace and Tokyo+ sign in Chicó Norte, Bogotá";
+
+/** Isotipo oficial de WhatsApp (Simple Icons, licencia CC0). */
+const WA_PATH =
+  "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z";
+
+const WhatsAppIcon = ({ className }: { className?: string }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d={WA_PATH} />
+  </svg>
+);
+
+
+/** Cinta de galería (fotos #14, #17, #22, #26 y #36 del PDF del cliente). */
+const STRIP = [
+  {
+    src: "/images/507/strip-01-aparta-studio-cocina-comedor.webp",
+    altEs: "Cocina equipada y comedor con ventanal, en Tokyo Plus Bogotá",
+    altEn: "Equipped kitchen and dining area with a window, at Tokyo Plus Bogotá",
+  },
+  {
+    src: "/images/507/strip-02-coworking-sala-reuniones.webp",
+    altEs: "Sala de coworking de Tokyo Plus con mesa de trabajo, sillas ergonómicas y TV",
+    altEn: "Tokyo Plus coworking room with a work table, ergonomic chairs and TV",
+  },
+  {
+    src: "/images/507/strip-03-edificio-tokyo-plus-vista-aerea.webp",
+    altEs: "Vista aérea del edificio Tokyo Plus y el parqueadero en Chicó Norte, Bogotá",
+    altEn: "Aerial view of the Tokyo Plus building and its parking area in Chicó Norte, Bogotá",
+  },
+  {
+    src: "/images/507/strip-04-aparta-studio-cocina-detalle.webp",
+    altEs: "Cocina del aparta-studio con nevera, microondas y lavadora-secadora",
+    altEn: "Kitchen of the aparta-studio with fridge, microwave and washer-dryer",
+  },
+  {
+    src: "/images/507/strip-05-terraza-tokyo-plus.webp",
+    altEs: "Terraza de Tokyo Plus con deck de madera, toboganes y vista a Chicó Norte",
+    altEn: "Tokyo Plus terrace with wooden deck, slides and views over Chicó Norte",
+  },
+] as const;
 
 function setMeta(selector: string, content: string, attr: "name" | "property" = "name") {
   const el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${selector}"]`);
@@ -41,7 +88,7 @@ function ShowcaseBlock({ block, index, onOpen, reverse }: { block: Showcase; ind
   );
 }
 
-function Lightbox({ blocks, index, onClose, onPrev, onNext, ctaLabel, waHref }: { blocks: readonly Showcase[]; index: number; onClose: () => void; onPrev: () => void; onNext: () => void; ctaLabel: string; waHref: string }) {
+function Lightbox({ blocks, index, onClose, onPrev, onNext, ctaLabel, ctaHref }: { blocks: readonly Showcase[]; index: number; onClose: () => void; onPrev: () => void; onNext: () => void; ctaLabel: string; ctaHref: string }) {
   const block = blocks[index];
   if (!block) return null;
   return (
@@ -59,7 +106,7 @@ function Lightbox({ blocks, index, onClose, onPrev, onNext, ctaLabel, waHref }: 
           <h3 className="lightbox-title">{block.title}</h3>
           <p className="lightbox-text">{block.body}</p>
           <div className="lightbox-actions">
-            <a className="btn btn-primary btn-sm" href={waHref} target="_blank" rel="noopener noreferrer">{ctaLabel}</a>
+            <a className="btn btn-primary btn-sm" href={ctaHref} target="_blank" rel="noopener noreferrer">{ctaLabel}</a>
           </div>
         </div>
         <div className="lightbox-nav">
@@ -76,6 +123,7 @@ export default function App() {
   const [lightbox, setLightbox] = useState<number | null>(null);
   const c = copy[locale];
   const isEs = locale === "es";
+  const contact = contactFor(locale);
   const tx = (es: string, en: string) => (isEs ? es : en);
 
   useEffect(() => {
@@ -120,8 +168,8 @@ export default function App() {
 
         <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label={isEs ? "Navegación principal" : "Main navigation"}>
           <a href="#bloque-estudio" onClick={() => setMenuOpen(false)}>{isEs ? "El estudio" : "The studio"}</a>
-          <a href="#bloque-entorno" onClick={() => setMenuOpen(false)}>{isEs ? "Ubicación" : "Location"}</a>
-          <a href="#guia-chico" onClick={() => setMenuOpen(false)}>{isEs ? "Guía" : "Guide"}</a>
+          <a href="#condiciones" onClick={() => setMenuOpen(false)}>{isEs ? "Condiciones" : "Conditions"}</a>
+          <a href="#guia-huesped" onClick={() => setMenuOpen(false)}>{isEs ? "Guía" : "Guide"}</a>
         </nav>
 
         <div className="header-actions">
@@ -143,7 +191,7 @@ export default function App() {
           </label>
           <a
             className="btn btn-primary btn-sm"
-            href={waLink(c.bookingDirectMessage)}
+            href={waLink(c.bookingDirectMessage, locale)}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -166,12 +214,12 @@ export default function App() {
         <section className="hero" id="inicio" aria-labelledby="hero-title">
           <figure className="hero-media">
             <img
-              src="/images/hero/hero-edificio-tokyo-plus-chico-norte-1920x1080.webp"
-              srcSet="/images/hero/hero-edificio-tokyo-plus-chico-norte-960x540.webp 960w, /images/hero/hero-edificio-tokyo-plus-chico-norte-1280x720.webp 1280w, /images/hero/hero-edificio-tokyo-plus-chico-norte-1920x1080.webp 1920w"
-              sizes="100vw"
+              src="/images/507/hero-tokyo-plus-edificio-atardecer-1000x1000.webp"
+              srcSet="/images/507/hero-tokyo-plus-edificio-atardecer-1000x1000.webp 1000w, /images/507/hero-tokyo-plus-edificio-atardecer-1600x1600.webp 1600w"
+              sizes="(min-width: 1024px) 700px, 100vw"
               alt={tx(HERO_ALT_ES, HERO_ALT_EN)}
-              width={1920}
-              height={1080}
+              width={1000}
+              height={1000}
               loading="eager"
               fetchPriority="high"
               decoding="async"
@@ -186,13 +234,44 @@ export default function App() {
               <div className="hero-actions">
                 <a
                   className="btn btn-primary"
-                  href={waLink(c.bookingDirectMessage)}
+                  href={SITE.bookingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   {c.heroPrimary}
                 </a>
-                <a className="btn btn-quiet" href="#bloque-estudio">{c.heroSecondary} <span aria-hidden="true">↗</span></a>
+                <span className="hero-domain">WWW.TOKYOBOGOTARENTALS.COM</span>
+                <a
+                  className="wa-contact"
+                  href={waLink(c.bookingDirectMessage, locale)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WhatsAppIcon className="wa-contact-icon" />
+                  <span>{contact.name} · {contact.display}</span>
+                </a>
+                <div className="qr-box" aria-label="QR code box - Reservar aquí">
+                  <a
+                    className="qr-link"
+                    href={SITE.bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img
+                      className="qr-image"
+                      src="/images/qr-hospitri.png"
+                      alt={tx(
+                        "Código QR para reservar el Apto #507 en Hospitri",
+                        "QR code to book Apt #507 on Hospitri"
+                      )}
+                      width={96}
+                      height={96}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                  <span className="qr-label">{tx("Reservar aquí", "Book here")}</span>
+                </div>
               </div>
               <p className="hero-note">{c.heroNote}</p>
             </div>
@@ -213,39 +292,7 @@ export default function App() {
 
         {showcase[2] && <ShowcaseBlock block={showcase[2]} index={2} onOpen={setLightbox} reverse={false} />}
 
-        {/* 5. UBICACIÓN Y GUÍA LOCAL */}
-                <section className="section section-location" id="guia-chico" aria-labelledby="location-title">
-          <figure className="location-media">
-            <img
-              src="/images/entorno/vista-urbana-chico-norte-desde-terraza.webp"
-              alt={tx("Vista de Chicó Norte, Bogotá, desde la terraza de Tokyo Plus", "View of Chicó Norte, Bogotá, from the Tokyo Plus terrace")}
-              loading="lazy"
-              decoding="async"
-              width={1400}
-              height={933}
-            />
-            <figcaption>CHICÓ NORTE · BOGOTÁ, COLOMBIA</figcaption>
-          </figure>
-          <div className="location-copy">
-            <p className="eyebrow">{c.locationEyebrow}</p>
-            <h2 id="location-title">{c.locationTitle}</h2>
-            <p className="section-intro">{c.locationBody}</p>
-            <ul className="tick-list">
-              {c.locationPoints.map((p) => <li key={p}>{p}</li>)}
-            </ul>
-            <h3>{c.guideTitle}</h3>
-            <ul className="guide-list">
-              {c.guide.map(([q, a]) => (
-                <li key={q}>
-                  <details>
-                    <summary>{q}</summary>
-                    <p>{a}</p>
-                  </details>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        {showcase[3] && <ShowcaseBlock block={showcase[3]} index={3} onOpen={setLightbox} reverse={true} />}
 
         {/* 5. PRUEBA SOCIAL VERIFICABLE (sin testimonios inventados) */}
         <section className="section section-trust" aria-labelledby="trust-title">
@@ -253,23 +300,62 @@ export default function App() {
             <p className="eyebrow">{c.trustEyebrow}</p>
             <h2 id="trust-title">{c.trustTitle}</h2>
             <p className="section-intro">{c.trustBody}</p>
-            <a className="btn btn-outline" href={waLink(c.bookingDirectMessage)} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn-outline" href={waLink(c.bookingDirectMessage, locale)} target="_blank" rel="noopener noreferrer">
               {c.trustDirect} <span aria-hidden="true">↗</span>
             </a>
           </div>
         </section>
 
-                {/* 7. GUÍA DEL HUÉSPED (enlaces operativos, fuera del menú de ventas) */}
-                {/* CENTRO DE GUÍAS LOCALES: sin enlaces salientes, vuelve al bloque del 507 */}
-                {/* FAQ */}
-                        <section className="section section-guides" aria-labelledby="guides-title">
+        {showcase[4] && <ShowcaseBlock block={showcase[4]} index={4} onOpen={setLightbox} reverse={true} />}
+
+        {showcase[5] && <ShowcaseBlock block={showcase[5]} index={5} onOpen={setLightbox} reverse={false} />}
+
+        {/* CINTA DESLIZANTE: se mueve sola y se detiene al pasar el mouse */}
+        <section className="section section-strip" aria-labelledby="strip-title">
+          <div className="section-heading">
+            <p className="eyebrow">{c.stripEyebrow}</p>
+            <h2 id="strip-title">{c.stripTitle}</h2>
+            <p className="section-intro">
+              {c.stripBody} <span className="strip-hint">{c.stripHint}</span>
+            </p>
+          </div>
+          <div className="strip" tabIndex={0} role="group" aria-label={isEs ? "Galería de fotos de Tokyo Plus" : "Tokyo Plus photo gallery"}>
+            <ul className="strip-track">
+              {[...STRIP, ...STRIP].map((item, i) => (
+                <li className="strip-item" key={`${item.src}-${i}`} aria-hidden={i >= STRIP.length ? true : undefined}>
+                  <img
+                    src={item.src}
+                    alt={i >= STRIP.length ? "" : tx(item.altEs, item.altEn)}
+                    width={1200}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="section section-conditions" id="condiciones" aria-labelledby="conditions-title">
+          <div className="section-heading">
+            <p className="eyebrow">{c.conditionsEyebrow}</p>
+            <h2 id="conditions-title">{c.conditionsTitle}</h2>
+            <p className="section-intro">{c.conditionsBody}</p>
+          </div>
+          <ul className="tick-list">
+            {c.conditionsItems.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </section>
+
+        {/* ÚLTIMA SECCIÓN: GUÍA DEL HUÉSPED (FAQ) */}
+        <section className="section section-guides" id="guia-huesped" aria-labelledby="guides-title">
           <div className="section-heading">
             <p className="eyebrow">{c.guideEyebrow}</p>
             <h2 id="guides-title">{c.hubTitle}</h2>
-            <p className="section-intro">{c.guideBody}</p>
+            <h3 className="guides-subtitle">{c.faqTitle}</h3>
+            <p className="section-intro">{c.faqBody}</p>
           </div>
-          <h3>{c.faqTitle}</h3>
-          <p className="section-intro">{c.faqBody}</p>
           <ul className="guide-list">
             {c.faq.map(([q, a]) => (
               <li key={q}>
@@ -281,8 +367,6 @@ export default function App() {
             ))}
           </ul>
         </section>
-
-        {showcase[3] && <ShowcaseBlock block={showcase[3]} index={3} onOpen={setLightbox} reverse={true} />}
 
       </main>
 
@@ -297,8 +381,15 @@ export default function App() {
           <p><a href={SITE.domain} rel="noopener noreferrer">{SITE.domain.replace("https://", "")}</a></p>
         </div>
         <div className="footer-col">
-          <a href={waLink(c.finalBody)} target="_blank" rel="noopener noreferrer">WhatsApp · +1 787 434 3424</a>
-          <a href={waLink(c.bookingDirectMessage)} target="_blank" rel="noopener noreferrer">{c.trustDirect}</a>
+          <div className="whatsapp-badge">
+            <WhatsAppIcon className="whatsapp-icon" />
+            <span className="whatsapp-name">{contact.name}</span>
+            <span className="whatsapp-number">{contact.display}</span>
+          </div>
+          <a href={waLink(c.finalBody, locale)} target="_blank" rel="noopener noreferrer">
+            WhatsApp · {contact.display}
+          </a>
+          <a href={waLink(c.bookingDirectMessage, locale)} target="_blank" rel="noopener noreferrer">{c.trustDirect}</a>
         </div>
         <p className="footer-rights">© {new Date().getFullYear()} {c.footerRights}</p>
       </footer>
@@ -311,13 +402,13 @@ export default function App() {
             onPrev={() => setLightbox((i) => (i === null ? i : (i - 1 + showcase.length) % showcase.length))}
             onNext={() => setLightbox((i) => (i === null ? i : (i + 1) % showcase.length))}
             ctaLabel={c.heroPrimary}
-            waHref={waLink(c.bookingDirectMessage)}
+            ctaHref={SITE.bookingUrl}
           />
         )}
 
 <a
         className="floating-whatsapp"
-        href={waLink(c.finalBody)}
+        href={waLink(c.finalBody, locale)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={isEs ? "Contactar a Tokyo Plus por WhatsApp" : "Contact Tokyo Plus on WhatsApp"}

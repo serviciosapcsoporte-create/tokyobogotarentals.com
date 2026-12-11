@@ -324,15 +324,15 @@ h3 { font-size: 1.15rem; }
   }
 }
 
-/* ---------- hero panorámico a ancho completo + tarjeta translúcida ---------- */
+/* ---------- hero: panel de texto a la izquierda + foto del edificio a la derecha ---------- */
 .hero {
-  --hero-position: 66% 42%; /* foto exterior del edificio: encuadre alto para no cortar la torre en móvil */
+  --hero-position: 62% 38%; /* móvil: encuadre sobre la fachada y el aviso TOKYO+ */
   position: relative;
   width: 100%;
   min-height: clamp(500px, 74vh, 600px);
   overflow: clip;
   overflow-x: clip;
-  background: var(--color-primary);
+  background: #fff; /* el mismo blanco de la tarjeta del H1 */
 }
 
 .hero-media {
@@ -344,17 +344,52 @@ h3 { font-size: 1.15rem; }
 }
 
 .hero-media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: var(--hero-position);
 }
 
+/* En móvil la foto va sola: sin velo encima */
 .hero-media::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgb(47 46 46 / 38%), transparent 65%);
+  background: none;
+}
+
+/* Desktop: dos columnas. La foto va a sangre en el 52 % derecho, completa y sin ampliar. */
+@media (min-width: 64rem) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 52%);
+    min-height: clamp(560px, 70vh, 700px);
+  }
+
+  .hero-media {
+    position: relative;
+    inset: auto;
+    grid-column: 2;
+    grid-row: 1;
+    height: 100%;
+  }
+
+  .hero-media img {
+    object-position: 56% 50%;
+  }
+
+  .hero-media::after {
+    /* la foto se funde con el panel blanco en la costura vertical */
+    background: linear-gradient(90deg, #fff 0%, rgb(255 255 255 / 0) 9%);
+  }
+
+  .hero-overlay {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0;
+  }
 }
 
 .hero-overlay {
@@ -371,12 +406,10 @@ h3 { font-size: 1.15rem; }
   max-width: 100%;
   margin-bottom: 3.25rem; /* espacio para el WhatsApp flotante en móvil */
   padding: clamp(24px, 3vw, 40px);
-  border: 1px solid rgb(255 255 255 / 65%);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
-  background-color: rgb(255 255 255 / 86%);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+  background-color: #fff;
+  box-shadow: 0 10px 30px rgb(47 46 46 / 10%);
   color: var(--color-text);
 }
 
@@ -407,6 +440,56 @@ h3 { font-size: 1.15rem; }
   background: var(--color-accent);
 }
 
+/* --- Paso 1: dominio, QR de Hospitri y contacto WhatsApp --- */
+.hero-actions { display: flex; align-items: center; }
+.hero-domain {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.qr-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.6rem 0.35rem 0.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+.qr-link { display: block; line-height: 0; }
+.qr-image { display: block; width: 4.1rem; height: 4.1rem; object-fit: contain; }
+.qr-label {
+  max-width: 7ch;
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.wa-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  color: var(--color-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.wa-contact-icon { flex: 0 0 auto; width: 1.45rem; height: 1.45rem; color: #25D366; }
+.wa-contact:hover { color: var(--color-accent); }
+
+@media (max-width: 47.99rem) {
+  /* En móvil el contacto va en su propia línea, lejos del botón flotante */
+  .wa-contact { flex: 1 1 100%; padding-left: 0; }
+}
+
 .hero-intro { background: var(--color-bg); border-bottom: 1px solid var(--color-border); }
 .hero-intro-inner { width: min(100% - 3rem, 72rem); margin-inline: auto; padding: 1.25rem 0 1.35rem; }
 .hero-intro .hero-lead { max-width: 62ch; margin: 0; font-size: clamp(0.98rem, 2.4vw, 1.08rem); color: var(--color-text-muted); }
@@ -427,10 +510,10 @@ h3 { font-size: 1.15rem; }
 }
 .hero-caption i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); }
 
-/* Móvil: la foto se ve completa (16:9) y la tarjeta va debajo, no encima */
+/* Móvil: la foto se ve completa y la tarjeta va debajo, no encima */
 @media (max-width: 47.99rem) {
   .hero { min-height: 0; }
-  .hero-media { position: relative; inset: auto; aspect-ratio: 16 / 9; }
+  .hero-media { position: relative; inset: auto; aspect-ratio: 1 / 1; }
   .hero-overlay { display: block; min-height: 0; padding: 0; }
   .hero-card { margin: -1.75rem 0.75rem 1rem; padding: 22px 20px; }
   .hero-caption { top: 0.75rem; right: 0.75rem; bottom: auto; }
@@ -499,7 +582,7 @@ h3 { font-size: 1.15rem; }
 }
 
 /* ---------- secciones ---------- */
-.section { padding: 4rem 1.25rem; }
+.section { --section-pad: 1.25rem; padding: 4rem var(--section-pad); }
 .section-heading { margin-bottom: 2.25rem; }
 .section-intro { margin-top: 0.85rem; }
 
@@ -703,6 +786,57 @@ h3 { font-size: 1.15rem; }
 .guide-list details[open] summary::after, .faq-list details[open] summary::after { content: "−"; }
 .guide-list p, .faq-list p { margin-top: 0.65rem; color: var(--color-text-muted); font-size: 0.88rem; line-height: 1.7; }
 
+/* Guía del huésped: subtítulo y acordeón alineados con el encabezado centrado */
+.section-guides .section-heading h3 { margin-top: 2rem; margin-bottom: 0.35rem; font-size: 1.05rem; }
+.section-guides .section-heading .section-intro { margin-inline: auto; }
+.section-guides .guide-list { max-width: 860px; margin-inline: auto; }
+
+/* ---------- cinta de galería (marquesina) ---------- */
+.section-strip { padding-bottom: 4.5rem; }
+.strip {
+  margin-inline: calc(var(--section-pad, 1.25rem) * -1);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+.strip-track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: strip-marquee 52s linear infinite;
+  will-change: transform;
+}
+.strip:hover .strip-track,
+.strip:focus-within .strip-track { animation-play-state: paused; }
+.strip-item { flex: 0 0 auto; width: clamp(220px, 24vw, 320px); margin-right: 0.9rem; }
+.strip-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+@keyframes strip-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+/* La pista de "pasa el cursor" solo tiene sentido donde hay cursor */
+.strip-hint { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .strip-hint { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .strip-track { animation: none; }
+}
+
+.section-conditions { background: var(--color-bg); border-top: 1px solid var(--color-border); }
+.section-conditions .tick-list { max-width: 640px; margin-inline: auto; }
+
 .section-trust { background: var(--color-primary); color: #fff; text-align: center; }
 .section-trust .eyebrow { color: #F4B8B9; }
 .section-trust .section-intro { color: #E0DFDF; margin-inline: auto; }
@@ -726,9 +860,13 @@ h3 { font-size: 1.15rem; }
 .site-footer { display: grid; gap: 1.25rem; padding: 2.5rem 1.25rem 1.5rem; background: var(--color-primary); color: #fff; }
 .site-footer .brand-mark { background: var(--color-accent); }
 .site-footer .brand-word small { color: #8F8F8F; }
-.footer-col { gap: 0.35rem; font-size: 0.83rem; color: #E0DFDF; }
+.footer-col { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.83rem; color: #E0DFDF; }
 .footer-label { margin-top: 0.6rem; color: #F4B8B9; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .footer-col a:hover { color: #F4B8B9; }
+.whatsapp-badge { display: inline-flex; align-items: center; gap: 0.45rem; color: #fff; font-size: 0.9rem; font-weight: 600; }
+.whatsapp-icon { flex: 0 0 auto; width: 1.35rem; height: 1.35rem; color: #25D366; }
+.whatsapp-name { color: #F4B8B9; }
+.whatsapp-number { color: #fff; }
 .footer-line { color: #fff; font-family: var(--font-display); font-size: 1rem; }
 .footer-rights { padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / 14%); color: #8F8F8F; font-size: 0.72rem; }
 
@@ -762,7 +900,7 @@ h3 { font-size: 1.15rem; }
 
   .facts-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .facts-tab { flex: 1 1 auto; }
-  .section { padding: 5.5rem 2rem; }
+  .section { --section-pad: 2rem; padding: 5.5rem var(--section-pad); }
   .proof-grid { grid-template-columns: repeat(3, 1fr); }
   .amenities-grid { grid-template-columns: repeat(3, 1fr); }
   .apartments-grid { grid-template-columns: repeat(2, 1fr); }
@@ -786,7 +924,7 @@ h3 { font-size: 1.15rem; }
   .hero-card { max-width: 560px; }
   h1 { font-size: clamp(3.6rem, 4.6vw, 5.1rem); }
   .hero-title { max-width: 18ch; font-size: clamp(2.15rem, 2.85vw, 3rem); }
-  .section { padding-inline: clamp(2rem, 5vw, 5rem); }
+  .section { --section-pad: clamp(2rem, 5vw, 5rem); padding-inline: var(--section-pad); }
   .section-heading { margin-bottom: 3.25rem; }
   .amenities-grid { grid-template-columns: repeat(3, 1fr); max-width: var(--page); margin-inline: auto; }
   .apartments-grid { grid-template-columns: repeat(4, 1fr); max-width: 1320px; margin-inline: auto; }
