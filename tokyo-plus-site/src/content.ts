@@ -57,6 +57,7 @@ export const ADDRESS = {
 /** Google Maps (GEO): búsqueda del predio y ruta hasta la dirección exacta. */
 export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS.full)}`;
 export const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS.full)}`;
+export const MAPS_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS.full)}&output=embed`;
 
 export const waLink = (message: string, locale: Locale = "es") =>
   `https://wa.me/${CONTACTS[locale].phone}?text=${encodeURIComponent(message)}`;

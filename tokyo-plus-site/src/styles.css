@@ -776,47 +776,51 @@ h3 { font-size: 1.15rem; }
 .section-faq .section-heading .section-intro { margin-inline: auto; }
 .section-faq .faq-list { max-width: 860px; margin-inline: auto; }
 
-/* ---------- ubicación: dirección exacta + accesos a Google Maps ---------- */
-.location-card {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.9rem 1.15rem;
-  max-width: 860px;
+/* ---------- ubicación: dirección exacta + mapa directo (GEO) ---------- */
+.location-layout {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 980px;
   margin: 2rem auto 0;
+}
+.location-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
   padding: 1.25rem 1.35rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
 }
-.location-pin {
-  display: inline-flex;
-  flex: 0 0 auto;
-  width: 2.7rem;
-  height: 2.7rem;
-  padding: 0.6rem;
-  border-radius: 50%;
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
-}
-.location-pin svg { width: 100%; height: 100%; }
 .location-address {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.12rem;
   font-style: normal;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--color-text);
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
 }
-.location-address strong { font-family: var(--font-display); font-size: 1.02rem; }
-.location-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-left: auto; }
-.location-actions .btn { min-height: 44px; }
-
-@media (max-width: 47.99rem) {
-  .location-card { padding: 1.1rem; }
-  .location-actions { width: 100%; margin-left: 0; }
-  .location-actions .btn { flex: 1 1 100%; }
+.location-address strong { color: var(--color-text); font-family: var(--font-display); font-size: 1.05rem; }
+.location-actions { display: flex; flex-wrap: wrap; gap: 0.8rem 1.25rem; }
+.location-map {
+  min-height: 320px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: #efecea;
+}
+.location-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border: 0;
+}
+@media (min-width: 48rem) {
+  .location-layout { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); align-items: stretch; }
+  .location-copy { justify-content: center; }
+  .location-map, .location-map iframe { min-height: 360px; }
 }
 
 /* ---------- cinta de galería (marquesina) ---------- */

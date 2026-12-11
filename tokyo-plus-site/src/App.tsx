@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   ADDRESS,
   MAPS_DIRECTIONS_URL,
+  MAPS_EMBED_URL,
   MAPS_URL,
   SITE,
   contactFor,
@@ -335,7 +336,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* UBICACIÓN: dirección exacta y accesos directos a Google Maps (GEO) */}
+        {/* UBICACIÓN: dirección exacta y mapa directo a Google Maps (GEO) */}
         <section className="section section-location" id="ubicacion" aria-labelledby="location-title">
           <div className="section-heading">
             <p className="eyebrow">{tx("UBICACIÓN", "LOCATION")}</p>
@@ -347,35 +348,30 @@ export default function App() {
               )}
             </p>
           </div>
-          <div className="location-card">
-            <span className="location-pin" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-                <circle cx="12" cy="10" r="2.6" stroke="currentColor" strokeWidth="1.6" />
-              </svg>
-            </span>
-            <address className="location-address">
-              <strong>{ADDRESS.unit}</strong>
-              <span>{ADDRESS.street}</span>
-              <span>{ADDRESS.city}</span>
-            </address>
-            <div className="location-actions">
-              <a
-                className="btn btn-primary"
-                href={MAPS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {tx("Ver en Google Maps", "View on Google Maps")}
-              </a>
-              <a
-                className="btn btn-quiet"
-                href={MAPS_DIRECTIONS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {tx("Cómo llegar", "Get directions")}
-              </a>
+          <div className="location-layout">
+            <div className="location-copy">
+              <address className="location-address">
+                <strong>{ADDRESS.unit}</strong>
+                <span>{ADDRESS.street}</span>
+                <span>{ADDRESS.city}</span>
+              </address>
+              <div className="location-actions">
+                <a className="text-link" href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+                  {tx("Ver en Google Maps", "View on Google Maps")}
+                </a>
+                <a className="text-link" href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">
+                  {tx("Cómo llegar", "Get directions")}
+                </a>
+              </div>
+            </div>
+            <div className="location-map">
+              <iframe
+                title={tx("Mapa de Tokyo Plus Apto #507 en Chicó Norte, Bogotá", "Map of Tokyo Plus Apt #507 in Chicó Norte, Bogotá")}
+                src={MAPS_EMBED_URL}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
           </div>
         </section>
