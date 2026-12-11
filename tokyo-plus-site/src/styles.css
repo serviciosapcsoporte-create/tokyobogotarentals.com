@@ -161,6 +161,39 @@ h3 { font-size: 1.15rem; }
 .text-link:hover { color: var(--color-accent); border-color: var(--color-accent); }
 
 /* ---------- anuncio y cabecera ---------- */
+/* Cinta de identificación: solo se muestra fuera del dominio oficial */
+.domain-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.4rem 1rem;
+  background: var(--color-accent-soft);
+  border-bottom: 1px solid var(--color-accent);
+  color: var(--color-accent-dark);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  text-align: center;
+}
+.domain-ribbon-tag {
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.domain-ribbon-name {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  word-break: break-word;
+}
+
 .announcement {
   padding: 0.55rem 1rem;
   background: var(--color-primary);

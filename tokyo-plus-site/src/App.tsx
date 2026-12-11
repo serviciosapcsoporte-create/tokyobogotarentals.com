@@ -32,27 +32,27 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 /** Cinta de galería (fotos #14, #17, #22, #26 y #36 del PDF del cliente). */
 const STRIP = [
   {
-    src: "/images/507/strip-01-aparta-studio-cocina-comedor.webp",
+    src: "images/507/strip-01-aparta-studio-cocina-comedor.webp",
     altEs: "Cocina equipada y comedor con ventanal, en Tokyo Plus Bogotá",
     altEn: "Equipped kitchen and dining area with a window, at Tokyo Plus Bogotá",
   },
   {
-    src: "/images/507/strip-02-coworking-sala-reuniones.webp",
+    src: "images/507/strip-02-coworking-sala-reuniones.webp",
     altEs: "Sala de coworking de Tokyo Plus con mesa de trabajo, sillas ergonómicas y TV",
     altEn: "Tokyo Plus coworking room with a work table, ergonomic chairs and TV",
   },
   {
-    src: "/images/507/strip-03-edificio-tokyo-plus-vista-aerea.webp",
+    src: "images/507/strip-03-edificio-tokyo-plus-vista-aerea.webp",
     altEs: "Vista aérea del edificio Tokyo Plus y el parqueadero en Chicó Norte, Bogotá",
     altEn: "Aerial view of the Tokyo Plus building and its parking area in Chicó Norte, Bogotá",
   },
   {
-    src: "/images/507/strip-04-aparta-studio-cocina-detalle.webp",
+    src: "images/507/strip-04-aparta-studio-cocina-detalle.webp",
     altEs: "Cocina del aparta-studio con nevera, microondas y lavadora-secadora",
     altEn: "Kitchen of the aparta-studio with fridge, microwave and washer-dryer",
   },
   {
-    src: "/images/507/strip-05-terraza-tokyo-plus.webp",
+    src: "images/507/strip-05-terraza-tokyo-plus.webp",
     altEs: "Terraza de Tokyo Plus con deck de madera, toboganes y vista a Chicó Norte",
     altEn: "Tokyo Plus terrace with wooden deck, slides and views over Chicó Norte",
   },
@@ -121,10 +121,21 @@ export default function App() {
   const [locale, setLocale] = useState<Locale>("es");
   const [menuOpen, setMenuOpen] = useState(false);
   const [lightbox, setLightbox] = useState<number | null>(null);
+  /**
+   * Identificación de la vista previa: mientras el sitio se sirve fuera del
+   * dominio oficial (GitHub Pages), una cinta muestra el dominio final para
+   * saber de qué sitio es la captura. En tokyobogotarentals.com no se pinta.
+   */
+  const [isPreview, setIsPreview] = useState(false);
   const c = copy[locale];
   const isEs = locale === "es";
   const contact = contactFor(locale);
   const tx = (es: string, en: string) => (isEs ? es : en);
+
+  useEffect(() => {
+    const host = window.location.hostname;
+    setIsPreview(host !== "tokyobogotarentals.com" && host !== "www.tokyobogotarentals.com");
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -155,6 +166,12 @@ export default function App() {
 
   return (
     <div className="site-shell">
+      {isPreview && (
+        <p className="domain-ribbon">
+          <span className="domain-ribbon-tag">{isEs ? "Vista previa" : "Preview"}</span>
+          <span className="domain-ribbon-name">tokyobogotarentals.com</span>
+        </p>
+      )}
       <p className="announcement">{c.announcement}</p>
 
       <header className="site-header">
@@ -214,8 +231,8 @@ export default function App() {
         <section className="hero" id="inicio" aria-labelledby="hero-title">
           <figure className="hero-media">
             <img
-              src="/images/507/hero-tokyo-plus-edificio-atardecer-1000x1000.webp"
-              srcSet="/images/507/hero-tokyo-plus-edificio-atardecer-1000x1000.webp 1000w, /images/507/hero-tokyo-plus-edificio-atardecer-1600x1600.webp 1600w"
+              src="images/507/hero-tokyo-plus-edificio-atardecer-1000x1000.webp"
+              srcSet="images/507/hero-tokyo-plus-edificio-atardecer-1000x1000.webp 1000w, /images/507/hero-tokyo-plus-edificio-atardecer-1600x1600.webp 1600w"
               sizes="(min-width: 1024px) 700px, 100vw"
               alt={tx(HERO_ALT_ES, HERO_ALT_EN)}
               width={1000}
@@ -259,7 +276,7 @@ export default function App() {
                   >
                     <img
                       className="qr-image"
-                      src="/images/qr-hospitri.png"
+                      src="images/qr-hospitri.png"
                       alt={tx(
                         "Código QR para reservar el Apto #507 en Hospitri",
                         "QR code to book Apt #507 on Hospitri"

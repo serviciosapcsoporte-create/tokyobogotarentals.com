@@ -52,7 +52,7 @@ export const bookingWaLink = (message: string, locale: Locale = "es") =>
 
 export const gallery = [
   {
-    src: "/images/galeria/galeria-estudio-01.webp",
+    src: "images/galeria/galeria-estudio-01.webp",
     alt: "Apartamento tipo estudio amoblado en Tokyo Plus, North Chicó, Bogotá",
     altEn: "Furnished studio apartment at Tokyo Plus, North Chicó, Bogotá",
     caption: "Apartamento tipo estudio",
@@ -61,7 +61,7 @@ export const gallery = [
     bodyEn: "Furnished interior at Tokyo Plus, North Chicó, Bogotá.",
   },
   {
-    src: "/images/galeria/galeria-estudio-02.webp",
+    src: "images/galeria/galeria-estudio-02.webp",
     alt: "Interior de estudio amoblado en Tokyo Plus Bogotá, North Chicó",
     altEn: "Furnished studio interior at Tokyo Plus Bogotá, North Chicó",
     caption: "Apartamento tipo estudio",
@@ -70,7 +70,7 @@ export const gallery = [
     bodyEn: "Equipped space for short or extended stays.",
   },
   {
-    src: "/images/galeria/galeria-estudio-03.webp",
+    src: "images/galeria/galeria-estudio-03.webp",
     alt: "Estudio amoblado moderno en Tokyo Plus, Chicó Norte, Bogotá",
     altEn: "Modern furnished studio at Tokyo Plus, Chicó Norte, Bogotá",
     caption: "Apartamento tipo estudio",
@@ -79,7 +79,7 @@ export const gallery = [
     bodyEn: "Modern, functional space for travel or work.",
   },
   {
-    src: "/images/galeria/galeria-estudio-04.webp",
+    src: "images/galeria/galeria-estudio-04.webp",
     alt: "Apartamento amoblado tipo estudio en North Chicó, Bogotá, Tokyo Plus",
     altEn: "Furnished studio apartment in North Chicó, Bogotá, Tokyo Plus",
     caption: "Apartamento tipo estudio",
@@ -88,7 +88,7 @@ export const gallery = [
     bodyEn: "Comfort and privacy in a strategic location.",
   },
   {
-    src: "/images/galeria/galeria-estudio-05.webp",
+    src: "images/galeria/galeria-estudio-05.webp",
     alt: "Estudio equipado en Tokyo Plus Bogotá para viajeros y estadías corporativas",
     altEn: "Equipped studio at Tokyo Plus Bogotá for travelers and corporate stays",
     caption: "Apartamento tipo estudio",
@@ -97,7 +97,7 @@ export const gallery = [
     bodyEn: "Ideal for business travelers, tourists and extended stays.",
   },
   {
-    src: "/images/galeria/galeria-estudio-06.webp",
+    src: "images/galeria/galeria-estudio-06.webp",
     alt: "Apartamento tipo estudio amoblado en Bogotá, Tokyo Plus North Chicó",
     altEn: "Furnished studio apartment in Bogotá, Tokyo Plus North Chicó",
     caption: "Apartamento tipo estudio",
@@ -106,7 +106,7 @@ export const gallery = [
     bodyEn: "Practical design with the essentials for your Bogotá stay.",
   },
   {
-    src: "/images/galeria/galeria-areas-comunes-01.webp",
+    src: "images/galeria/galeria-areas-comunes-01.webp",
     alt: "Áreas comunes de Tokyo Plus en North Chicó, Bogotá",
     altEn: "Common areas at Tokyo Plus in North Chicó, Bogotá",
     caption: "Áreas comunes",
@@ -115,7 +115,7 @@ export const gallery = [
     bodyEn: "Shared building spaces to complement your stay.",
   },
   {
-    src: "/images/galeria/galeria-areas-comunes-02.webp",
+    src: "images/galeria/galeria-areas-comunes-02.webp",
     alt: "Zona común del edificio Tokyo Plus en Chicó Norte, Bogotá",
     altEn: "Common area at Tokyo Plus building in Chicó Norte, Bogotá",
     caption: "Áreas comunes",
@@ -124,7 +124,7 @@ export const gallery = [
     bodyEn: "Spaces designed for work, rest or hosting visitors.",
   },
   {
-    src: "/images/galeria/galeria-areas-comunes-03.webp",
+    src: "images/galeria/galeria-areas-comunes-03.webp",
     alt: "Espacios comunes de Tokyo Plus Bogotá en North Chicó",
     altEn: "Shared spaces at Tokyo Plus Bogotá in North Chicó",
     caption: "Áreas comunes",
@@ -133,7 +133,7 @@ export const gallery = [
     bodyEn: "Building amenities in a connected North Bogotá location.",
   },
   {
-    src: "/images/galeria/galeria-areas-comunes-04.webp",
+    src: "images/galeria/galeria-areas-comunes-04.webp",
     alt: "Área común de Tokyo Plus, alojamiento en North Chicó, Bogotá",
     altEn: "Common area at Tokyo Plus, accommodation in North Chicó, Bogotá",
     caption: "Áreas comunes",
@@ -159,7 +159,7 @@ export const amenities = [
     titleEn: "Co-working rooms",
     body: "Espacios de trabajo y reuniones dentro del edificio, con luz natural.",
     bodyEn: "Work and meeting spaces inside the building, with natural light.",
-    image: "/images/amenities/coworking/coworking-sala-reunion-madera-tokyo-plus.webp",
+    image: "images/amenities/coworking/coworking-sala-reunion-madera-tokyo-plus.webp",
     alt: "Sala de co-working con mesa de madera en Tokyo Plus Bogotá",
     altEn: "Co-working room with wooden table at Tokyo Plus Bogotá",
     icon: "",
@@ -170,7 +170,7 @@ export const amenities = [
     titleEn: "24/7 gym",
     body: "Mantén tu rutina a cualquier hora con equipos disponibles todo el día.",
     bodyEn: "Keep your routine at any hour with equipment available all day.",
-    image: "/images/amenities/gym/gimnasio-24-7-cintas-y-pesas-tokyo-plus.webp",
+    image: "images/amenities/gym/gimnasio-24-7-cintas-y-pesas-tokyo-plus.webp",
     alt: "Gimnasio de Tokyo Plus con cintas y pesas disponibles 24 horas",
     altEn: "Tokyo Plus gym with treadmills and weights available 24 hours",
     icon: "",
@@ -181,7 +181,7 @@ export const amenities = [
     titleEn: "Panoramic terrace",
     body: "Una azotea abierta para tomar aire y mirar Bogotá desde arriba.",
     bodyEn: "An open rooftop to pause and take in Bogotá from above.",
-    image: "/images/amenities/terraza/terraza-panoramica-vista-ciudad-bogota.webp",
+    image: "images/amenities/terraza/terraza-panoramica-vista-ciudad-bogota.webp",
     alt: "Terraza panorámica de Tokyo Plus con vista a Bogotá",
     altEn: "Panoramic rooftop terrace at Tokyo Plus overlooking Bogotá",
     icon: "",
@@ -192,7 +192,7 @@ export const amenities = [
     titleEn: "Security and 24/7 assistance",
     body: "Un equipo presente todo el día, en recepción y por WhatsApp.",
     bodyEn: "A team on site and on WhatsApp throughout the day.",
-    image: "/images/amenities/recepcion/lobby-recepcion-luz-natural.webp",
+    image: "images/amenities/recepcion/lobby-recepcion-luz-natural.webp",
     alt: "Recepción iluminada de Tokyo Plus Bogotá con equipo de asistencia",
     altEn: "Bright Tokyo Plus Bogotá reception desk with assistance team",
     icon: "",
@@ -224,7 +224,7 @@ export const localServices = [
     summaryEn: "Step-by-step visual guides for the apartment appliances and services, all inside this site.",
     scheduleEs: "Disponible 24/7",
     scheduleEn: "Available 24/7",
-    image: "/images/apartamentos/apartamento-cocina-moderna-grifo-negro.webp",
+    image: "images/apartamentos/apartamento-cocina-moderna-grifo-negro.webp",
     altEs: "Estufa de inducción y cocina equipada en apartamento amoblado Tokyo Plus en Chicó Norte",
     altEn: "Induction cooktop and equipped kitchen in a furnished Tokyo Plus apartment in Chicó Norte",
     blocksEs: [
@@ -246,7 +246,7 @@ export const localServices = [
     summaryEn: "Practical ideas and timing coordination to start the day without leaving the building.",
     scheduleEs: "Mañanas, sujeto a programación",
     scheduleEn: "Mornings, subject to schedule",
-    image: "/images/apartamentos/apartamento-comedor-mesa-dos-sillas-bogota.webp",
+    image: "images/apartamentos/apartamento-comedor-mesa-dos-sillas-bogota.webp",
     altEs: "Comedor con mesa para dos en apartamento amoblado Tokyo Plus, espacio para desayunar en Bogotá",
     altEn: "Dining nook with table for two in a furnished Tokyo Plus apartment, a place for breakfast in Bogotá",
     blocksEs: [
@@ -266,7 +266,7 @@ export const localServices = [
     summaryEn: "Suggested routes, pick-up points and estimated times to move around the city.",
     scheduleEs: "Bajo reserva previa",
     scheduleEn: "By prior arrangement",
-    image: "/images/entorno/vista-bogota-norte-desde-terraza-tokyo-plus.webp",
+    image: "images/entorno/vista-bogota-norte-desde-terraza-tokyo-plus.webp",
     altEs: "Vista del norte de Bogotá desde la terraza de Tokyo Plus, referencia para traslados en Chicó Norte",
     altEn: "View of northern Bogotá from the Tokyo Plus terrace, a reference point for transfers in Chicó Norte",
     blocksEs: [
@@ -288,7 +288,7 @@ export const localServices = [
     summaryEn: "Schedules, entry protocols and in-house requests to keep your unit ready.",
     scheduleEs: "Turnos programados",
     scheduleEn: "Scheduled shifts",
-    image: "/images/apartamentos/apartamento-bano-lavamanos-y-espejo.webp",
+    image: "images/apartamentos/apartamento-bano-lavamanos-y-espejo.webp",
     altEs: "Baño con lavamanos y espejo en apartamento amoblado Tokyo Plus Bogotá",
     altEn: "Bathroom with sink and mirror in a furnished Tokyo Plus Bogotá apartment",
     blocksEs: [
@@ -310,7 +310,7 @@ export const localServices = [
     summaryEn: "Drop-off conditions, garment care and estimated return times.",
     scheduleEs: "Recepción y entrega diaria",
     scheduleEn: "Daily drop-off and pick-up",
-    image: "/images/apartamentos/apartamento-cocina-lavadora-y-refrigerador.webp",
+    image: "images/apartamentos/apartamento-cocina-lavadora-y-refrigerador.webp",
     altEs: "Lavadora y refrigerador en la cocina de un apartamento amoblado Tokyo Plus en Bogotá",
     altEn: "Washing machine and refrigerator in the kitchen of a furnished Tokyo Plus apartment in Bogotá",
     blocksEs: [
@@ -332,7 +332,7 @@ export const localServices = [
     summaryEn: "Space availability, vehicle registration and building access rules.",
     scheduleEs: "Control de acceso continuo",
     scheduleEn: "Continuous access control",
-    image: "/images/amenities/terraza/terraza-puertas-rojas-edificio-tokyo-plus.webp",
+    image: "images/amenities/terraza/terraza-puertas-rojas-edificio-tokyo-plus.webp",
     altEs: "Acceso al edificio Tokyo Plus con puertas rojas, Chicó Norte Bogotá",
     altEn: "Entrance to the Tokyo Plus building with red doors, Chicó Norte Bogotá",
     blocksEs: [
@@ -394,7 +394,7 @@ export const copy = {
           "Wi-Fi de alta velocidad y TV con Netflix",
           "Caja fuerte y espacio de guardado",
         ],
-        src: "/images/507/aparta-studio-507-dormitorio-cama-queen.webp",
+        src: "images/507/aparta-studio-507-dormitorio-cama-queen.webp",
         alt: "Dormitorio del aparta-studio 507 con cama queen, espejo y ventanal en Tokyo Plus, Chicó Norte, Bogotá",
       },
       {
@@ -409,7 +409,7 @@ export const copy = {
           "Lavaplatos con grifo negro",
           "Menaje y utensilios básicos",
         ],
-        src: "/images/507/aparta-studio-507-cocina-equipada.webp",
+        src: "images/507/aparta-studio-507-cocina-equipada.webp",
         alt: "Cocina equipada del aparta-studio 507 con lavadora-secadora, nevera y microondas en Tokyo Plus, Bogotá",
       },
       {
@@ -424,7 +424,7 @@ export const copy = {
           "Iluminación cálida y luz natural",
           "Fruta fresca de bienvenida",
         ],
-        src: "/images/507/aparta-studio-507-comedor-dos-personas.webp",
+        src: "images/507/aparta-studio-507-comedor-dos-personas.webp",
         alt: "Comedor para dos personas con mesa redonda, TV y espejo en el aparta-studio 507, Chicó Norte, Bogotá",
       },
       {
@@ -439,7 +439,7 @@ export const copy = {
           "Coworking, gimnasio y terraza en el edificio",
           "Lavandería y parqueadero (COP 40.000/noche)",
         ],
-        src: "/images/507/tokyo-plus-recepcion-lobby.webp",
+        src: "images/507/tokyo-plus-recepcion-lobby.webp",
         alt: "Recepción y lobby de Tokyo Plus con sofá azul y sala de espera en Chicó Norte, Bogotá",
       },
       {
@@ -454,7 +454,7 @@ export const copy = {
           "Flores frescas de bienvenida",
           "Ventanal con vista a la ciudad",
         ],
-        src: "/images/507/aparta-studio-507-dormitorio-blackout.webp",
+        src: "images/507/aparta-studio-507-dormitorio-blackout.webp",
         alt: "Dormitorio del aparta-studio 507 con cama queen, cortina blackout y escritorio en Tokyo Plus, Bogotá",
       },
       {
@@ -469,7 +469,7 @@ export const copy = {
           "Vista a la ciudad y las montañas",
           "Acceso para huéspedes del edificio",
         ],
-        src: "/images/507/tokyo-plus-gimnasio-equipado.webp",
+        src: "images/507/tokyo-plus-gimnasio-equipado.webp",
         alt: "Gimnasio de Tokyo Plus con cinta de correr, pesas y vista a la ciudad en Chicó Norte, Bogotá",
       },
     ],
@@ -699,7 +699,7 @@ export const copy = {
           "High-speed Wi-Fi and TV with Netflix",
           "Safe and storage space",
         ],
-        src: "/images/507/aparta-studio-507-dormitorio-cama-queen.webp",
+        src: "images/507/aparta-studio-507-dormitorio-cama-queen.webp",
         alt: "Bedroom of aparta-studio 507 with a queen bed, mirror and window at Tokyo Plus, Chicó Norte, Bogotá",
       },
       {
@@ -714,7 +714,7 @@ export const copy = {
           "Sink with black faucet",
           "Basic cookware and utensils",
         ],
-        src: "/images/507/aparta-studio-507-cocina-equipada.webp",
+        src: "images/507/aparta-studio-507-cocina-equipada.webp",
         alt: "Equipped kitchen of aparta-studio 507 with washer-dryer, fridge and microwave at Tokyo Plus, Bogotá",
       },
       {
@@ -729,7 +729,7 @@ export const copy = {
           "Warm lighting and natural light",
           "Fresh welcome fruit",
         ],
-        src: "/images/507/aparta-studio-507-comedor-dos-personas.webp",
+        src: "images/507/aparta-studio-507-comedor-dos-personas.webp",
         alt: "Dining area for two with a round table, TV and mirror in aparta-studio 507, Chicó Norte, Bogotá",
       },
       {
@@ -744,7 +744,7 @@ export const copy = {
           "Coworking, gym and terrace in the building",
           "Laundry and parking (COP 40,000/night)",
         ],
-        src: "/images/507/tokyo-plus-recepcion-lobby.webp",
+        src: "images/507/tokyo-plus-recepcion-lobby.webp",
         alt: "Tokyo Plus reception and lobby with a blue sofa and waiting area in Chicó Norte, Bogotá",
       },
       {
@@ -759,7 +759,7 @@ export const copy = {
           "Fresh welcome flowers",
           "Window with city view",
         ],
-        src: "/images/507/aparta-studio-507-dormitorio-blackout.webp",
+        src: "images/507/aparta-studio-507-dormitorio-blackout.webp",
         alt: "Bedroom of aparta-studio 507 with a queen bed, blackout blind and desk at Tokyo Plus, Bogotá",
       },
       {
@@ -774,7 +774,7 @@ export const copy = {
           "City and mountain views",
           "Access for building guests",
         ],
-        src: "/images/507/tokyo-plus-gimnasio-equipado.webp",
+        src: "images/507/tokyo-plus-gimnasio-equipado.webp",
         alt: "Tokyo Plus gym with treadmill, weights and city views in Chicó Norte, Bogotá",
       },
     ],
