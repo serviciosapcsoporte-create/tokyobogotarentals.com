@@ -258,15 +258,6 @@ export default function App() {
                   {c.heroPrimary}
                 </a>
                 <span className="hero-domain">WWW.TOKYOBOGOTARENTALS.COM</span>
-                <a
-                  className="wa-contact"
-                  href={waLink(c.bookingDirectMessage, locale)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <WhatsAppIcon className="wa-contact-icon" />
-                  <span>{contact.name} · {contact.display}</span>
-                </a>
                 <div className="qr-box" aria-label="QR code box - Reservar aquí">
                   <a
                     className="qr-link"

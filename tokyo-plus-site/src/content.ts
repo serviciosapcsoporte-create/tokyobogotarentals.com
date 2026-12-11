@@ -642,7 +642,7 @@ export const copy = {
       ["¿Puedo reservar el aparta-studio por meses?", "Sí. Manejamos estadías cortas y también el aparta-studio 507 por meses para proyectos, trabajo remoto o temporadas largas."],
       ["¿Qué tan cerca está del aeropuerto El Dorado?", "Chicó Norte no queda cerca al aeropuerto El Dorado: el sector está al nororiente de Bogotá y el aeropuerto al occidente, a un trayecto de entre 30 y 45 minutos en carro según el tráfico."],
       ["¿Cómo me muevo a centros comerciales y zonas de negocios?", "La ubicación conecta con la zona financiera de la Calle 100 y los ejes de la Autopista Norte. A Titán Plaza, al occidente de la ciudad, el trayecto en carro toma entre 25 y 40 minutos según el tráfico."],
-      ["¿Cómo hago la reserva?", "Escríbenos por WhatsApp con tus fechas de llegada y salida y el número de huéspedes. Te confirmamos disponibilidad y te acompañamos en el proceso de reserva."],
+      ["¿Cómo hago la reserva?", "Escríbenos por WhatsApp al +57 301 248 9659 (español) o al +57 310 563 8761 (English) con tus fechas de llegada y salida y el número de huéspedes. Te confirmamos disponibilidad y te acompañamos en el proceso de reserva."],
     ],
 
     finalEyebrow: "TU PRÓXIMA ESTADÍA EMPIEZA AQUÍ",
@@ -945,7 +945,7 @@ export const copy = {
       ["Can I book the aparta-studio by the month?", "Yes. We host short stays and the aparta-studio 507 by the month for projects, remote work or longer seasons."],
       ["How far is El Dorado airport?", "Chicó Norte is not close to El Dorado airport, which lies to the west of the city: allow 30 to 45 minutes by car depending on traffic."],
       ["How do I get to malls and business districts?", "The location connects to the Calle 100 financial district and Autopista Norte. Titan Plaza, on the west side of the city, is a 25 to 40 minute drive depending on traffic."],
-      ["How do I book?", "Message us on WhatsApp with your arrival and departure dates and the number of guests. We’ll confirm availability and guide you through the booking."],
+      ["How do I book?", "Message us on WhatsApp at +57 310 563 8761 (English) or +57 301 248 9659 (Spanish) with your arrival and departure dates and the number of guests. We’ll confirm availability and guide you through the booking."],
     ],
 
     finalEyebrow: "YOUR NEXT STAY STARTS HERE",
