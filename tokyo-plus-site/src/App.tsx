@@ -140,15 +140,17 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = locale;
     document.title = isEs
-      ? "Tokyo Plus – Aparta-studio 507 amoblado en Bogotá"
-      : "Tokyo Plus – Furnished Aparta-studio 507 in Bogotá";
+      ? "Tokyo Plus Apto #507 | Estudio amoblado en Chicó Norte, Bogotá"
+      : "Tokyo Plus Apto #507 | Furnished Studio in Chicó Norte, Bogotá";
     const description = isEs
-      ? "Aparta-studio 507 amoblado en Tokyo Plus, Chicó Norte, Bogotá: una unidad privada con cocina equipada, Wi-Fi, coworking, gimnasio y terraza. Reserva directa."
-      : "Furnished aparta-studio 507 at Tokyo Plus, Chicó Norte, Bogotá: a private unit with equipped kitchen, Wi-Fi, coworking, gym and terrace. Book direct.";
+      ? "Estudio amoblado en Tokyo Plus, Apto #507, Chicó Norte (Chapinero), Bogotá. Cerca de la Calle 100 y la Autopista Norte. Reserva directa con Hospitri o WhatsApp."
+      : "Furnished studio at Tokyo Plus, Apto #507, Chicó Norte (Chapinero), Bogotá. Near Calle 100 and Autopista Norte. Book direct with Hospitri or WhatsApp.";
     setMeta("description", description);
     setMeta("og:title", document.title, "property");
     setMeta("og:description", description, "property");
     setMeta("og:locale", isEs ? "es_CO" : "en_US", "property");
+    setMeta("twitter:title", document.title);
+    setMeta("twitter:description", description);
   }, [locale, isEs]);
 
   const showcase = c.showcaseBlocks;
@@ -166,12 +168,10 @@ export default function App() {
 
   return (
     <div className="site-shell">
-      {isPreview && (
-        <p className="domain-ribbon">
-          <span className="domain-ribbon-tag">{isEs ? "Vista previa" : "Preview"}</span>
-          <span className="domain-ribbon-name">tokyobogotarentals.com</span>
-        </p>
-      )}
+      <p className="domain-ribbon">
+        {isPreview && <span className="domain-ribbon-tag">{isEs ? "Vista previa" : "Preview"}</span>}
+        <span className="domain-ribbon-name">WWW.TOKYOBOGOTARENTALS.COM</span>
+      </p>
       <p className="announcement">{c.announcement}</p>
 
       <header className="site-header">
@@ -274,7 +274,7 @@ export default function App() {
                       )}
                       width={96}
                       height={96}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                     />
                   </a>
