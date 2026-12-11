@@ -121,21 +121,10 @@ export default function App() {
   const [locale, setLocale] = useState<Locale>("es");
   const [menuOpen, setMenuOpen] = useState(false);
   const [lightbox, setLightbox] = useState<number | null>(null);
-  /**
-   * Identificación de la vista previa: mientras el sitio se sirve fuera del
-   * dominio oficial (GitHub Pages), una cinta muestra el dominio final para
-   * saber de qué sitio es la captura. En tokyobogotarentals.com no se pinta.
-   */
-  const [isPreview, setIsPreview] = useState(false);
   const c = copy[locale];
   const isEs = locale === "es";
   const contact = contactFor(locale);
   const tx = (es: string, en: string) => (isEs ? es : en);
-
-  useEffect(() => {
-    const host = window.location.hostname;
-    setIsPreview(host !== "tokyobogotarentals.com" && host !== "www.tokyobogotarentals.com");
-  }, []);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -169,7 +158,6 @@ export default function App() {
   return (
     <div className="site-shell">
       <p className="domain-ribbon">
-        {isPreview && <span className="domain-ribbon-tag">{isEs ? "Vista previa" : "Preview"}</span>}
         <span className="domain-ribbon-name">WWW.TOKYOBOGOTARENTALS.COM</span>
       </p>
       <p className="announcement">{c.announcement}</p>

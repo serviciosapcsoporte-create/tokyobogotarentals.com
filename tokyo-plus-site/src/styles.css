@@ -178,16 +178,6 @@ h3 { font-size: 1.15rem; }
   line-height: 1.35;
   text-align: center;
 }
-.domain-ribbon-tag {
-  padding: 0.12rem 0.45rem;
-  border-radius: 999px;
-  background: #fff;
-  color: var(--color-accent-dark);
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
 .domain-ribbon-name {
   font-weight: 700;
   letter-spacing: 0.14em;
