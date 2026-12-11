@@ -59,6 +59,35 @@ export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encod
 export const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS.full)}`;
 export const MAPS_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS.full)}&output=embed`;
 
+/**
+ * Reseñas reales entregadas por el cliente (Paso 6 SOP).
+ * NO agregar reseñas inventadas ni enlaces/menciones a Airbnb.
+ */
+export const REVIEWS = [
+  {
+    name: "Cesar",
+    location: "Barranquilla, Colombia",
+    stars: 5,
+    stayEs: "Estadía de varias noches",
+    stayEn: "Stay of several nights",
+    text: "El lugar es perfecto para dos personas, está dotado de absolutamente todo, no nos hizo falta nada para el aseo, para la cocina y para el entretenimiento, vale totalmente el precio que se paga por noche, el host fue muy amable y colaborador, la localización es perfecta porque queda cerca de la zona T y de muchas cosas en general, las instalaciones son muy decentes y no hay problemas de ruidos entre habitaciones. Si vengo a Bogotá de nuevo, volvería a quedarme aquí sin lugar a duda!",
+    replyLabelEs: "Respuesta de Bob",
+    replyLabelEn: "Response from Bob",
+    reply: "César, mil gracias por hospedarte con nosotros. Fuiste el huésped perfecto. Me alegra que hayamos podido concederte una salida después de la hora establecida. ¡¡No hubo ningún problema por nuestra parte!! ¡Espero verte de nuevo! Bob",
+  },
+  {
+    name: "Andres",
+    location: "",
+    stars: 5,
+    stayEs: "Estadía de una noche",
+    stayEn: "One-night stay",
+    text: "Un lugar muy bonito y adecuado con una ubicación perfecta",
+    replyLabelEs: "",
+    replyLabelEn: "",
+    reply: "",
+  },
+] as const;
+
 export const waLink = (message: string, locale: Locale = "es") =>
   `https://wa.me/${CONTACTS[locale].phone}?text=${encodeURIComponent(message)}`;
 
@@ -454,7 +483,7 @@ export const copy = {
           "Asistencia 24/7",
           "Sala de espera con sofá y sillón",
           "Coworking, gimnasio y terraza en el edificio",
-          "Lavandería y parqueadero (COP 40.000/noche)",
+          "Lavandería y parqueadero (cargo adicional)",
         ],
         src: "images/507/tokyo-plus-recepcion-lobby.webp",
         alt: "Recepción y lobby de Tokyo Plus con sofá azul y sala de espera en Chicó Norte, Bogotá",
@@ -490,21 +519,18 @@ export const copy = {
       },
     ],
 
-    conditionsEyebrow: "HORARIOS Y CONDICIONES",
-    conditionsTitle: "Condiciones claras antes de reservar",
-    conditionsBody: "Información clave del Apto #507 de Tokyo Plus para que planifiques tu llegada con tranquilidad.",
+    conditionsEyebrow: "CONDICIONES",
+    conditionsTitle: "Condiciones del apartamento",
+    conditionsBody: "Condiciones confirmadas del Apto #507 de Tokyo Plus.",
     conditionsItems: [
-      "Check-in: 3:00 PM a 6:00 AM, todos los días",
-      "Check-out: antes de las 11:00 AM",
-      "Limpieza final US$ 25/reserva · Tarifa de plataforma 4 %",
-      "Depósito reembolsable 20 % · No fumar · No mascotas",
-      "Cancelación: 30 % desde la reserva hasta 29 días antes del check-in",
+      "Máximo 2 adultos y un niño pequeño menor de 12 años",
+      "Parqueadero en el lugar disponible por un cargo adicional",
     ],
 
-    stripEyebrow: "GALERÍA",
+    stripEyebrow: "MÁS FOTOS",
     stripTitle: "Lo que rodea al Apto #507",
     stripBody:
-      "El aparta-studio, el coworking, la terraza y el edificio visto desde arriba.",
+      "El aparta-studio, el coworking, la terraza y el entorno del edificio en Chicó Norte, Bogotá.",
     stripHint: "Pasa el cursor para detener la cinta.",
 
     factsEyebrow: "APTO #507 · NORTH CHICÓ · CHAPINERO · BOGOTÁ",
@@ -611,8 +637,12 @@ export const copy = {
     trustEyebrow: "PRUEBA CON HECHOS",
     trustTitle: "Lo que puedes comprobar antes de reservar.",
     trustBody:
-      "Fotografías reales de los espacios, servicios del edificio y un equipo que responde por WhatsApp. Las reseñas verificadas se publicarán cuando el cliente autorice su texto y origen.",
+      "Fotografías reales de los espacios, servicios del edificio y un equipo que responde por WhatsApp.",
     trustDirect: "Reservar directo",
+
+    reviewsEyebrow: "RESEÑAS",
+    reviewsTitle: "Lo que dicen nuestros huéspedes.",
+    reviewsBody: "Experiencias reales de quienes se hospedaron en el Apto #507.",
 
     b2bEyebrow: "SOLUCIONES PARA CADA HUÉSPED",
     b2bTitle: "Dos formas de quedarse, una misma experiencia.",
@@ -762,7 +792,7 @@ export const copy = {
           "24/7 assistance",
           "Waiting area with sofa and armchair",
           "Coworking, gym and terrace in the building",
-          "Laundry and parking (COP 40,000/night)",
+          "Laundry and parking (additional fee)",
         ],
         src: "images/507/tokyo-plus-recepcion-lobby.webp",
         alt: "Tokyo Plus reception and lobby with a blue sofa and waiting area in Chicó Norte, Bogotá",
@@ -798,21 +828,18 @@ export const copy = {
       },
     ],
 
-    conditionsEyebrow: "TIMES AND CONDITIONS",
-    conditionsTitle: "Clear conditions before you book",
-    conditionsBody: "Key information about Apt #507 at Tokyo Plus so you can plan your arrival with peace of mind.",
+    conditionsEyebrow: "CONDITIONS",
+    conditionsTitle: "Apartment conditions",
+    conditionsBody: "Confirmed conditions for Apt #507 at Tokyo Plus.",
     conditionsItems: [
-      "Check-in: 3:00 PM to 6:00 AM, every day",
-      "Check-out: before 11:00 AM",
-      "Final cleaning US$ 25/booking · Platform fee 4%",
-      "Refundable deposit 20% · No smoking · No pets",
-      "Cancellation: 30% from booking until 29 days before check-in",
+      "2 adults maximum and a small child under 12",
+      "Onsite Parking available for an additional fee",
     ],
 
-    stripEyebrow: "GALLERY",
+    stripEyebrow: "MORE PHOTOS",
     stripTitle: "What surrounds Apt #507",
     stripBody:
-      "The studio, the coworking room, the terrace and the building seen from above.",
+      "The studio, the coworking room, the terrace and the surroundings of the building in Chicó Norte, Bogotá.",
     stripHint: "Hover to pause the strip.",
 
     factsEyebrow: "APT #507 · NORTH CHICÓ · CHAPINERO · BOGOTÁ",
@@ -918,8 +945,12 @@ export const copy = {
     trustEyebrow: "PROOF YOU CAN CHECK",
     trustTitle: "What you can verify before booking.",
     trustBody:
-      "Real photographs of the spaces, building services and a team that answers on WhatsApp. Verified reviews will be published once our client approves their text and source.",
+      "Real photographs of the spaces, building services and a team that answers on WhatsApp.",
     trustDirect: "Book direct",
+
+    reviewsEyebrow: "REVIEWS",
+    reviewsTitle: "What our guests say.",
+    reviewsBody: "Real experiences from guests who stayed at Apt #507.",
 
     b2bEyebrow: "STAYS FOR EVERY GUEST",
     b2bTitle: "Two ways to stay, one same experience.",

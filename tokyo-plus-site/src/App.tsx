@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import {
   ADDRESS,
+  CONTACTS,
   MAPS_DIRECTIONS_URL,
   MAPS_EMBED_URL,
   MAPS_URL,
+  REVIEWS,
   SITE,
   contactFor,
   copy,
@@ -283,33 +285,7 @@ export default function App() {
           </div>
         </section>
 
-        {showcase[0] && <ShowcaseBlock block={showcase[0]} index={0} onOpen={setLightbox} reverse={false} />}
-
-
-        {showcase[1] && <ShowcaseBlock block={showcase[1]} index={1} onOpen={setLightbox} reverse={true} />}
-
-
-        {showcase[2] && <ShowcaseBlock block={showcase[2]} index={2} onOpen={setLightbox} reverse={false} />}
-
-        {showcase[3] && <ShowcaseBlock block={showcase[3]} index={3} onOpen={setLightbox} reverse={true} />}
-
-        {/* 5. PRUEBA SOCIAL VERIFICABLE (sin testimonios inventados) */}
-        <section className="section section-trust" aria-labelledby="trust-title">
-          <div className="trust-inner">
-            <p className="eyebrow">{c.trustEyebrow}</p>
-            <h2 id="trust-title">{c.trustTitle}</h2>
-            <p className="section-intro">{c.trustBody}</p>
-            <a className="btn btn-outline" href={waLink(c.bookingDirectMessage, locale)} target="_blank" rel="noopener noreferrer">
-              {c.trustDirect} <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </section>
-
-        {showcase[4] && <ShowcaseBlock block={showcase[4]} index={4} onOpen={setLightbox} reverse={true} />}
-
-        {showcase[5] && <ShowcaseBlock block={showcase[5]} index={5} onOpen={setLightbox} reverse={false} />}
-
-        {/* CINTA DESLIZANTE: se mueve sola y se detiene al pasar el mouse */}
+        {/* MÁS FOTOS (entorno) + VIDEO DE DRON - subidos arriba (Paso 2 SOP) */}
         <section className="section section-strip" aria-labelledby="strip-title">
           <div className="section-heading">
             <p className="eyebrow">{c.stripEyebrow}</p>
@@ -335,6 +311,99 @@ export default function App() {
             </ul>
           </div>
         </section>
+
+        <section className="section section-drone" aria-labelledby="drone-title">
+          <div className="section-heading">
+            <p className="eyebrow">{tx("VIDEO DE DRON", "DRONE VIDEO")}</p>
+            <h2 id="drone-title">{tx("El entorno de Tokyo Plus desde el aire", "The surroundings of Tokyo Plus from above")}</h2>
+            <p className="section-intro">
+              {tx(
+                "Vista aérea del entorno del Apto #507 en Tokyo Plus, Chicó Norte, Bogotá.",
+                "Aerial view of the surroundings of Apt #507 at Tokyo Plus, Chicó Norte, Bogotá."
+              )}
+            </p>
+          </div>
+          <div className="drone-shell">
+            <div className="drone-placeholder" role="status" aria-live="polite">
+              <span className="drone-badge">{tx("En preparación", "In preparation")}</span>
+              <p className="drone-placeholder-title">{tx("Video de dron del entorno", "Drone video of the surroundings")}</p>
+              <p className="drone-placeholder-body">
+                {tx(
+                  "El video de dron del entorno de Tokyo Plus (Apto #507, Chicó Norte) está pendiente de entrega e integración final. Aquí se conectará el archivo final en cuanto esté disponible.",
+                  "The drone video of the Tokyo Plus surroundings (Apt #507, Chicó Norte) is pending delivery and final integration. The final file will be connected here as soon as it is available."
+                )}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {showcase[0] && <ShowcaseBlock block={showcase[0]} index={0} onOpen={setLightbox} reverse={false} />}
+
+
+        {showcase[1] && <ShowcaseBlock block={showcase[1]} index={1} onOpen={setLightbox} reverse={true} />}
+
+
+        {showcase[2] && <ShowcaseBlock block={showcase[2]} index={2} onOpen={setLightbox} reverse={false} />}
+
+        {showcase[3] && <ShowcaseBlock block={showcase[3]} index={3} onOpen={setLightbox} reverse={true} />}
+
+        {/* 5. PRUEBA SOCIAL VERIFICABLE (sin testimonios inventados) */}
+        <section className="section section-trust" aria-labelledby="trust-title">
+          <div className="trust-inner">
+            <p className="eyebrow">{c.trustEyebrow}</p>
+            <h2 id="trust-title">{c.trustTitle}</h2>
+            <p className="section-intro">{c.trustBody}</p>
+            <a className="btn btn-outline" href={waLink(c.bookingDirectMessage, locale)} target="_blank" rel="noopener noreferrer">
+              {c.trustDirect} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+
+        {/* RESEÑAS REALES (Paso 6): cinta desplazable, pausa en hover/focus/touch */}
+        <section className="section section-reviews" id="resenas" aria-labelledby="reviews-title">
+          <div className="section-heading">
+            <p className="eyebrow">{c.reviewsEyebrow}</p>
+            <h2 id="reviews-title">{c.reviewsTitle}</h2>
+            <p className="section-intro">{c.reviewsBody}</p>
+          </div>
+          <div
+            className="reviews-marquee"
+            tabIndex={0}
+            role="region"
+            aria-label={isEs ? "Reseñas de huéspedes" : "Guest reviews"}
+          >
+            <ul className="reviews-track">
+              {[...REVIEWS, ...REVIEWS].map((review, i) => {
+                const stars = "★".repeat(review.stars);
+                const stay = isEs ? review.stayEs : review.stayEn;
+                const replyLabel = isEs ? review.replyLabelEs : review.replyLabelEn;
+                const meta = [review.location, stay].filter(Boolean).join(" · ");
+                return (
+                  <li className="review-card" key={`${review.name}-${i}`} aria-hidden={i >= REVIEWS.length ? true : undefined}>
+                    <p className="review-stars" aria-label={isEs ? `${review.stars} de 5 estrellas` : `${review.stars} out of 5 stars`}>
+                      <span aria-hidden="true">{stars}</span>
+                    </p>
+                    <blockquote className="review-text">“{review.text}”</blockquote>
+                    <p className="review-author">
+                      <strong>{review.name}</strong>
+                      {meta ? <span>{meta}</span> : null}
+                    </p>
+                    {review.reply ? (
+                      <div className="review-reply">
+                        <p className="review-reply-label">{replyLabel}</p>
+                        <p className="review-reply-text">“{review.reply}”</p>
+                      </div>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+
+        {showcase[4] && <ShowcaseBlock block={showcase[4]} index={4} onOpen={setLightbox} reverse={true} />}
+
+        {showcase[5] && <ShowcaseBlock block={showcase[5]} index={5} onOpen={setLightbox} reverse={false} />}
 
         {/* UBICACIÓN: dirección exacta y mapa directo a Google Maps (GEO) */}
         <section className="section section-location" id="ubicacion" aria-labelledby="location-title">
@@ -406,6 +475,40 @@ export default function App() {
           </ul>
         </section>
 
+        {/* CONTACTO BILINGÜE DE ANFITRIONES (Paso 6) */}
+        <section className="section section-hosts" id="contacto-anfitriones" aria-labelledby="hosts-title">
+          <div className="section-heading">
+            <p className="eyebrow">{isEs ? "CONTACTO DIRECTO" : "DIRECT CONTACT"}</p>
+            <h2 id="hosts-title">Questions? Special Requests? Contact your hosts!!</h2>
+            <p className="section-intro">
+              {isEs
+                ? "Habla directamente con los anfitriones del Apto #507."
+                : "Talk directly with the hosts of Apt #507."}
+            </p>
+          </div>
+          <div className="hosts-grid">
+            <article className="host-card">
+              <p className="host-lang">English</p>
+              <h3 className="host-name">{CONTACTS.en.name}</h3>
+              <a className="host-wa" href={`https://wa.me/${CONTACTS.en.phone}`} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon className="host-wa-icon" />
+                <span>{CONTACTS.en.display}</span>
+              </a>
+              <a className="host-email" href={`mailto:${CONTACTS.en.email}`}>
+                {CONTACTS.en.email}
+              </a>
+            </article>
+            <article className="host-card">
+              <p className="host-lang">Español</p>
+              <h3 className="host-name">{CONTACTS.es.name}</h3>
+              <a className="host-wa" href={`https://wa.me/${CONTACTS.es.phone}`} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon className="host-wa-icon" />
+                <span>{CONTACTS.es.display}</span>
+              </a>
+            </article>
+          </div>
+        </section>
+
       </main>
 
       <footer className="site-footer">
@@ -438,6 +541,11 @@ export default function App() {
         </div>
         <p className="footer-rights">© {new Date().getFullYear()} {c.footerRights}</p>
       </footer>
+
+      <p className="site-watermark">
+        <span>{isEs ? "Creado por" : "Created by"}</span>{" "}
+        <a href="https://dogweb.lat" target="_blank" rel="noopener noreferrer">dogweb.lat</a>
+      </p>
 
               {lightbox !== null && (
           <Lightbox
