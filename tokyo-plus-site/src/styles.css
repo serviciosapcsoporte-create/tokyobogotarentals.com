@@ -184,16 +184,6 @@ h3 { font-size: 1.15rem; }
   word-break: break-word;
 }
 
-.announcement {
-  padding: 0.55rem 1rem;
-  background: var(--color-primary);
-  color: #fff;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-align: center;
-}
-
 .site-header {
   position: sticky;
   top: 0;
@@ -463,36 +453,27 @@ h3 { font-size: 1.15rem; }
   background: var(--color-accent);
 }
 
-/* --- Paso 1: dominio, QR de Hospitri y contacto WhatsApp --- */
+/* --- Paso 1: QR de Hospitri en el hero --- */
 .hero-actions { display: flex; align-items: center; }
-.hero-domain {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--color-primary);
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
 .qr-box {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.35rem 0.6rem 0.35rem 0.35rem;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex: 0 1 auto;
+  padding: 0.5rem 0.9rem 0.5rem 0.5rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: #fff;
 }
 .qr-link { display: block; line-height: 0; }
-.qr-image { display: block; width: 4.1rem; height: 4.1rem; object-fit: contain; }
+.qr-image { display: block; width: 6.2rem; height: 6.2rem; object-fit: contain; }
 .qr-label {
-  max-width: 7ch;
+  max-width: 11ch;
   color: var(--color-primary);
-  font-size: 0.72rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .hero-intro { background: var(--color-bg); border-bottom: 1px solid var(--color-border); }

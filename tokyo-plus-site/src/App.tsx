@@ -160,7 +160,6 @@ export default function App() {
       <p className="domain-ribbon">
         <span className="domain-ribbon-name">WWW.TOKYOBOGOTARENTALS.COM</span>
       </p>
-      <p className="announcement">{c.announcement}</p>
 
       <header className="site-header">
         <a className="brand" href="#inicio" aria-label="Tokyo Plus Bogotá — inicio">
@@ -245,8 +244,7 @@ export default function App() {
                 >
                   {c.heroPrimary}
                 </a>
-                <span className="hero-domain">WWW.TOKYOBOGOTARENTALS.COM</span>
-                <div className="qr-box" aria-label="QR code box - Reservar aquí">
+                <div className="qr-box" aria-label={tx("Reserva en Hospitri con este código QR", "Book on Hospitri with this QR code")}>
                   <a
                     className="qr-link"
                     href={SITE.bookingUrl}
@@ -260,8 +258,8 @@ export default function App() {
                         "Código QR para reservar el Apto #507 en Hospitri",
                         "QR code to book Apt #507 on Hospitri"
                       )}
-                      width={96}
-                      height={96}
+                      width={128}
+                      height={128}
                       loading="eager"
                       decoding="async"
                     />
