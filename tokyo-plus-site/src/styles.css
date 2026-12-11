@@ -764,18 +764,60 @@ h3 { font-size: 1.15rem; }
 .tick-list li::before { content: "—"; position: absolute; left: 0; color: var(--color-accent); font-weight: 700; }
 .location-copy h3 { margin-top: 0.6rem; }
 
-.guide-list, .faq-list { display: grid; gap: 0.5rem; }
-.guide-list details, .faq-list details { padding: 0.9rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); }
-.guide-list summary, .faq-list summary { cursor: pointer; font-size: 0.9rem; font-weight: 700; list-style: none; }
-.guide-list summary::-webkit-details-marker, .faq-list summary::-webkit-details-marker { display: none; }
-.guide-list summary::after, .faq-list summary::after { content: "+"; float: right; color: var(--color-accent); font-size: 1.1rem; line-height: 1; }
-.guide-list details[open] summary::after, .faq-list details[open] summary::after { content: "−"; }
-.guide-list p, .faq-list p { margin-top: 0.65rem; color: var(--color-text-muted); font-size: 0.88rem; line-height: 1.7; }
+.faq-list { display: grid; gap: 0.5rem; }
+.faq-list details { padding: 0.9rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); }
+.faq-list summary { cursor: pointer; font-size: 0.9rem; font-weight: 700; list-style: none; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; float: right; color: var(--color-accent); font-size: 1.1rem; line-height: 1; }
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list p { margin-top: 0.65rem; color: var(--color-text-muted); font-size: 0.88rem; line-height: 1.7; }
 
-/* Guía del huésped: subtítulo y acordeón alineados con el encabezado centrado */
-.section-guides .section-heading h3 { margin-top: 2rem; margin-bottom: 0.35rem; font-size: 1.05rem; }
-.section-guides .section-heading .section-intro { margin-inline: auto; }
-.section-guides .guide-list { max-width: 860px; margin-inline: auto; }
+/* Preguntas frecuentes: encabezado centrado y acordeón alineado */
+.section-faq .section-heading .section-intro { margin-inline: auto; }
+.section-faq .faq-list { max-width: 860px; margin-inline: auto; }
+
+/* ---------- ubicación: dirección exacta + accesos a Google Maps ---------- */
+.location-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.15rem;
+  max-width: 860px;
+  margin: 2rem auto 0;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.location-pin {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 2.7rem;
+  height: 2.7rem;
+  padding: 0.6rem;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+.location-pin svg { width: 100%; height: 100%; }
+.location-address {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-style: normal;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+.location-address strong { font-family: var(--font-display); font-size: 1.02rem; }
+.location-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-left: auto; }
+.location-actions .btn { min-height: 44px; }
+
+@media (max-width: 47.99rem) {
+  .location-card { padding: 1.1rem; }
+  .location-actions { width: 100%; margin-left: 0; }
+  .location-actions .btn { flex: 1 1 100%; }
+}
 
 /* ---------- cinta de galería (marquesina) ---------- */
 .section-strip { padding-bottom: 4.5rem; }
@@ -847,6 +889,9 @@ h3 { font-size: 1.15rem; }
 .site-footer .brand-mark { background: var(--color-accent); }
 .site-footer .brand-word small { color: #8F8F8F; }
 .footer-col { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.83rem; color: #E0DFDF; }
+.footer-address { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 0.35rem; font-style: normal; }
+.footer-address span { color: #fff; }
+.footer-address a { margin-top: 0.35rem; color: #F4B8B9; font-weight: 700; }
 .footer-label { margin-top: 0.6rem; color: #F4B8B9; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .footer-col a:hover { color: #F4B8B9; }
 .whatsapp-badge { display: inline-flex; align-items: center; gap: 0.45rem; color: #fff; font-size: 0.9rem; font-weight: 600; }

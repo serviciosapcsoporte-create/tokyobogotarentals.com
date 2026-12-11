@@ -43,6 +43,21 @@ export const SITE = {
   legacy: "https://www.tokyoplusbogota.com",
 } as const;
 
+/**
+ * Dirección física exacta confirmada por el cliente (bloque SOP de ubicación).
+ * Se usa en la sección de ubicación, el pie y los enlaces a Google Maps.
+ */
+export const ADDRESS = {
+  unit: "Tokyo Plus apto #507",
+  street: "Cra 45 #85 #96, Chicó Norte",
+  city: "Bogotá DC 110221",
+  full: "Tokyo Plus apto #507, Cra 45 #85 #96, Chicó Norte, Bogotá DC 110221",
+} as const;
+
+/** Google Maps (GEO): búsqueda del predio y ruta hasta la dirección exacta. */
+export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS.full)}`;
+export const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS.full)}`;
+
 export const waLink = (message: string, locale: Locale = "es") =>
   `https://wa.me/${CONTACTS[locale].phone}?text=${encodeURIComponent(message)}`;
 
@@ -360,14 +375,13 @@ export const copy = {
     heroTitle: "Tokyo Plus – Aparta-studio 507 amoblado en Bogotá",
     heroLead:
       "Aparta-studio 507 amoblado con servicios para estadías cortas o extendidas en Chicó, norte de Bogotá, cerca de la Calle 100 y la Autopista Norte. Una opción práctica para viajes de negocio, con cocina equipada, coworking, gimnasio y terraza.",
-    heroNote: "Desde US$27/noche · alquiler por días o meses · unidad privada: aparta-studio 507 de Tokyo Plus",
+    heroNote: "Alquiler por días o meses · unidad privada: aparta-studio 507 de Tokyo Plus",
     heroPrimary: "Reserva ahora",
     heroSecondary: "Conocer el 507",
     heroCaption: "Tokyo Plus · Aparta-studio 507 · Chicó Norte, Bogotá",
     bookingDirectMessage:
       "Hola, quiero reservar el aparta-studio 507 de Tokyo Plus en Chicó, Bogotá. ¿Me confirman disponibilidad para mis fechas?",
     bookingTitle: "Consulta tu estadía",
-    bookingPrice: "Desde US$ 27 / noche",
     checkIn: "Llegada",
     checkOut: "Salida",
     guests: "Huéspedes",
@@ -668,14 +682,13 @@ export const copy = {
     heroTitle: "Tokyo Plus – Furnished Aparta-studio 507 in Bogotá",
     heroLead:
       "Furnished aparta-studio 507 with services for short or extended stays in Chicó, north Bogotá, near Calle 100 and Autopista Norte. A practical option for business trips, with equipped kitchen, coworking, gym and terrace.",
-    heroNote: "From US$27/night · daily or monthly stays · private unit: Tokyo Plus aparta-studio 507",
+    heroNote: "Daily or monthly stays · private unit: Tokyo Plus aparta-studio 507",
     heroPrimary: "Book now",
     heroSecondary: "See studio 507",
     heroCaption: "Tokyo Plus · Aparta-studio 507 · Chicó Norte, Bogotá",
     bookingDirectMessage:
       "Hi, I'd like to book Tokyo Plus aparta-studio 507 in Chicó, Bogotá. Could you confirm availability for my dates?",
     bookingTitle: "Plan your stay",
-    bookingPrice: "From US$ 27 / night",
     checkIn: "Check-in",
     checkOut: "Check-out",
     guests: "Guests",

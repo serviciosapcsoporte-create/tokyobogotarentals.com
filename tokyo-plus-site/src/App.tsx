@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import {
+  ADDRESS,
+  MAPS_DIRECTIONS_URL,
+  MAPS_URL,
   SITE,
   contactFor,
   copy,
@@ -172,8 +175,9 @@ export default function App() {
 
         <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label={isEs ? "Navegación principal" : "Main navigation"}>
           <a href="#bloque-estudio" onClick={() => setMenuOpen(false)}>{isEs ? "El estudio" : "The studio"}</a>
+          <a href="#ubicacion" onClick={() => setMenuOpen(false)}>{isEs ? "Ubicación" : "Location"}</a>
           <a href="#condiciones" onClick={() => setMenuOpen(false)}>{isEs ? "Condiciones" : "Conditions"}</a>
-          <a href="#guia-huesped" onClick={() => setMenuOpen(false)}>{isEs ? "Guía" : "Guide"}</a>
+          <a href="#preguntas" onClick={() => setMenuOpen(false)}>{isEs ? "Preguntas" : "Questions"}</a>
         </nav>
 
         <div className="header-actions">
@@ -331,6 +335,51 @@ export default function App() {
           </div>
         </section>
 
+        {/* UBICACIÓN: dirección exacta y accesos directos a Google Maps (GEO) */}
+        <section className="section section-location" id="ubicacion" aria-labelledby="location-title">
+          <div className="section-heading">
+            <p className="eyebrow">{tx("UBICACIÓN", "LOCATION")}</p>
+            <h2 id="location-title">{tx("Dónde queda el Apto #507", "Where is Apto #507?")}</h2>
+            <p className="section-intro">
+              {tx(
+                "Chicó Norte, Chapinero. A pocos minutos de la Calle 100 y la Autopista Norte.",
+                "Chicó Norte, Chapinero. Minutes from Calle 100 and Autopista Norte."
+              )}
+            </p>
+          </div>
+          <div className="location-card">
+            <span className="location-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+                <circle cx="12" cy="10" r="2.6" stroke="currentColor" strokeWidth="1.6" />
+              </svg>
+            </span>
+            <address className="location-address">
+              <strong>{ADDRESS.unit}</strong>
+              <span>{ADDRESS.street}</span>
+              <span>{ADDRESS.city}</span>
+            </address>
+            <div className="location-actions">
+              <a
+                className="btn btn-primary"
+                href={MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tx("Ver en Google Maps", "View on Google Maps")}
+              </a>
+              <a
+                className="btn btn-quiet"
+                href={MAPS_DIRECTIONS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tx("Cómo llegar", "Get directions")}
+              </a>
+            </div>
+          </div>
+        </section>
+
         <section className="section section-conditions" id="condiciones" aria-labelledby="conditions-title">
           <div className="section-heading">
             <p className="eyebrow">{c.conditionsEyebrow}</p>
@@ -342,15 +391,14 @@ export default function App() {
           </ul>
         </section>
 
-        {/* ÚLTIMA SECCIÓN: GUÍA DEL HUÉSPED (FAQ) */}
-        <section className="section section-guides" id="guia-huesped" aria-labelledby="guides-title">
+        {/* PREGUNTAS FRECUENTES (respuestas AEO de la ficha) */}
+        <section className="section section-faq" id="preguntas" aria-labelledby="preguntas-title">
           <div className="section-heading">
-            <p className="eyebrow">{c.guideEyebrow}</p>
-            <h2 id="guides-title">{c.hubTitle}</h2>
-            <h3 className="guides-subtitle">{c.faqTitle}</h3>
+            <p className="eyebrow">{tx("PREGUNTAS FRECUENTES", "FREQUENTLY ASKED QUESTIONS")}</p>
+            <h2 id="preguntas-title">{c.faqTitle}</h2>
             <p className="section-intro">{c.faqBody}</p>
           </div>
-          <ul className="guide-list">
+          <ul className="faq-list">
             {c.faq.map(([q, a]) => (
               <li key={q}>
                 <details>
@@ -371,7 +419,14 @@ export default function App() {
         </a>
         <div className="footer-col">
           <p className="footer-line">{c.footerTagline}</p>
-          <p>Chicó Norte (Chapinero), Bogotá D.C., Colombia</p>
+          <address className="footer-address">
+            <span>{ADDRESS.unit}</span>
+            <span>{ADDRESS.street}</span>
+            <span>{ADDRESS.city}</span>
+            <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+              {isEs ? "Ver en Google Maps" : "View on Google Maps"}
+            </a>
+          </address>
           <p><a href={SITE.domain} rel="noopener noreferrer">{SITE.domain.replace("https://", "")}</a></p>
         </div>
         <div className="footer-col">

@@ -9,7 +9,7 @@
 - Unidad: Apto #507 · aparta-studio 507 (5.º piso con ascensor, unidad esquinera posterior, 205 ft² / 19 m²)
 - Ubicación: Tokyo Plus Apto #507, Cra 45 #85 #96, Chicó Norte (Chapinero), Bogotá D.C. 110221, Colombia
 - Huéspedes: máximo 2 adultos y un niño menor de 12 años · 1 cama queen · 1 baño
-- Precio de referencia: desde US$27/noche (varía según fecha y temporada; confirmar disponibilidad)
+- Precio: se confirma en la ficha de Hospitri según fechas y temporada (no se publica tarifa fija)
 - WhatsApp / teléfono: +57 301 248 9659 (español) · +57 310 563 8761 (English)
 - Idiomas: español (por defecto) e inglés
 - Tipo de alojamiento: aparta-studio amoblado para estadías cortas o extendidas
@@ -46,4 +46,6 @@
 
 - [Sitemap](https://tokyobogotarentals.com/sitemap.xml)
 - [Robots](https://tokyobogotarentals.com/robots.txt)
+- [Google Maps](https://www.google.com/maps/search/?api=1&query=Tokyo%20Plus%20apto%20%23507%2C%20Cra%2045%20%2385%20%2396%2C%20Chic%C3%B3%20Norte%2C%20Bogot%C3%A1%20DC%20110221): ubicación exacta del Apto #507
+- [Cómo llegar](https://www.google.com/maps/dir/?api=1&destination=Tokyo%20Plus%20apto%20%23507%2C%20Cra%2045%20%2385%20%2396%2C%20Chic%C3%B3%20Norte%2C%20Bogot%C3%A1%20DC%20110221)
 - Imagen principal: https://tokyobogotarentals.com/images/507/hero-tokyo-plus-edificio-atardecer-1000x1000.webp
