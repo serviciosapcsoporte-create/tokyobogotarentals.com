@@ -965,59 +965,6 @@ h3 { font-size: 1.15rem; }
   .reviews-track { animation: none; }
 }
 
-/* ---------- contacto anfitriones ---------- */
-.section-hosts { padding-top: 3.5rem; }
-.hosts-grid {
-  display: grid;
-  gap: 1rem;
-  max-width: 860px;
-  margin: 2rem auto 0;
-}
-.host-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  padding: 1.25rem 1.35rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-}
-.host-lang {
-  color: var(--color-accent);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.host-name {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  color: var(--color-primary);
-}
-.host-wa {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 44px;
-  color: var(--color-text);
-  font-size: 0.96rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-.host-wa:hover { color: var(--color-accent); }
-.host-wa-icon { width: 1.35rem; height: 1.35rem; flex: 0 0 auto; color: #25D366; }
-.host-email {
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.host-email:hover { color: var(--color-accent); }
-@media (min-width: 48rem) {
-  .hosts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 /* ---------- cinta de galería (marquesina) ---------- */
 .section-strip { padding-bottom: 4.5rem; }
 .strip {

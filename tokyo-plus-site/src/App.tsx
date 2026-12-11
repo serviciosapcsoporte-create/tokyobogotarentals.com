@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import {
   ADDRESS,
-  CONTACTS,
   MAPS_DIRECTIONS_URL,
   MAPS_EMBED_URL,
   MAPS_URL,
@@ -347,6 +346,10 @@ export default function App() {
 
         {showcase[3] && <ShowcaseBlock block={showcase[3]} index={3} onOpen={setLightbox} reverse={true} />}
 
+        {showcase[4] && <ShowcaseBlock block={showcase[4]} index={4} onOpen={setLightbox} reverse={false} />}
+
+        {showcase[5] && <ShowcaseBlock block={showcase[5]} index={5} onOpen={setLightbox} reverse={true} />}
+
         {/* 5. PRUEBA SOCIAL VERIFICABLE (sin testimonios inventados) */}
         <section className="section section-trust" aria-labelledby="trust-title">
           <div className="trust-inner">
@@ -400,10 +403,6 @@ export default function App() {
             </ul>
           </div>
         </section>
-
-        {showcase[4] && <ShowcaseBlock block={showcase[4]} index={4} onOpen={setLightbox} reverse={true} />}
-
-        {showcase[5] && <ShowcaseBlock block={showcase[5]} index={5} onOpen={setLightbox} reverse={false} />}
 
         {/* UBICACIÓN: dirección exacta y mapa directo a Google Maps (GEO) */}
         <section className="section section-location" id="ubicacion" aria-labelledby="location-title">
@@ -473,40 +472,6 @@ export default function App() {
               </li>
             ))}
           </ul>
-        </section>
-
-        {/* CONTACTO BILINGÜE DE ANFITRIONES (Paso 6) */}
-        <section className="section section-hosts" id="contacto-anfitriones" aria-labelledby="hosts-title">
-          <div className="section-heading">
-            <p className="eyebrow">{isEs ? "CONTACTO DIRECTO" : "DIRECT CONTACT"}</p>
-            <h2 id="hosts-title">Questions? Special Requests? Contact your hosts!!</h2>
-            <p className="section-intro">
-              {isEs
-                ? "Habla directamente con los anfitriones del Apto #507."
-                : "Talk directly with the hosts of Apt #507."}
-            </p>
-          </div>
-          <div className="hosts-grid">
-            <article className="host-card">
-              <p className="host-lang">English</p>
-              <h3 className="host-name">{CONTACTS.en.name}</h3>
-              <a className="host-wa" href={`https://wa.me/${CONTACTS.en.phone}`} target="_blank" rel="noopener noreferrer">
-                <WhatsAppIcon className="host-wa-icon" />
-                <span>{CONTACTS.en.display}</span>
-              </a>
-              <a className="host-email" href={`mailto:${CONTACTS.en.email}`}>
-                {CONTACTS.en.email}
-              </a>
-            </article>
-            <article className="host-card">
-              <p className="host-lang">Español</p>
-              <h3 className="host-name">{CONTACTS.es.name}</h3>
-              <a className="host-wa" href={`https://wa.me/${CONTACTS.es.phone}`} target="_blank" rel="noopener noreferrer">
-                <WhatsAppIcon className="host-wa-icon" />
-                <span>{CONTACTS.es.display}</span>
-              </a>
-            </article>
-          </div>
         </section>
 
       </main>
