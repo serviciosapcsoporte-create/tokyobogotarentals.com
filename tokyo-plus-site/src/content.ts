@@ -71,9 +71,9 @@ export const REVIEWS = [
     stayEs: "Estadía de varias noches",
     stayEn: "Stay of several nights",
     text: "El lugar es perfecto para dos personas, está dotado de absolutamente todo, no nos hizo falta nada para el aseo, para la cocina y para el entretenimiento, vale totalmente el precio que se paga por noche, el host fue muy amable y colaborador, la localización es perfecta porque queda cerca de la zona T y de muchas cosas en general, las instalaciones son muy decentes y no hay problemas de ruidos entre habitaciones. Si vengo a Bogotá de nuevo, volvería a quedarme aquí sin lugar a duda!",
-    replyLabelEs: "Respuesta de Bob",
-    replyLabelEn: "Response from Bob",
-    reply: "César, mil gracias por hospedarte con nosotros. Fuiste el huésped perfecto. Me alegra que hayamos podido concederte una salida después de la hora establecida. ¡¡No hubo ningún problema por nuestra parte!! ¡Espero verte de nuevo! Bob",
+    replyLabelEs: "",
+    replyLabelEn: "",
+    reply: "",
   },
   {
     name: "Andres",
