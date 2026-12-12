@@ -176,9 +176,10 @@ export default function App() {
         </a>
 
         <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label={isEs ? "Navegación principal" : "Main navigation"}>
+          <a href="#fotos" onClick={() => setMenuOpen(false)}>{isEs ? "Fotos" : "Photos"}</a>
           <a href="#bloque-estudio" onClick={() => setMenuOpen(false)}>{isEs ? "El estudio" : "The studio"}</a>
+          <a href="#resenas" onClick={() => setMenuOpen(false)}>{isEs ? "Reseñas" : "Reviews"}</a>
           <a href="#ubicacion" onClick={() => setMenuOpen(false)}>{isEs ? "Ubicación" : "Location"}</a>
-          <a href="#condiciones" onClick={() => setMenuOpen(false)}>{isEs ? "Condiciones" : "Conditions"}</a>
           <a href="#preguntas" onClick={() => setMenuOpen(false)}>{isEs ? "Preguntas" : "Questions"}</a>
         </nav>
 
@@ -285,7 +286,7 @@ export default function App() {
         </section>
 
         {/* MÁS FOTOS (entorno) + VIDEO DE DRON - subidos arriba (Paso 2 SOP) */}
-        <section className="section section-strip" aria-labelledby="strip-title">
+        <section className="section section-strip" id="fotos" aria-labelledby="strip-title">
           <div className="section-heading">
             <p className="eyebrow">{c.stripEyebrow}</p>
             <h2 id="strip-title">{c.stripTitle}</h2>
