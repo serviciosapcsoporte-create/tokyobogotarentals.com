@@ -35,32 +35,41 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 );
 
 
-/** Cinta de galería (fotos #14, #17, #22, #26 y #36 del PDF del cliente). */
-const STRIP = [
-  {
-    src: "images/507/strip-01-aparta-studio-cocina-comedor.webp",
-    altEs: "Cocina equipada y comedor con ventanal, en Tokyo Plus Bogotá",
-    altEn: "Equipped kitchen and dining area with a window, at Tokyo Plus Bogotá",
-  },
+/** Galería del entorno (fotos #17, #22 y #36 del PDF): solo lo que rodea al Apto #507.
+ *  Sin interiores del 507 (cocina/comedor) para no repetir lo que ya muestran los bloques. */
+const SURROUNDING = [
   {
     src: "images/507/strip-02-coworking-sala-reuniones.webp",
     altEs: "Sala de coworking de Tokyo Plus con mesa de trabajo, sillas ergonómicas y TV",
     altEn: "Tokyo Plus coworking room with a work table, ergonomic chairs and TV",
+    eyebrowEs: "COWORKING",
+    eyebrowEn: "COWORKING",
+    titleEs: "Sala de coworking",
+    titleEn: "Coworking room",
+    bodyEs: "Espacio de trabajo compartido en el edificio, disponible para quienes se hospedan en Tokyo Plus.",
+    bodyEn: "Shared work space in the building, available for guests staying at Tokyo Plus.",
   },
   {
     src: "images/507/strip-03-edificio-tokyo-plus-vista-aerea.webp",
     altEs: "Vista aérea del edificio Tokyo Plus y el parqueadero en Chicó Norte, Bogotá",
     altEn: "Aerial view of the Tokyo Plus building and its parking area in Chicó Norte, Bogotá",
-  },
-  {
-    src: "images/507/strip-04-aparta-studio-cocina-detalle.webp",
-    altEs: "Cocina del aparta-studio con nevera, microondas y lavadora-secadora",
-    altEn: "Kitchen of the aparta-studio with fridge, microwave and washer-dryer",
+    eyebrowEs: "EL EDIFICIO",
+    eyebrowEn: "THE BUILDING",
+    titleEs: "Tokyo Plus en Chicó Norte",
+    titleEn: "Tokyo Plus in Chicó Norte",
+    bodyEs: "Vista aérea del edificio y su entorno en Chicó Norte, Bogotá, cerca de la Calle 100 y la Autopista Norte.",
+    bodyEn: "Aerial view of the building and its surroundings in Chicó Norte, Bogotá, near Calle 100 and Autopista Norte.",
   },
   {
     src: "images/507/strip-05-terraza-tokyo-plus.webp",
     altEs: "Terraza de Tokyo Plus con deck de madera, toboganes y vista a Chicó Norte",
     altEn: "Tokyo Plus terrace with wooden deck, slides and views over Chicó Norte",
+    eyebrowEs: "TERRAZA",
+    eyebrowEn: "TERRACE",
+    titleEs: "Terraza con vista",
+    titleEn: "Terrace with a view",
+    bodyEs: "Terraza común del edificio con deck de madera y vista abierta sobre Chicó Norte.",
+    bodyEn: "Shared building terrace with a wooden deck and open views over Chicó Norte.",
   },
 ] as const;
 
@@ -73,11 +82,11 @@ function setMeta(selector: string, content: string, attr: "name" | "property" = 
 
 type Showcase = { id: string; eyebrow: string; title: string; body: string; items: readonly string[]; src: string; alt: string };
 
-function ShowcaseBlock({ block, index, onOpen, reverse }: { block: Showcase; index: number; onOpen: (i: number) => void; reverse: boolean }) {
+function ShowcaseBlock({ block, onOpen, reverse }: { block: Showcase; onOpen: () => void; reverse: boolean }) {
   return (
     <section className={`section showcase${reverse ? " is-reverse" : ""}`} id={`bloque-${block.id}`} aria-labelledby={`showcase-${block.id}-title`}>
       <div className="showcase-inner">
-        <button type="button" className="showcase-media" onClick={() => onOpen(index)} aria-label={`Ampliar imagen: ${block.title}`}>
+        <button type="button" className="showcase-media" onClick={onOpen} aria-label={`Ampliar imagen: ${block.title}`}>
           <img src={block.src} alt={block.alt} loading="lazy" decoding="async" width={1600} height={1067} />
           <span className="showcase-zoom" aria-hidden="true">+</span>
         </button>
@@ -126,7 +135,7 @@ function Lightbox({ blocks, index, onClose, onPrev, onNext, ctaLabel, ctaHref }:
 export default function App() {
   const [locale, setLocale] = useState<Locale>("es");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [lightbox, setLightbox] = useState<number | null>(null);
+  const [lightbox, setLightbox] = useState<{ kind: "showcase" | "photos"; index: number } | null>(null);
   const c = copy[locale];
   const isEs = locale === "es";
   const contact = contactFor(locale);
@@ -149,17 +158,27 @@ export default function App() {
   }, [locale, isEs]);
 
   const showcase = c.showcaseBlocks;
+  const photos = SURROUNDING.map((s) => ({
+    id: s.src,
+    eyebrow: tx(s.eyebrowEs, s.eyebrowEn),
+    title: tx(s.titleEs, s.titleEn),
+    body: tx(s.bodyEs, s.bodyEn),
+    items: [] as readonly string[],
+    src: s.src,
+    alt: tx(s.altEs, s.altEn),
+  }));
   useEffect(() => {
     if (lightbox === null) return;
+    const listLen = lightbox.kind === "showcase" ? showcase.length : photos.length;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLightbox(null);
-      if (e.key === "ArrowRight") setLightbox((i) => (i === null ? i : (i + 1) % showcase.length));
-      if (e.key === "ArrowLeft") setLightbox((i) => (i === null ? i : (i - 1 + showcase.length) % showcase.length));
+      if (e.key === "ArrowRight") setLightbox((cur) => (cur ? { ...cur, index: (cur.index + 1) % listLen } : cur));
+      if (e.key === "ArrowLeft") setLightbox((cur) => (cur ? { ...cur, index: (cur.index - 1 + listLen) % listLen } : cur));
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
-  }, [lightbox, showcase.length]);
+  }, [lightbox, showcase.length, photos.length]);
 
   return (
     <div className="site-shell">
@@ -311,44 +330,53 @@ export default function App() {
           </div>
         </section>
 
-        {showcase[0] && <ShowcaseBlock block={showcase[0]} index={0} onOpen={setLightbox} reverse={false} />}
+        {showcase[0] && <ShowcaseBlock block={showcase[0]} onOpen={() => setLightbox({ kind: "showcase", index: 0 })} reverse={false} />}
 
 
-        {showcase[1] && <ShowcaseBlock block={showcase[1]} index={1} onOpen={setLightbox} reverse={true} />}
+        {showcase[1] && <ShowcaseBlock block={showcase[1]} onOpen={() => setLightbox({ kind: "showcase", index: 1 })} reverse={true} />}
 
 
-        {showcase[2] && <ShowcaseBlock block={showcase[2]} index={2} onOpen={setLightbox} reverse={false} />}
+        {showcase[2] && <ShowcaseBlock block={showcase[2]} onOpen={() => setLightbox({ kind: "showcase", index: 2 })} reverse={false} />}
 
-        {showcase[3] && <ShowcaseBlock block={showcase[3]} index={3} onOpen={setLightbox} reverse={true} />}
+        {showcase[3] && <ShowcaseBlock block={showcase[3]} onOpen={() => setLightbox({ kind: "showcase", index: 3 })} reverse={true} />}
 
-        {showcase[4] && <ShowcaseBlock block={showcase[4]} index={4} onOpen={setLightbox} reverse={false} />}
+        {showcase[4] && <ShowcaseBlock block={showcase[4]} onOpen={() => setLightbox({ kind: "showcase", index: 4 })} reverse={false} />}
 
-        {showcase[5] && <ShowcaseBlock block={showcase[5]} index={5} onOpen={setLightbox} reverse={true} />}
+        {showcase[5] && <ShowcaseBlock block={showcase[5]} onOpen={() => setLightbox({ kind: "showcase", index: 5 })} reverse={true} />}
 
-        {/* CINTA DE GALERÍA: va debajo del gimnasio y se detiene al pasar el mouse */}
-        <section className="section section-strip" id="fotos" aria-labelledby="strip-title">
+        {/* GALERÍA DEL ENTORNO: fotos del edificio y zonas comunes (no interiores del 507) */}
+        <section className="section section-photos" id="fotos" aria-labelledby="photos-title">
           <div className="section-heading">
             <p className="eyebrow">{c.stripEyebrow}</p>
-            <h2 id="strip-title">{c.stripTitle}</h2>
-            <p className="section-intro">
-              {c.stripBody} <span className="strip-hint">{c.stripHint}</span>
-            </p>
+            <h2 id="photos-title">{c.stripTitle}</h2>
+            <p className="section-intro">{c.stripBody}</p>
           </div>
-          <div className="strip" tabIndex={0} role="group" aria-label={isEs ? "Galería de fotos de Tokyo Plus" : "Tokyo Plus photo gallery"}>
-            <ul className="strip-track">
-              {[...STRIP, ...STRIP].map((item, i) => (
-                <li className="strip-item" key={`${item.src}-${i}`} aria-hidden={i >= STRIP.length ? true : undefined}>
+          <div className="photo-grid" aria-label={isEs ? "Galería de fotos de Tokyo Plus" : "Tokyo Plus photo gallery"}>
+            {photos.map((item, i) => (
+              <button
+                key={item.src}
+                type="button"
+                className="photo-card"
+                onClick={() => setLightbox({ kind: "photos", index: i })}
+                aria-label={`${isEs ? "Ampliar imagen" : "Open image"}: ${item.title}`}
+              >
+                <figure className="photo-media">
                   <img
                     src={item.src}
-                    alt={i >= STRIP.length ? "" : tx(item.altEs, item.altEn)}
+                    alt={item.alt}
                     width={1200}
                     height={900}
                     loading="lazy"
                     decoding="async"
                   />
-                </li>
-              ))}
-            </ul>
+                  <span className="photo-zoom" aria-hidden="true">+</span>
+                </figure>
+                <span className="photo-caption">
+                  <span className="photo-caption-title">{item.title}</span>
+                  <span className="photo-caption-cta">{isEs ? "Ver foto" : "View photo"}</span>
+                </span>
+              </button>
+            ))}
           </div>
         </section>
 
@@ -474,6 +502,23 @@ export default function App() {
               </li>
             ))}
           </ul>
+          <div className="faq-contact">
+            <p className="faq-contact-text">
+              {tx("¿Listo para reservar? Escríbenos por WhatsApp:", "Ready to book? Message us on WhatsApp:")}
+            </p>
+            <a
+              className="wa-chip"
+              href={waLink(c.bookingDirectMessage, locale)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsAppIcon className="wa-chip-icon" />
+              <span className="wa-chip-copy">
+                <strong>WhatsApp</strong>
+                <span>{contact.display}</span>
+              </span>
+            </a>
+          </div>
         </section>
 
         {/* CONTACTOS: datos autorizados por el cliente (SOP pasos 1 y 7) */}
@@ -486,7 +531,6 @@ export default function App() {
           <ul className="contact-grid">
             <li className="contact-card">
               <span className="contact-tag">{tx("Español", "Spanish")}</span>
-              <h3 className="contact-name">{CONTACTS.es.name}</h3>
               <a
                 className="wa-chip"
                 href={waLink(copy.es.bookingDirectMessage, "es")}
@@ -503,7 +547,6 @@ export default function App() {
             </li>
             <li className="contact-card">
               <span className="contact-tag">English</span>
-              <h3 className="contact-name">{CONTACTS.en.name}</h3>
               <a
                 className="wa-chip"
                 href={waLink(copy.en.bookingDirectMessage, "en")}
@@ -555,7 +598,7 @@ export default function App() {
         <div className="footer-col">
           <div className="whatsapp-badge">
             <WhatsAppIcon className="whatsapp-icon" />
-            <span className="whatsapp-name">{contact.name}</span>
+            <span className="whatsapp-name">WhatsApp</span>
             <span className="whatsapp-number">{contact.display}</span>
           </div>
           <a href={waLink(c.finalBody, locale)} target="_blank" rel="noopener noreferrer">
@@ -571,17 +614,20 @@ export default function App() {
         <a href="https://dogweb.lat" target="_blank" rel="noopener noreferrer">dogweb.lat</a>
       </p>
 
-              {lightbox !== null && (
-          <Lightbox
-            blocks={showcase}
-            index={lightbox}
-            onClose={() => setLightbox(null)}
-            onPrev={() => setLightbox((i) => (i === null ? i : (i - 1 + showcase.length) % showcase.length))}
-            onNext={() => setLightbox((i) => (i === null ? i : (i + 1) % showcase.length))}
-            ctaLabel={c.heroPrimary}
-            ctaHref={SITE.bookingUrl}
-          />
-        )}
+              {lightbox !== null && (() => {
+          const list = lightbox.kind === "showcase" ? showcase : photos;
+          return (
+            <Lightbox
+              blocks={list}
+              index={lightbox.index}
+              onClose={() => setLightbox(null)}
+              onPrev={() => setLightbox((cur) => (cur ? { ...cur, index: (cur.index - 1 + list.length) % list.length } : cur))}
+              onNext={() => setLightbox((cur) => (cur ? { ...cur, index: (cur.index + 1) % list.length } : cur))}
+              ctaLabel={c.heroPrimary}
+              ctaHref={SITE.bookingUrl}
+            />
+          );
+        })()}
 
 <a
         className="floating-whatsapp"

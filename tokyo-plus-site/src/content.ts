@@ -18,13 +18,11 @@ export type Locale = "es" | "en";
  */
 export const CONTACTS = {
   es: {
-    name: "Alex",
     phone: "573012489659",
     display: "+57 301 248 9659",
     email: "",
   },
   en: {
-    name: "Bob",
     phone: "573105638761",
     display: "+57 310 563 8761",
     email: "b.guilmartin@gmail.com",
@@ -530,7 +528,7 @@ export const copy = {
     stripEyebrow: "MÁS FOTOS",
     stripTitle: "Lo que rodea al Apto #507",
     stripBody:
-      "El aparta-studio, el coworking, la terraza y el entorno del edificio en Chicó Norte, Bogotá.",
+      "El coworking, la terraza y el entorno del edificio en Chicó Norte, Bogotá.",
     stripHint: "Pasa el cursor para detener la cinta.",
 
     factsEyebrow: "APTO #507 · NORTH CHICÓ · CHAPINERO · BOGOTÁ",
@@ -685,13 +683,13 @@ export const copy = {
     faqBody: "Resolvemos las dudas de quien busca un aparta-studio amoblado y de quienes lo reservan por días o por meses.",
     faq: [
       ["¿Tokyo Plus es un apartahotel o un hotel boutique?", "Es un estudio amoblado: una unidad privada con cocina equipada y servicios de edificio, con la privacidad de un espacio propio en lugar de una habitación de hotel boutique."],
-      ["¿Puedo reservar el Apto #507 por meses?", "Sí. Manejamos estadías cortas y también el Apto #507 por meses para proyectos, trabajo remoto o temporadas largas."],
+      ["¿Puedo reservar el Apto #507 por meses?", "Sí. Manejamos estadías cortas y también el Apto #507 por meses para proyectos, trabajo remoto o temporadas largas. Escríbenos por WhatsApp al +57 301 248 9659 para confirmar disponibilidad."],
       ["¿Dónde queda el Apto #507 de Tokyo Plus?", "En Chicó Norte (Chapinero), Bogotá: Tokyo Plus Apto #507, Cra 45 #85 #96, cerca de la Calle 100 y la Autopista Norte."],
       ["¿Hay parqueadero en Tokyo Plus?", "Sí. El edificio cuenta con parqueadero disponible por un costo adicional."],
       ["¿Cuántas personas se hospedan en el Apto #507?", "Máximo 2 adultos y un niño menor de 12 años."],
       ["¿Qué tan cerca está del aeropuerto El Dorado?", "Chicó Norte no queda cerca al aeropuerto El Dorado: el sector está al nororiente de Bogotá y el aeropuerto al occidente, a un trayecto de entre 30 y 45 minutos en carro según el tráfico."],
       ["¿Cómo me muevo a centros comerciales y zonas de negocios?", "La ubicación conecta con la zona financiera de la Calle 100 y los ejes de la Autopista Norte. A Titán Plaza, al occidente de la ciudad, el trayecto en carro toma entre 25 y 40 minutos según el tráfico."],
-      ["¿Cómo hago la reserva?", "Reserva directa en WWW.TOKYOBOGOTARENTALS.COM o en la ficha de Hospitri. También puedes escribir por WhatsApp al +57 301 248 9659 (español) o al +57 310 563 8761 (English) con tus fechas de llegada y salida y el número de huéspedes."],
+      ["¿Cómo hago la reserva?", "Reserva directa en WWW.TOKYOBOGOTARENTALS.COM o en la ficha de Hospitri. También puedes escribir por WhatsApp al +57 301 248 9659 con tus fechas de llegada y salida y el número de huéspedes."],
     ],
 
     contactsEyebrow: "CONTACTOS",
@@ -842,7 +840,7 @@ export const copy = {
     stripEyebrow: "MORE PHOTOS",
     stripTitle: "What surrounds Apt #507",
     stripBody:
-      "The studio, the coworking room, the terrace and the surroundings of the building in Chicó Norte, Bogotá.",
+      "The coworking room, the terrace and the surroundings of the building in Chicó Norte, Bogotá.",
     stripHint: "Hover to pause the strip.",
 
     factsEyebrow: "APT #507 · NORTH CHICÓ · CHAPINERO · BOGOTÁ",
@@ -995,13 +993,13 @@ export const copy = {
     faqBody: "Answers for anyone looking for a furnished aparta-studio, whether by the day or by the month.",
     faq: [
       ["Is Tokyo Plus an apart-hotel or a boutique hotel?", "It is one furnished studio: a private unit with an equipped kitchen and building services, with the privacy of your own space instead of a boutique hotel room."],
-      ["Can I book Apto #507 by the month?", "Yes. We host short stays and Apto #507 by the month for projects, remote work or longer seasons."],
+      ["Can I book Apto #507 by the month?", "Yes. We host short stays and Apto #507 by the month for projects, remote work or longer seasons. Message us on WhatsApp at +57 310 563 8761 to confirm availability."],
       ["Where exactly is Apto #507 at Tokyo Plus?", "In Chicó Norte (Chapinero), Bogotá: Tokyo Plus Apto #507, Cra 45 #85 #96, close to Calle 100 and Autopista Norte."],
       ["Is there parking at Tokyo Plus?", "Yes. Onsite parking is available in the building for an additional fee."],
       ["How many guests can stay in Apto #507?", "2 adults maximum and a small child under 12."],
       ["How far is El Dorado airport?", "Chicó Norte is not close to El Dorado airport, which lies to the west of the city: allow 30 to 45 minutes by car depending on traffic."],
       ["How do I get to malls and business districts?", "The location connects to the Calle 100 financial district and Autopista Norte. Titan Plaza, on the west side of the city, is a 25 to 40 minute drive depending on traffic."],
-      ["How do I book?", "Book direct at WWW.TOKYOBOGOTARENTALS.COM or through the Hospitri listing. You can also message us on WhatsApp at +57 310 563 8761 (English) or +57 301 248 9659 (Spanish) with your arrival and departure dates and the number of guests."],
+      ["How do I book?", "Book direct at WWW.TOKYOBOGOTARENTALS.COM or through the Hospitri listing. You can also message us on WhatsApp at +57 310 563 8761 with your arrival and departure dates and the number of guests."],
     ],
 
     contactsEyebrow: "CONTACTS",
