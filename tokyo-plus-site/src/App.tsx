@@ -241,7 +241,21 @@ export default function App() {
 
           <div className="hero-overlay">
             <div className="hero-card">
-              {/* Bloque superior: dominio oficial, códigos QR y chat de WhatsApp por idioma */}
+              <p className="eyebrow">{c.heroEyebrow}</p>
+              <h1 id="hero-title" className="hero-title">{c.heroTitle}</h1>
+              <div className="hero-actions">
+                <a
+                  className="btn btn-primary"
+                  href={SITE.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {c.heroPrimary}
+                </a>
+              </div>
+              <p className="hero-note">{c.heroNote}</p>
+
+              {/* Bloque inferior: dominio oficial, QR de Hospitri y chat de WhatsApp por idioma */}
               <div className="hero-top">
                 <a
                   className="hero-domain"
@@ -257,21 +271,6 @@ export default function App() {
                 </a>
 
                 <div className="hero-qrs">
-                  <a className="hero-qr" href={SITE.domain} target="_blank" rel="noopener noreferrer">
-                    <img
-                      className="qr-image"
-                      src="images/qr-tokyobogotarentals.png"
-                      alt={tx(
-                        "Código QR del sitio oficial WWW.TOKYOBOGOTARENTALS.COM",
-                        "QR code of the official site WWW.TOKYOBOGOTARENTALS.COM"
-                      )}
-                      width={128}
-                      height={128}
-                      loading="eager"
-                      decoding="async"
-                    />
-                    <span className="qr-label">{tx("Escanear la web", "Scan the site")}</span>
-                  </a>
                   <a className="hero-qr" href={SITE.bookingUrl} target="_blank" rel="noopener noreferrer">
                     <img
                       className="qr-image"
@@ -287,35 +286,21 @@ export default function App() {
                     />
                     <span className="qr-label">{tx("Reservar aquí", "Book here")}</span>
                   </a>
+
+                  <a
+                    className="wa-chip"
+                    href={waLink(c.bookingDirectMessage, locale)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <WhatsAppIcon className="wa-chip-icon" />
+                    <span className="wa-chip-copy">
+                      <strong>{tx("Chat por WhatsApp", "WhatsApp chat")}</strong>
+                      <span>{contact.display}</span>
+                    </span>
+                  </a>
                 </div>
-
-                <a
-                  className="wa-chip"
-                  href={waLink(c.bookingDirectMessage, locale)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <WhatsAppIcon className="wa-chip-icon" />
-                  <span className="wa-chip-copy">
-                    <strong>{tx("Chat por WhatsApp", "WhatsApp chat")}</strong>
-                    <span>{contact.display}</span>
-                  </span>
-                </a>
               </div>
-
-              <p className="eyebrow">{c.heroEyebrow}</p>
-              <h1 id="hero-title" className="hero-title">{c.heroTitle}</h1>
-              <div className="hero-actions">
-                <a
-                  className="btn btn-primary"
-                  href={SITE.bookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {c.heroPrimary}
-                </a>
-              </div>
-              <p className="hero-note">{c.heroNote}</p>
             </div>
           </div>
         </section>
