@@ -179,8 +179,6 @@ export default function App() {
           <a href="#bloque-estudio" onClick={() => setMenuOpen(false)}>{isEs ? "El estudio" : "The studio"}</a>
           <a href="#fotos" onClick={() => setMenuOpen(false)}>{isEs ? "Fotos" : "Photos"}</a>
           <a href="#resenas" onClick={() => setMenuOpen(false)}>{isEs ? "Reseñas" : "Reviews"}</a>
-          <a href="#ubicacion" onClick={() => setMenuOpen(false)}>{isEs ? "Ubicación" : "Location"}</a>
-          <a href="#preguntas" onClick={() => setMenuOpen(false)}>{isEs ? "Preguntas" : "Questions"}</a>
         </nav>
 
         <div className="header-actions">
