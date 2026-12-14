@@ -144,11 +144,11 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = locale;
     document.title = isEs
-      ? "Tokyo Plus Apto #507 | Estudio amoblado en Chicó Norte, Bogotá"
-      : "Tokyo Plus Apto #507 | Furnished Studio in Chicó Norte, Bogotá";
+      ? "Tokyo Plus Apto #507 | Condominio amoblado en Chicó Norte, Bogotá"
+      : "Tokyo Plus Apto #507 | Furnished Condo in Chicó Norte, Bogotá";
     const description = isEs
-      ? "Estudio amoblado en Tokyo Plus, Apto #507, Chicó Norte (Chapinero), Bogotá. Cerca de la Calle 100 y la Autopista Norte. Reserva directa con Hospitri o WhatsApp."
-      : "Furnished studio at Tokyo Plus, Apto #507, Chicó Norte (Chapinero), Bogotá. Near Calle 100 and Autopista Norte. Book direct with Hospitri or WhatsApp.";
+      ? "Condominio amoblado en Tokyo Plus, Apto #507, Chicó Norte (Chapinero), Bogotá. Cerca de la Calle 100 y la Autopista Norte. Reserva directa con Hospitri o WhatsApp."
+      : "Furnished condo at Tokyo Plus, Apto #507, Chicó Norte (Chapinero), Bogotá. Near Calle 100 and Autopista Norte. Book direct with Hospitri or WhatsApp.";
     setMeta("description", description);
     setMeta("og:title", document.title, "property");
     setMeta("og:description", description, "property");
@@ -196,7 +196,7 @@ export default function App() {
         </a>
 
         <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label={isEs ? "Navegación principal" : "Main navigation"}>
-          <a href="#bloque-estudio" onClick={() => setMenuOpen(false)}>{isEs ? "El estudio" : "The studio"}</a>
+          <a href="#bloque-estudio" onClick={() => setMenuOpen(false)}>{isEs ? "El condominio" : "The condo"}</a>
           <a href="#fotos" onClick={() => setMenuOpen(false)}>{isEs ? "Fotos" : "Photos"}</a>
           <a href="#resenas" onClick={() => setMenuOpen(false)}>{isEs ? "Reseñas" : "Reviews"}</a>
           <a href="#ubicacion" onClick={() => setMenuOpen(false)}>{isEs ? "Ubicación" : "Location"}</a>
@@ -324,7 +324,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="hero-intro" aria-label={isEs ? "Descripción del estudio" : "Studio overview"}>
+        <section className="hero-intro" aria-label={isEs ? "Descripción del condominio" : "Condo overview"}>
           <div className="hero-intro-inner">
             <h2 className="hero-lead">{c.heroLead}</h2>
           </div>
