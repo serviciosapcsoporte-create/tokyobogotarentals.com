@@ -176,8 +176,8 @@ export default function App() {
         </a>
 
         <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label={isEs ? "Navegación principal" : "Main navigation"}>
-          <a href="#fotos" onClick={() => setMenuOpen(false)}>{isEs ? "Fotos" : "Photos"}</a>
           <a href="#bloque-estudio" onClick={() => setMenuOpen(false)}>{isEs ? "El estudio" : "The studio"}</a>
+          <a href="#fotos" onClick={() => setMenuOpen(false)}>{isEs ? "Fotos" : "Photos"}</a>
           <a href="#resenas" onClick={() => setMenuOpen(false)}>{isEs ? "Reseñas" : "Reviews"}</a>
           <a href="#ubicacion" onClick={() => setMenuOpen(false)}>{isEs ? "Ubicación" : "Location"}</a>
           <a href="#preguntas" onClick={() => setMenuOpen(false)}>{isEs ? "Preguntas" : "Questions"}</a>
@@ -285,7 +285,21 @@ export default function App() {
           </div>
         </section>
 
-        {/* MÁS FOTOS (entorno) + VIDEO DE DRON - subidos arriba (Paso 2 SOP) */}
+        {showcase[0] && <ShowcaseBlock block={showcase[0]} index={0} onOpen={setLightbox} reverse={false} />}
+
+
+        {showcase[1] && <ShowcaseBlock block={showcase[1]} index={1} onOpen={setLightbox} reverse={true} />}
+
+
+        {showcase[2] && <ShowcaseBlock block={showcase[2]} index={2} onOpen={setLightbox} reverse={false} />}
+
+        {showcase[3] && <ShowcaseBlock block={showcase[3]} index={3} onOpen={setLightbox} reverse={true} />}
+
+        {showcase[4] && <ShowcaseBlock block={showcase[4]} index={4} onOpen={setLightbox} reverse={false} />}
+
+        {showcase[5] && <ShowcaseBlock block={showcase[5]} index={5} onOpen={setLightbox} reverse={true} />}
+
+        {/* CINTA DE GALERÍA: va debajo del gimnasio y se detiene al pasar el mouse */}
         <section className="section section-strip" id="fotos" aria-labelledby="strip-title">
           <div className="section-heading">
             <p className="eyebrow">{c.stripEyebrow}</p>
@@ -311,45 +325,6 @@ export default function App() {
             </ul>
           </div>
         </section>
-
-        <section className="section section-drone" aria-labelledby="drone-title">
-          <div className="section-heading">
-            <p className="eyebrow">{tx("VIDEO DE DRON", "DRONE VIDEO")}</p>
-            <h2 id="drone-title">{tx("El entorno de Tokyo Plus desde el aire", "The surroundings of Tokyo Plus from above")}</h2>
-            <p className="section-intro">
-              {tx(
-                "Vista aérea del entorno del Apto #507 en Tokyo Plus, Chicó Norte, Bogotá.",
-                "Aerial view of the surroundings of Apt #507 at Tokyo Plus, Chicó Norte, Bogotá."
-              )}
-            </p>
-          </div>
-          <div className="drone-shell">
-            <div className="drone-placeholder" role="status" aria-live="polite">
-              <span className="drone-badge">{tx("En preparación", "In preparation")}</span>
-              <p className="drone-placeholder-title">{tx("Video de dron del entorno", "Drone video of the surroundings")}</p>
-              <p className="drone-placeholder-body">
-                {tx(
-                  "El video de dron del entorno de Tokyo Plus (Apto #507, Chicó Norte) está pendiente de entrega e integración final. Aquí se conectará el archivo final en cuanto esté disponible.",
-                  "The drone video of the Tokyo Plus surroundings (Apt #507, Chicó Norte) is pending delivery and final integration. The final file will be connected here as soon as it is available."
-                )}
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {showcase[0] && <ShowcaseBlock block={showcase[0]} index={0} onOpen={setLightbox} reverse={false} />}
-
-
-        {showcase[1] && <ShowcaseBlock block={showcase[1]} index={1} onOpen={setLightbox} reverse={true} />}
-
-
-        {showcase[2] && <ShowcaseBlock block={showcase[2]} index={2} onOpen={setLightbox} reverse={false} />}
-
-        {showcase[3] && <ShowcaseBlock block={showcase[3]} index={3} onOpen={setLightbox} reverse={true} />}
-
-        {showcase[4] && <ShowcaseBlock block={showcase[4]} index={4} onOpen={setLightbox} reverse={false} />}
-
-        {showcase[5] && <ShowcaseBlock block={showcase[5]} index={5} onOpen={setLightbox} reverse={true} />}
 
         {/* 5. PRUEBA SOCIAL VERIFICABLE (sin testimonios inventados) */}
         <section className="section section-trust" aria-labelledby="trust-title">
