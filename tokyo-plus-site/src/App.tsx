@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   ADDRESS,
+  CONTACTS,
   MAPS_DIRECTIONS_URL,
   MAPS_EMBED_URL,
   MAPS_URL,
@@ -179,6 +180,8 @@ export default function App() {
           <a href="#bloque-estudio" onClick={() => setMenuOpen(false)}>{isEs ? "El estudio" : "The studio"}</a>
           <a href="#fotos" onClick={() => setMenuOpen(false)}>{isEs ? "Fotos" : "Photos"}</a>
           <a href="#resenas" onClick={() => setMenuOpen(false)}>{isEs ? "Reseñas" : "Reviews"}</a>
+          <a href="#ubicacion" onClick={() => setMenuOpen(false)}>{isEs ? "Ubicación" : "Location"}</a>
+          <a href="#contactos" onClick={() => setMenuOpen(false)}>{isEs ? "Contacto" : "Contact"}</a>
         </nav>
 
         <div className="header-actions">
@@ -238,24 +241,38 @@ export default function App() {
 
           <div className="hero-overlay">
             <div className="hero-card">
-              <p className="eyebrow">{c.heroEyebrow}</p>
-              <h1 id="hero-title" className="hero-title">{c.heroTitle}</h1>
-              <div className="hero-actions">
+              {/* Bloque superior: dominio oficial, códigos QR y chat de WhatsApp por idioma */}
+              <div className="hero-top">
                 <a
-                  className="btn btn-primary"
-                  href={SITE.bookingUrl}
+                  className="hero-domain"
+                  href={SITE.domain}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {c.heroPrimary}
+                  <svg className="hero-domain-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.7" />
+                    <path d="M3.5 12h17M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  </svg>
+                  <span className="hero-domain-url">WWW.TOKYOBOGOTARENTALS.COM</span>
                 </a>
-                <div className="qr-box" aria-label={tx("Reserva en Hospitri con este código QR", "Book on Hospitri with this QR code")}>
-                  <a
-                    className="qr-link"
-                    href={SITE.bookingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+
+                <div className="hero-qrs">
+                  <a className="hero-qr" href={SITE.domain} target="_blank" rel="noopener noreferrer">
+                    <img
+                      className="qr-image"
+                      src="images/qr-tokyobogotarentals.png"
+                      alt={tx(
+                        "Código QR del sitio oficial WWW.TOKYOBOGOTARENTALS.COM",
+                        "QR code of the official site WWW.TOKYOBOGOTARENTALS.COM"
+                      )}
+                      width={128}
+                      height={128}
+                      loading="eager"
+                      decoding="async"
+                    />
+                    <span className="qr-label">{tx("Escanear la web", "Scan the site")}</span>
+                  </a>
+                  <a className="hero-qr" href={SITE.bookingUrl} target="_blank" rel="noopener noreferrer">
                     <img
                       className="qr-image"
                       src="images/qr-hospitri.png"
@@ -268,9 +285,35 @@ export default function App() {
                       loading="eager"
                       decoding="async"
                     />
+                    <span className="qr-label">{tx("Reservar aquí", "Book here")}</span>
                   </a>
-                  <span className="qr-label">{tx("Reservar aquí", "Book here")}</span>
                 </div>
+
+                <a
+                  className="wa-chip"
+                  href={waLink(c.bookingDirectMessage, locale)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WhatsAppIcon className="wa-chip-icon" />
+                  <span className="wa-chip-copy">
+                    <strong>{tx("Chat por WhatsApp", "WhatsApp chat")}</strong>
+                    <span>{contact.display}</span>
+                  </span>
+                </a>
+              </div>
+
+              <p className="eyebrow">{c.heroEyebrow}</p>
+              <h1 id="hero-title" className="hero-title">{c.heroTitle}</h1>
+              <div className="hero-actions">
+                <a
+                  className="btn btn-primary"
+                  href={SITE.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {c.heroPrimary}
+                </a>
               </div>
               <p className="hero-note">{c.heroNote}</p>
             </div>
@@ -445,6 +488,63 @@ export default function App() {
                 </details>
               </li>
             ))}
+          </ul>
+        </section>
+
+        {/* CONTACTOS: datos autorizados por el cliente (SOP pasos 1 y 7) */}
+        <section className="section section-contacts" id="contactos" aria-labelledby="contactos-title">
+          <div className="section-heading">
+            <p className="eyebrow">{c.contactsEyebrow}</p>
+            <h2 id="contactos-title">{c.contactsTitle}</h2>
+            <p className="section-intro">{c.contactsBody}</p>
+          </div>
+          <ul className="contact-grid">
+            <li className="contact-card">
+              <span className="contact-tag">{tx("Español", "Spanish")}</span>
+              <h3 className="contact-name">{CONTACTS.es.name}</h3>
+              <a
+                className="wa-chip"
+                href={waLink(copy.es.bookingDirectMessage, "es")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon className="wa-chip-icon" />
+                <span className="wa-chip-copy">
+                  <strong>WhatsApp</strong>
+                  <span>{CONTACTS.es.display}</span>
+                </span>
+              </a>
+              <p className="contact-note">{tx("Reservas y consultas en español.", "Bookings and questions in Spanish.")}</p>
+            </li>
+            <li className="contact-card">
+              <span className="contact-tag">English</span>
+              <h3 className="contact-name">{CONTACTS.en.name}</h3>
+              <a
+                className="wa-chip"
+                href={waLink(copy.en.bookingDirectMessage, "en")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon className="wa-chip-icon" />
+                <span className="wa-chip-copy">
+                  <strong>WhatsApp</strong>
+                  <span>{CONTACTS.en.display}</span>
+                </span>
+              </a>
+              <a className="contact-link" href={`mailto:${CONTACTS.en.email}`}>{CONTACTS.en.email}</a>
+              <p className="contact-note">{tx("Reservas y consultas en inglés.", "Bookings and questions in English.")}</p>
+            </li>
+            <li className="contact-card">
+              <span className="contact-tag">{tx("Reserva directa", "Direct booking")}</span>
+              <h3 className="contact-name">Tokyo Plus</h3>
+              <a className="contact-link" href={SITE.domain} target="_blank" rel="noopener noreferrer">
+                WWW.TOKYOBOGOTARENTALS.COM
+              </a>
+              <a className="contact-link" href={SITE.bookingUrl} target="_blank" rel="noopener noreferrer">
+                Hospitri · Apto #507 <span aria-hidden="true">↗</span>
+              </a>
+              <p className="contact-note">{ADDRESS.unit} · {ADDRESS.street} · {ADDRESS.city}</p>
+            </li>
           </ul>
         </section>
 

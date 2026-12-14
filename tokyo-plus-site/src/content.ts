@@ -694,6 +694,9 @@ export const copy = {
       ["¿Cómo hago la reserva?", "Reserva directa en WWW.TOKYOBOGOTARENTALS.COM o en la ficha de Hospitri. También puedes escribir por WhatsApp al +57 301 248 9659 (español) o al +57 310 563 8761 (English) con tus fechas de llegada y salida y el número de huéspedes."],
     ],
 
+    contactsEyebrow: "CONTACTOS",
+    contactsTitle: "Habla directo con Tokyo Plus.",
+    contactsBody: "Reserva con Hospitri o escribe por WhatsApp con tus fechas de llegada y salida. Te responde el equipo de Tokyo Plus.",
     finalEyebrow: "TU PRÓXIMA ESTADÍA EMPIEZA AQUÍ",
     finalTitle: "Reserva el aparta-studio 507 en Bogotá.",
     finalBody: "Cuéntanos tus fechas y te confirmamos disponibilidad del aparta-studio 507 de Tokyo Plus.",
@@ -1001,6 +1004,9 @@ export const copy = {
       ["How do I book?", "Book direct at WWW.TOKYOBOGOTARENTALS.COM or through the Hospitri listing. You can also message us on WhatsApp at +57 310 563 8761 (English) or +57 301 248 9659 (Spanish) with your arrival and departure dates and the number of guests."],
     ],
 
+    contactsEyebrow: "CONTACTS",
+    contactsTitle: "Talk to Tokyo Plus directly.",
+    contactsBody: "Book with Hospitri or message us on WhatsApp with your check-in and check-out dates. The Tokyo Plus team replies.",
     finalEyebrow: "YOUR NEXT STAY STARTS HERE",
     finalTitle: "Book aparta-studio 507 in Bogotá.",
     finalBody: "Tell us your dates and we will confirm availability for Tokyo Plus aparta-studio 507.",
