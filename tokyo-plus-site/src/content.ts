@@ -402,7 +402,7 @@ export const copy = {
     heroEyebrow: "TOKYO PLUS · APTO #507 · CHICÓ NORTE, BOGOTÁ",
     heroTitle: "Tokyo Plus – Condominio 507 amoblado en Bogotá",
     heroLead:
-      "Condominio 507 amoblado con servicios para estadías cortas o extendidas en Chicó, norte de Bogotá, cerca de la Calle 100 y la Autopista Norte. Una opción práctica para viajes de negocio, con cocina equipada, coworking, gimnasio y terraza.",
+      "Condominio 507 amoblado con servicios para estadías cortas o extendidas en Chicó, norte de Bogotá, cerca de la Calle 100 y la Autopista Norte. Tokyo Condominio Bogotá es una opción práctica para viajes de negocios, turistas, estudiantes, visitas médicas, deportes y conciertos, con cocina equipada, coworking, gimnasio y terraza.",
     heroNote: "Alquiler por días o meses · unidad privada: condominio 507 de Tokyo Plus",
     heroPrimary: "Reserva ahora",
     heroSecondary: "Conocer el 507",
@@ -714,7 +714,7 @@ export const copy = {
     heroEyebrow: "TOKYO PLUS · APT #507 · CHICÓ NORTE, BOGOTÁ",
     heroTitle: "Tokyo Plus – Furnished Condominio 507 in Bogotá",
     heroLead:
-      "Furnished condominio 507 with services for short or extended stays in Chicó, north Bogotá, near Calle 100 and Autopista Norte. A practical option for business trips, with equipped kitchen, coworking, gym and terrace.",
+      "Furnished condo 507 with services for short or extended stays in Chicó, north Bogotá, near Calle 100 and Autopista Norte. Tokyo Condominio Bogotá is a practical option for business trips, tourists, students, medical visits, sports and concerts, with equipped kitchen, coworking, gym and terrace.",
     heroNote: "Daily or monthly stays · private unit: Tokyo Plus condominio 507",
     heroPrimary: "Book now",
     heroSecondary: "See condo 507",
