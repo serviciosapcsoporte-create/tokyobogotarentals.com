@@ -246,7 +246,7 @@ export default function App() {
           <figure className="hero-media">
             <img
               src="images/507/hero-tokyo-plus-edificio-atardecer-1000x1000.webp"
-              srcSet="images/507/hero-tokyo-plus-edificio-atardecer-1000x1000.webp 1000w, /images/507/hero-tokyo-plus-edificio-atardecer-1600x1600.webp 1600w"
+              srcSet="images/507/hero-tokyo-plus-edificio-atardecer-1000x1000.webp 1000w, images/507/hero-tokyo-plus-edificio-atardecer-1600x1600.webp 1600w"
               sizes="(min-width: 1024px) 700px, 100vw"
               alt={tx(HERO_ALT_ES, HERO_ALT_EN)}
               width={1000}
