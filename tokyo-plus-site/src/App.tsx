@@ -414,46 +414,39 @@ export default function App() {
           </div>
         </section>
 
-        {/* RESEÑAS REALES (Paso 6): cinta desplazable, pausa en hover/focus/touch */}
+        {/* RESE?AS REALES: fijas, legibles en m?vil y PC */}
         <section className="section section-reviews" id="resenas" aria-labelledby="reviews-title">
           <div className="section-heading">
             <p className="eyebrow">{c.reviewsEyebrow}</p>
             <h2 id="reviews-title">{c.reviewsTitle}</h2>
             <p className="section-intro">{c.reviewsBody}</p>
           </div>
-          <div
-            className="reviews-marquee"
-            tabIndex={0}
-            role="region"
-            aria-label={isEs ? "Reseñas de huéspedes" : "Guest reviews"}
-          >
-            <ul className="reviews-track">
-              {[...REVIEWS, ...REVIEWS].map((review, i) => {
-                const stars = "★".repeat(review.stars);
-                const stay = isEs ? review.stayEs : review.stayEn;
-                const replyLabel = isEs ? review.replyLabelEs : review.replyLabelEn;
-                const meta = [review.location, stay].filter(Boolean).join(" · ");
-                return (
-                  <li className="review-card" key={`${review.name}-${i}`} aria-hidden={i >= REVIEWS.length ? true : undefined}>
-                    <p className="review-stars" aria-label={isEs ? `${review.stars} de 5 estrellas` : `${review.stars} out of 5 stars`}>
-                      <span aria-hidden="true">{stars}</span>
-                    </p>
-                    <blockquote className="review-text">“{review.text}”</blockquote>
-                    <p className="review-author">
-                      <strong>{review.name}</strong>
-                      {meta ? <span>{meta}</span> : null}
-                    </p>
-                    {review.reply ? (
-                      <div className="review-reply">
-                        <p className="review-reply-label">{replyLabel}</p>
-                        <p className="review-reply-text">“{review.reply}”</p>
-                      </div>
-                    ) : null}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+          <ul className="reviews-grid">
+            {REVIEWS.map((review) => {
+              const stars = "?".repeat(review.stars);
+              const stay = isEs ? review.stayEs : review.stayEn;
+              const replyLabel = isEs ? review.replyLabelEs : review.replyLabelEn;
+              const meta = [review.location, stay].filter(Boolean).join(" ? ");
+              return (
+                <li className="review-card" key={review.name}>
+                  <p className="review-stars" aria-label={isEs ? `${review.stars} de 5 estrellas` : `${review.stars} out of 5 stars`}>
+                    <span aria-hidden="true">{stars}</span>
+                  </p>
+                  <blockquote className="review-text">"{review.text}"</blockquote>
+                  <p className="review-author">
+                    <strong>{review.name}</strong>
+                    {meta ? <span>{meta}</span> : null}
+                  </p>
+                  {review.reply ? (
+                    <details className="review-reply">
+                      <summary className="review-reply-label">{replyLabel}</summary>
+                      <p className="review-reply-text">"{review.reply}"</p>
+                    </details>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
         {/* UBICACIÓN: dirección exacta y mapa directo a Google Maps (GEO) */}
