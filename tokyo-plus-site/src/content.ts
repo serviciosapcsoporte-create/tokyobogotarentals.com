@@ -96,16 +96,16 @@ export const bookingWaLink = (message: string, locale: Locale = "es") =>
 export const gallery = [
   {
     src: "images/galeria/galeria-estudio-01.webp",
-    alt: "Apartamento tipo condominio amoblado en Tokyo Plus, North Chicó, Bogotá",
+    alt: "Apartamento tipo condominio amoblado en Tokyo Plus, Chicó Norte, Bogotá",
     altEn: "Furnished condo apartment at Tokyo Plus, North Chicó, Bogotá",
     caption: "Apartamento tipo condominio",
     captionEn: "Furnished condo apartment",
-    body: "Interior amoblado en Tokyo Plus, North Chicó, Bogotá.",
+    body: "Interior amoblado en Tokyo Plus, Chicó Norte, Bogotá.",
     bodyEn: "Furnished interior at Tokyo Plus, North Chicó, Bogotá.",
   },
   {
     src: "images/galeria/galeria-estudio-02.webp",
-    alt: "Interior de condominio amoblado en Tokyo Plus Bogotá, North Chicó",
+    alt: "Interior de condominio amoblado en Tokyo Plus Bogotá, Chicó Norte",
     altEn: "Furnished condo interior at Tokyo Plus Bogotá, North Chicó",
     caption: "Apartamento tipo condominio",
     captionEn: "Furnished condo apartment",
@@ -123,7 +123,7 @@ export const gallery = [
   },
   {
     src: "images/galeria/galeria-estudio-04.webp",
-    alt: "Apartamento amoblado tipo condominio en North Chicó, Bogotá, Tokyo Plus",
+    alt: "Apartamento amoblado tipo condominio en Chicó Norte, Bogotá, Tokyo Plus",
     altEn: "Furnished condo apartment in North Chicó, Bogotá, Tokyo Plus",
     caption: "Apartamento tipo condominio",
     captionEn: "Furnished condo apartment",
@@ -141,7 +141,7 @@ export const gallery = [
   },
   {
     src: "images/galeria/galeria-estudio-06.webp",
-    alt: "Apartamento tipo condominio amoblado en Bogotá, Tokyo Plus North Chicó",
+    alt: "Apartamento tipo condominio amoblado en Bogotá, Tokyo Plus Chicó Norte",
     altEn: "Furnished condo apartment in Bogotá, Tokyo Plus North Chicó",
     caption: "Apartamento tipo condominio",
     captionEn: "Furnished condo apartment",
@@ -150,7 +150,7 @@ export const gallery = [
   },
   {
     src: "images/galeria/galeria-areas-comunes-01.webp",
-    alt: "Áreas comunes de Tokyo Plus en North Chicó, Bogotá",
+    alt: "Áreas comunes de Tokyo Plus en Chicó Norte, Bogotá",
     altEn: "Common areas at Tokyo Plus in North Chicó, Bogotá",
     caption: "Áreas comunes",
     captionEn: "Common areas",
@@ -168,7 +168,7 @@ export const gallery = [
   },
   {
     src: "images/galeria/galeria-areas-comunes-03.webp",
-    alt: "Espacios comunes de Tokyo Plus Bogotá en North Chicó",
+    alt: "Espacios comunes de Tokyo Plus Bogotá en Chicó Norte",
     altEn: "Shared spaces at Tokyo Plus Bogotá in North Chicó",
     caption: "Áreas comunes",
     captionEn: "Common areas",
@@ -177,7 +177,7 @@ export const gallery = [
   },
   {
     src: "images/galeria/galeria-areas-comunes-04.webp",
-    alt: "Área común de Tokyo Plus, alojamiento en North Chicó, Bogotá",
+    alt: "Área común de Tokyo Plus, alojamiento en Chicó Norte, Bogotá",
     altEn: "Common area at Tokyo Plus, accommodation in North Chicó, Bogotá",
     caption: "Áreas comunes",
     captionEn: "Common areas",
@@ -428,7 +428,7 @@ export const copy = {
         id: "estudio",
         eyebrow: "EL CONDOMINIO 507",
         title: "Un condominio amoblado, listo para llegar",
-        body: "Apto #507 · Condominio amoblado de Tokyo Plus en North Chicó, Chapinero, Bogotá. 205 ft² (19 m²), 5.º piso con ascensor, unidad esquinera posterior.",
+        body: "Apto #507 · Condominio amoblado de Tokyo Plus en Chicó Norte, Chapinero, Bogotá. 205 ft² (19 m²), 5.º piso con ascensor, unidad esquinera posterior.",
         items: [
           "Apto #507 · Cama queen con ropa de cama y almohadas",
           "Espejo de cuerpo entero y ventanal con luz natural",
@@ -518,7 +518,7 @@ export const copy = {
     ],
 
     conditionsEyebrow: "CONDICIONES",
-    conditionsTitle: "Condiciones del apartamento",
+    conditionsTitle: "Condiciones del condominio",
     conditionsBody: "Condiciones confirmadas del Apto #507 de Tokyo Plus.",
     conditionsItems: [
       "Máximo 2 adultos y un niño pequeño menor de 12 años",
@@ -531,7 +531,7 @@ export const copy = {
       "El coworking, la terraza y el entorno del edificio en Chicó Norte, Bogotá.",
     stripHint: "Pasa el cursor para detener la cinta.",
 
-    factsEyebrow: "APTO #507 · NORTH CHICÓ · CHAPINERO · BOGOTÁ",
+    factsEyebrow: "APTO #507 · CHICÓ NORTE · CHAPINERO · BOGOTÁ",
     factsTitle: "Ficha del condominio",
     factBlocks: [
       {
@@ -605,7 +605,7 @@ export const copy = {
     bookDirect: "Reservar directo",
     galleryEyebrow: "GALERÍA",
     galleryTitle: "Conoce el espacio",
-    galleryBody: "Fotos reales del condominio 507 y las áreas comunes de Tokyo Plus en North Chicó, Bogotá.",
+    galleryBody: "Fotos reales del condominio 507 y las áreas comunes de Tokyo Plus en Chicó Norte, Bogotá.",
     galleryOpen: "Ver foto",
     galleryClose: "Cerrar",
     galleryPrev: "Foto anterior",
@@ -740,7 +740,7 @@ export const copy = {
         id: "estudio",
         eyebrow: "CONDOMINIO 507",
         title: "A furnished condominio, ready to move in",
-        body: "Apt #507 · Furnished condominio at Tokyo Plus in North Chicó, Chapinero, Bogotá. 205 ft² (19 m²), 5th floor with elevator, rear corner unit.",
+        body: "Apt #507 · Furnished condominio at Tokyo Plus in Chicó Norte, Chapinero, Bogotá. 205 ft² (19 m²), 5th floor with elevator, rear corner unit.",
         items: [
           "Queen bed with linens and pillows",
           "Full-length mirror and a window with natural light",
@@ -763,7 +763,7 @@ export const copy = {
           "Sink with black faucet",
           "Basic cookware and utensils",
           "Classic Colombian coffee with 3 coffee makers: French, Italian and American",
-          "Purified Water Pitcher",
+          "Purified water pitcher",
         ],
         src: "images/507/aparta-studio-507-cocina-equipada.webp",
         alt: "Equipped kitchen of condominio 507 with washer-dryer, fridge and microwave at Tokyo Plus, Bogotá",
@@ -816,7 +816,7 @@ export const copy = {
         id: "gimnasio",
         eyebrow: "GYM",
         title: "A fully equipped gym in the building",
-        body: "Treadmills, weights, balls and a functional area with views of the city and the mountains. Available to guests of condo 507 at Tokyo Plus.",
+        body: "Treadmills, weights, balls and a functional area with views of the city and the mountains. Available to guests of condominio 507 at Tokyo Plus.",
         items: [
           "Treadmill and bike",
           "Weights, bars and balls",
@@ -830,11 +830,11 @@ export const copy = {
     ],
 
     conditionsEyebrow: "CONDITIONS",
-    conditionsTitle: "Apartment conditions",
+    conditionsTitle: "Condominio conditions",
     conditionsBody: "Confirmed conditions for Apt #507 at Tokyo Plus.",
     conditionsItems: [
       "2 adults maximum and a small child under 12",
-      "Onsite Parking available for an additional fee",
+      "Onsite parking available for an additional fee",
     ],
 
     stripEyebrow: "MORE PHOTOS",
@@ -843,7 +843,7 @@ export const copy = {
       "The coworking room, the terrace and the surroundings of the building in Chicó Norte, Bogotá.",
     stripHint: "Hover to pause the strip.",
 
-    factsEyebrow: "APT #507 · NORTH CHICÓ · CHAPINERO · BOGOTÁ",
+    factsEyebrow: "APT #507 · CHICÓ NORTE · CHAPINERO · BOGOTÁ",
     factsTitle: "Condo facts",
     factBlocks: [
       {
@@ -916,7 +916,7 @@ export const copy = {
     bookDirect: "Book direct",
     galleryEyebrow: "GALLERY",
     galleryTitle: "See the space",
-    galleryBody: "Real photos of condominio 507 and the common areas at Tokyo Plus in North Chicó, Bogotá.",
+    galleryBody: "Real photos of condominio 507 and the common areas at Tokyo Plus in Chicó Norte, Bogotá.",
     galleryOpen: "View photo",
     galleryClose: "Close",
     galleryPrev: "Previous photo",
@@ -993,10 +993,10 @@ export const copy = {
     faqBody: "Answers for anyone looking for a furnished condominio, whether by the day or by the month.",
     faq: [
       ["Is Tokyo Plus an apart-hotel or a boutique hotel?", "It is one furnished condo: a private unit with an equipped kitchen and building services, with the privacy of your own space instead of a boutique hotel room."],
-      ["Can I book Apto #507 by the month?", "Yes. We host short stays and Apto #507 by the month for projects, remote work or longer seasons. Message us on WhatsApp at +57 310 563 8761 to confirm availability."],
-      ["Where exactly is Apto #507 at Tokyo Plus?", "In Chicó Norte (Chapinero), Bogotá: Tokyo Plus Apto #507, Cra 45 #85 #96, close to Calle 100 and Autopista Norte."],
+      ["Can I book Apt #507 by the month?", "Yes. We host short stays and Apt #507 by the month for projects, remote work or longer seasons. Message us on WhatsApp at +57 310 563 8761 to confirm availability."],
+      ["Where exactly is Apt #507 at Tokyo Plus?", "In Chicó Norte (Chapinero), Bogotá: Tokyo Plus Apt #507, Cra 45 #85 #96, close to Calle 100 and Autopista Norte."],
       ["Is there parking at Tokyo Plus?", "Yes. Onsite parking is available in the building for an additional fee."],
-      ["How many guests can stay in Apto #507?", "2 adults maximum and a small child under 12."],
+      ["How many guests can stay in Apt #507?", "2 adults maximum and a small child under 12."],
       ["How far is El Dorado airport?", "Chicó Norte is not close to El Dorado airport, which lies to the west of the city: allow 30 to 45 minutes by car depending on traffic."],
       ["How do I get to malls and business districts?", "The location connects to the Calle 100 financial district and Autopista Norte. Titan Plaza, on the west side of the city, is a 25 to 40 minute drive depending on traffic."],
       ["How do I book?", "Book direct at WWW.TOKYOBOGOTARENTALS.COM or through the Hospitri listing. You can also message us on WhatsApp at +57 310 563 8761 with your arrival and departure dates and the number of guests."],

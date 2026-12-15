@@ -558,7 +558,7 @@ h3 { font-size: 1.15rem; }
 }
 
 /* ---------- ficha del estudio (pestañas) ---------- */
-.section-facts { scroll-margin-top: 5rem; }
+.section-facts { scroll-margin-top: 7rem; }
 .facts-tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -620,7 +620,7 @@ h3 { font-size: 1.15rem; }
 }
 
 /* ---------- secciones ---------- */
-.section { --section-pad: 1.25rem; padding: 4rem var(--section-pad); }
+.section { --section-pad: 1.25rem; padding: 4rem var(--section-pad); scroll-margin-top: 7rem; }
 .section-heading { margin-bottom: 2.25rem; }
 .section-intro { margin-top: 0.85rem; }
 
@@ -661,7 +661,7 @@ h3 { font-size: 1.15rem; }
 
 
 /* ---------- galeria (scroll largo, sin modal) ---------- */
-.section-gallery { scroll-margin-top: 5rem; }
+.section-gallery { scroll-margin-top: 7rem; }
 .gallery-scroll {
   display: grid;
   gap: 2.5rem;
@@ -727,7 +727,7 @@ h3 { font-size: 1.15rem; }
 
 
 /* ---------- showcase disperso (imagen + texto) ---------- */
-.showcase { scroll-margin-top: 5rem; }
+.showcase { scroll-margin-top: 7rem; }
 .showcase-inner {
   display: grid;
   grid-template-columns: 1fr;
@@ -818,9 +818,19 @@ h3 { font-size: 1.15rem; }
 
 .faq-list { display: grid; gap: 0.5rem; }
 .faq-list details { padding: 0.9rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); }
-.faq-list summary { cursor: pointer; font-size: 0.9rem; font-weight: 700; list-style: none; }
+.faq-list summary {
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.45;
+  list-style: none;
+}
 .faq-list summary::-webkit-details-marker { display: none; }
-.faq-list summary::after { content: "+"; float: right; color: var(--color-accent); font-size: 1.1rem; line-height: 1; }
+.faq-list summary::after { content: "+"; flex: 0 0 auto; color: var(--color-accent); font-size: 1.1rem; line-height: 1.2; }
 .faq-list details[open] summary::after { content: "−"; }
 .faq-list p { margin-top: 0.65rem; color: var(--color-text-muted); font-size: 0.88rem; line-height: 1.7; }
 
@@ -829,6 +839,11 @@ h3 { font-size: 1.15rem; }
 .section-faq .faq-list { max-width: 860px; margin-inline: auto; }
 .faq-contact { max-width: 860px; margin: 1.5rem auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem 1rem; }
 .faq-contact-text { margin: 0; color: var(--color-text-muted); font-size: 0.92rem; }
+.faq-contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+@media (max-width: 640px) {
+  .faq-contact { padding-bottom: 3.5rem; }
+  .faq-contact-text { padding-right: 4.25rem; }
+}
 
 /* ---------- contactos: datos autorizados por el cliente (SOP pasos 1 y 7) ---------- */
 .section-contacts { background: var(--color-surface); border-top: 1px solid var(--color-border); }
@@ -931,9 +946,10 @@ h3 { font-size: 1.15rem; }
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  align-items: start;
   gap: 0.85rem;
-  max-width: 1120px;
+  max-width: 760px;
   margin-inline: auto;
 }
 .review-card {
@@ -956,12 +972,8 @@ h3 { font-size: 1.15rem; }
 .review-text {
   margin: 0;
   color: var(--color-text);
-  font-size: 0.82rem;
-  line-height: 1.65;
-  display: -webkit-box;
-  -webkit-line-clamp: 5;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  font-size: 0.9rem;
+  line-height: 1.62;
 }
 .review-author {
   display: flex;
@@ -994,7 +1006,7 @@ h3 { font-size: 1.15rem; }
 }
 .review-reply-label::-webkit-details-marker { display: none; }
 .review-reply-label::after { content: " +"; font-weight: 700; }
-.review-reply[open] .review-reply-label::after { content: " ?"; }
+.review-reply[open] .review-reply-label::after { content: " −"; }
 .review-reply-text {
   margin: 0.45rem 0 0;
   color: var(--color-text);
@@ -1002,15 +1014,14 @@ h3 { font-size: 1.15rem; }
   line-height: 1.6;
 }
 @media (min-width: 700px) {
-  .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .reviews-grid { gap: 1rem; }
 }
 @media (min-width: 1100px) {
-  .reviews-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .review-card { padding: 1rem 1.05rem; }
 }
 
 /* ---------- galería del entorno (fotos clicables, como los demás bloques) ---------- */
-.section-photos { padding-bottom: 4.5rem; scroll-margin-top: 5rem; }
+.section-photos { padding-bottom: 4.5rem; scroll-margin-top: 7rem; }
 .photo-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1033,8 +1044,8 @@ h3 { font-size: 1.15rem; }
   box-shadow: 0 1px 2px rgb(47 46 46 / 4%);
   transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out), border-color 180ms var(--ease-out);
 }
-.photo-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); border-color: #d2d1d0; }
 .photo-card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.photo-card:active { transform: scale(0.995); }
 .photo-media { position: relative; margin: 0; background: var(--color-bg); overflow: hidden; }
 .photo-media img {
   display: block;
@@ -1087,9 +1098,10 @@ h3 { font-size: 1.15rem; }
 @media (min-width: 40rem) {
   .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 39.99rem) {
-  .photo-card:hover { transform: none; }
-  .photo-card:hover .photo-media img { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .photo-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); border-color: #d2d1d0; }
+  .photo-card:hover .photo-media img { transform: scale(1.015); }
+  .photo-card:active { transform: scale(0.995); }
 }
 
 .section-conditions { background: var(--color-bg); border-top: 1px solid var(--color-border); }
@@ -1269,6 +1281,9 @@ h3 { font-size: 1.15rem; }
   .apartment-card:hover img,
   .gallery-list li:hover img,
   .hub-card:hover .hub-media img,
+  .photo-card:hover,
+  .photo-card:hover .photo-media img,
+  .photo-card:active,
   .floating-whatsapp:hover { transform: none !important; }
 }
 

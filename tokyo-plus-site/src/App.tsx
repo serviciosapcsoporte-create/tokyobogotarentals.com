@@ -40,24 +40,24 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 const SURROUNDING = [
   {
     src: "images/507/strip-02-coworking-sala-reuniones.webp",
-    altEs: "Sala de coworking de Tokyo Plus con mesa de trabajo, sillas ergon?micas y TV",
+    altEs: "Sala de coworking de Tokyo Plus con mesa de trabajo, sillas ergonómicas y TV",
     altEn: "Tokyo Plus coworking room with a work table, ergonomic chairs and TV",
     eyebrowEs: "COWORKING / OFICINAS",
     eyebrowEn: "COWORKING / OFFICES",
     titleEs: "Sala de coworking y oficinas",
     titleEn: "Coworking and office room",
-    bodyEs: "Espacio de trabajo compartido en el edificio, ideal para trabajo remoto, reuniones y estad?as de negocios.",
+    bodyEs: "Espacio de trabajo compartido en el edificio, ideal para trabajo remoto, reuniones y estadías de negocios.",
     bodyEn: "Shared work space in the building, ideal for remote work, meetings and business stays.",
   },
   {
     src: "images/507/tokyo-plus-recepcion-lobby.webp",
-    altEs: "Recepci?n y lobby de Tokyo Plus en Chic? Norte, Bogot?",
-    altEn: "Reception and lobby at Tokyo Plus in Chic? Norte, Bogot?",
-    eyebrowEs: "RECEPCI?N",
+    altEs: "Recepción y lobby de Tokyo Plus en Chicó Norte, Bogotá",
+    altEn: "Reception and lobby at Tokyo Plus in Chicó Norte, Bogotá",
+    eyebrowEs: "RECEPCIÓN",
     eyebrowEn: "RECEPTION",
-    titleEs: "Recepci?n y lobby",
+    titleEs: "Recepción y lobby",
     titleEn: "Reception and lobby",
-    bodyEs: "Lobby de ingreso con recepci?n y espacios comunes del edificio Tokyo Plus.",
+    bodyEs: "Lobby de ingreso con recepción y espacios comunes del edificio Tokyo Plus.",
     bodyEn: "Entrance lobby with reception and common areas at Tokyo Plus building.",
   },
   {
@@ -68,30 +68,30 @@ const SURROUNDING = [
     eyebrowEn: "GYM",
     titleEs: "Gimnasio equipado",
     titleEn: "Equipped gym",
-    bodyEs: "Gimnasio del edificio disponible para hu?spedes, pr?ctico para rutinas durante tu estad?a.",
+    bodyEs: "Gimnasio del edificio disponible para huéspedes, práctico para rutinas durante tu estadía.",
     bodyEn: "Building gym available for guests, practical for workouts during your stay.",
   },
   {
     src: "images/507/strip-05-terraza-tokyo-plus.webp",
-    altEs: "Terraza de Tokyo Plus con deck de madera, toboganes y vista a Chic? Norte",
-    altEn: "Tokyo Plus terrace with wooden deck, slides and views over Chic? Norte",
+    altEs: "Terraza de Tokyo Plus con deck de madera, toboganes y vista a Chicó Norte",
+    altEn: "Tokyo Plus terrace with wooden deck, slides and views over Chicó Norte",
     eyebrowEs: "TERRAZA",
     eyebrowEn: "TERRACE",
     titleEs: "Terraza con vista",
     titleEn: "Terrace with a view",
-    bodyEs: "Terraza com?n del edificio con deck de madera y vista abierta sobre Chic? Norte.",
-    bodyEn: "Shared building terrace with a wooden deck and open views over Chic? Norte.",
+    bodyEs: "Terraza común del edificio con deck de madera y vista abierta sobre Chicó Norte.",
+    bodyEn: "Shared building terrace with a wooden deck and open views over Chicó Norte.",
   },
   {
     src: "images/507/strip-03-edificio-tokyo-plus-vista-aerea.webp",
-    altEs: "Vista a?rea del edificio Tokyo Plus y el parqueadero en Chic? Norte, Bogot?",
-    altEn: "Aerial view of the Tokyo Plus building and its parking area in Chic? Norte, Bogot?",
+    altEs: "Vista aérea del edificio Tokyo Plus y el parqueadero en Chicó Norte, Bogotá",
+    altEn: "Aerial view of the Tokyo Plus building and its parking area in Chicó Norte, Bogotá",
     eyebrowEs: "EL EDIFICIO",
     eyebrowEn: "THE BUILDING",
-    titleEs: "Tokyo Plus en Chic? Norte",
-    titleEn: "Tokyo Plus in Chic? Norte",
-    bodyEs: "Vista a?rea del edificio y su entorno en Chic? Norte, Bogot?, cerca de la Calle 100 y la Autopista Norte.",
-    bodyEn: "Aerial view of the building and its surroundings in Chic? Norte, Bogot?, near Calle 100 and Autopista Norte.",
+    titleEs: "Tokyo Plus en Chicó Norte",
+    titleEn: "Tokyo Plus in Chicó Norte",
+    bodyEs: "Vista aérea del edificio y su entorno en Chicó Norte, Bogotá, cerca de la Calle 100 y la Autopista Norte.",
+    bodyEn: "Aerial view of the building and its surroundings in Chicó Norte, Bogotá, near Calle 100 and Autopista Norte.",
   },
 ] as const;
 
@@ -189,6 +189,24 @@ export default function App() {
     src: s.src,
     alt: tx(s.altEs, s.altEn),
   }));
+  useEffect(() => {
+    // Deep-link: al abrir .../#fotos la carga de imágenes mueve el layout y el ancla queda corrida.
+    const hash = window.location.hash;
+    if (!hash || hash.length < 2) return;
+    const target = () => document.querySelector(hash);
+    const align = () => {
+      const el = target();
+      if (el) el.scrollIntoView({ block: "start", behavior: "auto" });
+    };
+    const timers = [80, 400, 1200, 2400].map((ms) => window.setTimeout(align, ms));
+    const onLoad = () => window.setTimeout(align, 120);
+    window.addEventListener("load", onLoad, { once: true });
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      window.removeEventListener("load", onLoad);
+    };
+  }, []);
+
   useEffect(() => {
     if (lightbox === null) return;
     const listLen = lightbox.kind === "showcase" ? showcase.length : photos.length;
@@ -414,7 +432,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* RESE?AS REALES: fijas, legibles en m?vil y PC */}
+        {/* RESEÑAS REALES: fijas, legibles en móvil y PC */}
         <section className="section section-reviews" id="resenas" aria-labelledby="reviews-title">
           <div className="section-heading">
             <p className="eyebrow">{c.reviewsEyebrow}</p>
@@ -423,10 +441,10 @@ export default function App() {
           </div>
           <ul className="reviews-grid">
             {REVIEWS.map((review) => {
-              const stars = "?".repeat(review.stars);
+              const stars = "★".repeat(review.stars);
               const stay = isEs ? review.stayEs : review.stayEn;
               const replyLabel = isEs ? review.replyLabelEs : review.replyLabelEn;
-              const meta = [review.location, stay].filter(Boolean).join(" ? ");
+              const meta = [review.location, stay].filter(Boolean).join(" · ");
               return (
                 <li className="review-card" key={review.name}>
                   <p className="review-stars" aria-label={isEs ? `${review.stars} de 5 estrellas` : `${review.stars} out of 5 stars`}>
@@ -453,7 +471,7 @@ export default function App() {
         <section className="section section-location" id="ubicacion" aria-labelledby="location-title">
           <div className="section-heading">
             <p className="eyebrow">{tx("UBICACIÓN", "LOCATION")}</p>
-            <h2 id="location-title">{tx("Dónde queda el Apto #507", "Where is Apto #507?")}</h2>
+            <h2 id="location-title">{tx("Dónde queda el Apto #507", "Where is Apt #507?")}</h2>
             <p className="section-intro">
               {tx(
                 "Chicó Norte, Chapinero. A pocos minutos de la Calle 100 y la Autopista Norte.",
@@ -521,18 +539,23 @@ export default function App() {
             <p className="faq-contact-text">
               {tx("¿Listo para reservar? Escríbenos por WhatsApp:", "Ready to book? Message us on WhatsApp:")}
             </p>
-            <a
-              className="wa-chip"
-              href={waLink(c.bookingDirectMessage, locale)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <WhatsAppIcon className="wa-chip-icon" />
-              <span className="wa-chip-copy">
-                <strong>WhatsApp</strong>
-                <span>{contact.display}</span>
-              </span>
-            </a>
+            <div className="faq-contact-actions">
+              <a
+                className="wa-chip"
+                href={waLink(c.bookingDirectMessage, locale)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon className="wa-chip-icon" />
+                <span className="wa-chip-copy">
+                  <strong>WhatsApp</strong>
+                  <span>{contact.display}</span>
+                </span>
+              </a>
+              {contact.email ? (
+                <a className="contact-link" href={`mailto:${contact.email}`}>{contact.email}</a>
+              ) : null}
+            </div>
           </div>
         </section>
 
@@ -617,7 +640,7 @@ export default function App() {
             <span className="whatsapp-number">{contact.display}</span>
           </div>
           <a href={waLink(c.finalBody, locale)} target="_blank" rel="noopener noreferrer">
-            WhatsApp · {contact.display}
+            {isEs ? "Escríbenos por WhatsApp" : "Message us on WhatsApp"}
           </a>
           <a href={waLink(c.bookingDirectMessage, locale)} target="_blank" rel="noopener noreferrer">{c.trustDirect}</a>
         </div>
