@@ -474,8 +474,8 @@ export default function App() {
             <h2 id="location-title">{tx("Dónde queda el Apto #507", "Where is Apt #507?")}</h2>
             <p className="section-intro">
               {tx(
-                "Chicó Norte, Chapinero. A pocos minutos de la Calle 100 y la Autopista Norte.",
-                "Chicó Norte, Chapinero. Minutes from Calle 100 and Autopista Norte."
+                "Chicó Norte es un sector del norte de Bogotá, en la localidad de Chapinero, a unos 45 minutos del aeropuerto El Dorado. El Apto #507 queda a pocos minutos de la Calle 100 y la Autopista Norte.",
+                "Chicó Norte is a district in the north of Bogotá, in the Chapinero locality, about 45 minutes from El Dorado airport. Apt #507 is minutes from Calle 100 and Autopista Norte."
               )}
             </p>
           </div>
