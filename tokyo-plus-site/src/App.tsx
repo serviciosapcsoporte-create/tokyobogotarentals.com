@@ -601,17 +601,6 @@ export default function App() {
               <a className="contact-link" href={`mailto:${CONTACTS.en.email}`}>{CONTACTS.en.email}</a>
               <p className="contact-note">{tx("Reservas y consultas en inglés.", "Bookings and questions in English.")}</p>
             </li>
-            <li className="contact-card">
-              <span className="contact-tag">{tx("Reserva directa", "Direct booking")}</span>
-              <h3 className="contact-name">Tokyo Plus</h3>
-              <a className="contact-link" href={SITE.domain} target="_blank" rel="noopener noreferrer">
-                WWW.TOKYOBOGOTARENTALS.COM
-              </a>
-              <a className="contact-link" href={SITE.bookingUrl} target="_blank" rel="noopener noreferrer">
-                Hospitri · Apto #507 <span aria-hidden="true">↗</span>
-              </a>
-              <p className="contact-note">{ADDRESS.unit} · {ADDRESS.street} · {ADDRESS.city}</p>
-            </li>
           </ul>
         </section>
 
