@@ -700,7 +700,7 @@ export const copy = {
 
     contactsEyebrow: "CONTACTOS",
     contactsTitle: "Habla con el anfitrión.",
-    contactsBody: "Requisitos especiales, antes de tu visita o durante tu estadía.",
+    contactsBody: "¿Preguntas o requisitos especiales? Escríbenos antes de tu llegada o durante tu estadía.",
     finalEyebrow: "TU PRÓXIMA ESTADÍA EMPIEZA AQUÍ",
     finalTitle: "Reserva el condominio 507 en Bogotá.",
     finalBody: "Cuéntanos tus fechas y te confirmamos disponibilidad del condominio 507 de Tokyo Plus.",
@@ -1010,7 +1010,7 @@ export const copy = {
 
     contactsEyebrow: "CONTACTS",
     contactsTitle: "Talk to the host.",
-    contactsBody: "Special requirements, before your visit or during your stay.",
+    contactsBody: "Questions or special requirements? Message us before your arrival or during your stay.",
     finalEyebrow: "YOUR NEXT STAY STARTS HERE",
     finalTitle: "Book condominio 507 in Bogotá.",
     finalBody: "Tell us your dates and we will confirm availability for Tokyo Plus condominio 507.",
