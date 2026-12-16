@@ -570,9 +570,10 @@ export default function App() {
           <ul className="contact-grid">
             <li className="contact-card">
               <span className="contact-tag">{tx("Español", "Spanish")}</span>
+              <h3 className="contact-name">Alex</h3>
               <a
                 className="wa-chip"
-                href={`https://wa.me/${CONTACTS.es.phone}?text=${encodeURIComponent(tx("Hola, me hospedo en el condominio 507 de Tokyo Plus y tengo una consulta.", "Hi, I'm staying at Tokyo Plus condominio 507 and I have a question."))}`}
+                href={`https://wa.me/${CONTACTS.es.phone}?text=${encodeURIComponent("Hola, me hospedo en el condominio 507 de Tokyo Plus y tengo una consulta.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -586,6 +587,7 @@ export default function App() {
             </li>
             <li className="contact-card">
               <span className="contact-tag">English</span>
+              <h3 className="contact-name">Bob</h3>
               <a
                 className="wa-chip"
                 href={`https://wa.me/${CONTACTS.en.phone}?text=${encodeURIComponent("Hi, I'm staying at Tokyo Plus condominio 507 and I have a question.")}`}
