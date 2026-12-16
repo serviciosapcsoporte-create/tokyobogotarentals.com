@@ -263,7 +263,7 @@ export default function App() {
           </label>
           <a
             className="btn btn-primary btn-sm"
-            href={waLink(c.bookingDirectMessage, locale)}
+            href={`https://wa.me/${HOSPITRI_WHATSAPP.phone}?text=${encodeURIComponent(c.bookingDirectMessage)}`}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -427,7 +427,7 @@ export default function App() {
             <p className="eyebrow">{c.trustEyebrow}</p>
             <h2 id="trust-title">{c.trustTitle}</h2>
             <p className="section-intro">{c.trustBody}</p>
-            <a className="btn btn-outline" href={waLink(c.bookingDirectMessage, locale)} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn-outline" href={`https://wa.me/${HOSPITRI_WHATSAPP.phone}?text=${encodeURIComponent(c.bookingDirectMessage)}`} target="_blank" rel="noopener noreferrer">
               {c.trustDirect} <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -543,14 +543,14 @@ export default function App() {
             <div className="faq-contact-actions">
               <a
                 className="wa-chip"
-                href={waLink(c.bookingDirectMessage, locale)}
+                href={`https://wa.me/${HOSPITRI_WHATSAPP.phone}?text=${encodeURIComponent(c.bookingDirectMessage)}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <WhatsAppIcon className="wa-chip-icon" />
                 <span className="wa-chip-copy">
                   <strong>WhatsApp</strong>
-                  <span>{contact.display}</span>
+                  <span>{HOSPITRI_WHATSAPP.display}</span>
                 </span>
               </a>
               {contact.email ? (
@@ -572,14 +572,14 @@ export default function App() {
               <span className="contact-tag">{tx("Español", "Spanish")}</span>
               <a
                 className="wa-chip"
-                href={waLink(copy.es.bookingDirectMessage, "es")}
+                href={`https://wa.me/${HOSPITRI_WHATSAPP.phone}?text=${encodeURIComponent(copy.es.bookingDirectMessage)}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <WhatsAppIcon className="wa-chip-icon" />
                 <span className="wa-chip-copy">
                   <strong>WhatsApp</strong>
-                  <span>{CONTACTS.es.display}</span>
+                  <span>{HOSPITRI_WHATSAPP.display}</span>
                 </span>
               </a>
               <p className="contact-note">{tx("Reservas y consultas en español.", "Bookings and questions in Spanish.")}</p>
@@ -588,14 +588,14 @@ export default function App() {
               <span className="contact-tag">English</span>
               <a
                 className="wa-chip"
-                href={waLink(copy.en.bookingDirectMessage, "en")}
+                href={`https://wa.me/${HOSPITRI_WHATSAPP.phone}?text=${encodeURIComponent(copy.en.bookingDirectMessage)}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <WhatsAppIcon className="wa-chip-icon" />
                 <span className="wa-chip-copy">
                   <strong>WhatsApp</strong>
-                  <span>{CONTACTS.en.display}</span>
+                  <span>{HOSPITRI_WHATSAPP.display}</span>
                 </span>
               </a>
               <a className="contact-link" href={`mailto:${CONTACTS.en.email}`}>{CONTACTS.en.email}</a>
@@ -638,12 +638,12 @@ export default function App() {
           <div className="whatsapp-badge">
             <WhatsAppIcon className="whatsapp-icon" />
             <span className="whatsapp-name">WhatsApp</span>
-            <span className="whatsapp-number">{contact.display}</span>
+            <span className="whatsapp-number">{HOSPITRI_WHATSAPP.display}</span>
           </div>
-          <a href={waLink(c.finalBody, locale)} target="_blank" rel="noopener noreferrer">
+          <a href={`https://wa.me/${HOSPITRI_WHATSAPP.phone}?text=${encodeURIComponent(c.finalBody)}`} target="_blank" rel="noopener noreferrer">
             {isEs ? "Escríbenos por WhatsApp" : "Message us on WhatsApp"}
           </a>
-          <a href={waLink(c.bookingDirectMessage, locale)} target="_blank" rel="noopener noreferrer">{c.trustDirect}</a>
+          <a href={`https://wa.me/${HOSPITRI_WHATSAPP.phone}?text=${encodeURIComponent(c.bookingDirectMessage)}`} target="_blank" rel="noopener noreferrer">{c.trustDirect}</a>
         </div>
         <p className="footer-rights">© {new Date().getFullYear()} {c.footerRights}</p>
       </footer>
@@ -670,7 +670,7 @@ export default function App() {
 
 <a
         className="floating-whatsapp"
-        href={waLink(c.finalBody, locale)}
+        href={`https://wa.me/${HOSPITRI_WHATSAPP.phone}?text=${encodeURIComponent(c.finalBody)}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={isEs ? "Contactar a Tokyo Plus por WhatsApp" : "Contact Tokyo Plus on WhatsApp"}
