@@ -583,7 +583,7 @@ export default function App() {
                   <span>{CONTACTS.es.display}</span>
                 </span>
               </a>
-              <p className="contact-note">Novedades, preguntas o requisitos durante tu estadía.</p>
+              <p className="contact-note">Requisitos especiales, antes de tu visita o durante tu estadía.</p>
             </li>
             <li className="contact-card">
               <span className="contact-tag">English</span>
@@ -601,7 +601,7 @@ export default function App() {
                 </span>
               </a>
               <a className="contact-link" href={`mailto:${CONTACTS.en.email}`}>{CONTACTS.en.email}</a>
-              <p className="contact-note">Updates, questions or requirements during your stay.</p>
+              <p className="contact-note">Special requirements, before your visit or during your stay.</p>
             </li>
           </ul>
         </section>
