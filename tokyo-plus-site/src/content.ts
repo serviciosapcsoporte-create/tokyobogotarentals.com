@@ -29,6 +29,12 @@ export const CONTACTS = {
   },
 } as const;
 
+/** WhatsApp de Hospitri (mostrado en el hero). */
+export const HOSPITRI_WHATSAPP = {
+  phone: "17872939927",
+  display: "+1 (787) 293-9927",
+} as const;
+
 export const contactFor = (locale: Locale) => CONTACTS[locale];
 
 export const SITE = {

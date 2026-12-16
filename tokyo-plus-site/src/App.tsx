@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   ADDRESS,
   CONTACTS,
+  HOSPITRI_WHATSAPP,
   MAPS_DIRECTIONS_URL,
   MAPS_EMBED_URL,
   MAPS_URL,
@@ -348,14 +349,14 @@ export default function App() {
 
                   <a
                     className="wa-chip"
-                    href={waLink(c.bookingDirectMessage, locale)}
+                    href={`https://wa.me/${HOSPITRI_WHATSAPP.phone}?text=${encodeURIComponent(c.bookingDirectMessage)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <WhatsAppIcon className="wa-chip-icon" />
                     <span className="wa-chip-copy">
                       <strong>{tx("Chat por WhatsApp", "WhatsApp chat")}</strong>
-                      <span>{contact.display}</span>
+                      <span>{HOSPITRI_WHATSAPP.display}</span>
                     </span>
                   </a>
                 </div>
