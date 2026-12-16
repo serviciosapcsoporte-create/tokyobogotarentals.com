@@ -572,34 +572,34 @@ export default function App() {
               <span className="contact-tag">{tx("Español", "Spanish")}</span>
               <a
                 className="wa-chip"
-                href={`https://wa.me/${HOSPITRI_WHATSAPP.phone}?text=${encodeURIComponent(copy.es.bookingDirectMessage)}`}
+                href={`https://wa.me/${CONTACTS.es.phone}?text=${encodeURIComponent(tx("Hola, me hospedo en el condominio 507 de Tokyo Plus y tengo una consulta.", "Hi, I'm staying at Tokyo Plus condominio 507 and I have a question."))}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <WhatsAppIcon className="wa-chip-icon" />
                 <span className="wa-chip-copy">
                   <strong>WhatsApp</strong>
-                  <span>{HOSPITRI_WHATSAPP.display}</span>
+                  <span>{CONTACTS.es.display}</span>
                 </span>
               </a>
-              <p className="contact-note">{tx("Reservas y consultas en español.", "Bookings and questions in Spanish.")}</p>
+              <p className="contact-note">Novedades, preguntas o requisitos durante tu estadía.</p>
             </li>
             <li className="contact-card">
               <span className="contact-tag">English</span>
               <a
                 className="wa-chip"
-                href={`https://wa.me/${HOSPITRI_WHATSAPP.phone}?text=${encodeURIComponent(copy.en.bookingDirectMessage)}`}
+                href={`https://wa.me/${CONTACTS.en.phone}?text=${encodeURIComponent("Hi, I'm staying at Tokyo Plus condominio 507 and I have a question.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <WhatsAppIcon className="wa-chip-icon" />
                 <span className="wa-chip-copy">
                   <strong>WhatsApp</strong>
-                  <span>{HOSPITRI_WHATSAPP.display}</span>
+                  <span>{CONTACTS.en.display}</span>
                 </span>
               </a>
               <a className="contact-link" href={`mailto:${CONTACTS.en.email}`}>{CONTACTS.en.email}</a>
-              <p className="contact-note">{tx("Reservas y consultas en inglés.", "Bookings and questions in English.")}</p>
+              <p className="contact-note">Updates, questions or requirements during your stay.</p>
             </li>
           </ul>
         </section>

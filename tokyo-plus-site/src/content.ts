@@ -699,8 +699,8 @@ export const copy = {
     ],
 
     contactsEyebrow: "CONTACTOS",
-    contactsTitle: "Habla directo con Tokyo Plus.",
-    contactsBody: "Reserva con Hospitri o escribe por WhatsApp con tus fechas de llegada y salida. Te responde el equipo de Tokyo Plus.",
+    contactsTitle: "Habla con el anfitrión.",
+    contactsBody: "Para novedades, preguntas o requisitos durante tu estadía, escríbenos por WhatsApp.",
     finalEyebrow: "TU PRÓXIMA ESTADÍA EMPIEZA AQUÍ",
     finalTitle: "Reserva el condominio 507 en Bogotá.",
     finalBody: "Cuéntanos tus fechas y te confirmamos disponibilidad del condominio 507 de Tokyo Plus.",
@@ -1009,8 +1009,8 @@ export const copy = {
     ],
 
     contactsEyebrow: "CONTACTS",
-    contactsTitle: "Talk to Tokyo Plus directly.",
-    contactsBody: "Book with Hospitri or message us on WhatsApp with your check-in and check-out dates. The Tokyo Plus team replies.",
+    contactsTitle: "Talk to the host.",
+    contactsBody: "For updates, questions or requirements during your stay, message us on WhatsApp.",
     finalEyebrow: "YOUR NEXT STAY STARTS HERE",
     finalTitle: "Book condominio 507 in Bogotá.",
     finalBody: "Tell us your dates and we will confirm availability for Tokyo Plus condominio 507.",
