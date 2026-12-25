@@ -443,6 +443,8 @@ export const copy = {
           "Caja fuerte y espacio de guardado",
         ],
         src: "images/507/aparta-studio-507-dormitorio-cama-queen.webp",
+        srcSet: "images/507/aparta-studio-507-dormitorio-cama-queen-800w.webp 800w, images/507/aparta-studio-507-dormitorio-cama-queen.webp 1600w",
+        sizes: "(min-width: 1024px) 50vw, 100vw",
         alt: "Dormitorio del condominio 507 con cama queen, espejo y ventanal en Tokyo Plus, Chicó Norte, Bogotá",
       },
       {
@@ -460,6 +462,8 @@ export const copy = {
           "Jarra de agua purificada",
         ],
         src: "images/507/aparta-studio-507-cocina-equipada.webp",
+        srcSet: "images/507/aparta-studio-507-cocina-equipada-800w.webp 800w, images/507/aparta-studio-507-cocina-equipada.webp 1600w",
+        sizes: "(min-width: 1024px) 50vw, 100vw",
         alt: "Cocina equipada del condominio 507 con lavadora-secadora, nevera y microondas en Tokyo Plus, Bogotá",
       },
       {
@@ -475,6 +479,8 @@ export const copy = {
           "Fruta fresca de bienvenida",
         ],
         src: "images/507/aparta-studio-507-comedor-dos-personas.webp",
+        srcSet: "images/507/aparta-studio-507-comedor-dos-personas-800w.webp 800w, images/507/aparta-studio-507-comedor-dos-personas.webp 1600w",
+        sizes: "(min-width: 1024px) 50vw, 100vw",
         alt: "Comedor para dos personas con mesa redonda, TV y espejo en el condominio 507, Chicó Norte, Bogotá",
       },
       {
@@ -490,6 +496,8 @@ export const copy = {
           "Lavandería y parqueadero (cargo adicional)",
         ],
         src: "images/507/tokyo-plus-recepcion-lobby.webp",
+        srcSet: "images/507/tokyo-plus-recepcion-lobby-800w.webp 800w, images/507/tokyo-plus-recepcion-lobby.webp 1600w",
+        sizes: "(min-width: 1024px) 50vw, 100vw",
         alt: "Recepción y lobby de Tokyo Plus con sofá azul y sala de espera en Chicó Norte, Bogotá",
       },
       {
@@ -755,6 +763,8 @@ export const copy = {
           "Safe and storage space",
         ],
         src: "images/507/aparta-studio-507-dormitorio-cama-queen.webp",
+        srcSet: "images/507/aparta-studio-507-dormitorio-cama-queen-800w.webp 800w, images/507/aparta-studio-507-dormitorio-cama-queen.webp 1600w",
+        sizes: "(min-width: 1024px) 50vw, 100vw",
         alt: "Bedroom of condominio 507 with a queen bed, mirror and window at Tokyo Plus, Chicó Norte, Bogotá",
       },
       {
@@ -772,6 +782,8 @@ export const copy = {
           "Purified water pitcher",
         ],
         src: "images/507/aparta-studio-507-cocina-equipada.webp",
+        srcSet: "images/507/aparta-studio-507-cocina-equipada-800w.webp 800w, images/507/aparta-studio-507-cocina-equipada.webp 1600w",
+        sizes: "(min-width: 1024px) 50vw, 100vw",
         alt: "Equipped kitchen of condominio 507 with washer-dryer, fridge and microwave at Tokyo Plus, Bogotá",
       },
       {
@@ -787,6 +799,8 @@ export const copy = {
           "Fresh welcome fruit",
         ],
         src: "images/507/aparta-studio-507-comedor-dos-personas.webp",
+        srcSet: "images/507/aparta-studio-507-comedor-dos-personas-800w.webp 800w, images/507/aparta-studio-507-comedor-dos-personas.webp 1600w",
+        sizes: "(min-width: 1024px) 50vw, 100vw",
         alt: "Dining area for two with a round table, TV and mirror in condominio 507, Chicó Norte, Bogotá",
       },
       {
@@ -802,6 +816,8 @@ export const copy = {
           "Laundry and parking (additional fee)",
         ],
         src: "images/507/tokyo-plus-recepcion-lobby.webp",
+        srcSet: "images/507/tokyo-plus-recepcion-lobby-800w.webp 800w, images/507/tokyo-plus-recepcion-lobby.webp 1600w",
+        sizes: "(min-width: 1024px) 50vw, 100vw",
         alt: "Tokyo Plus reception and lobby with a blue sofa and waiting area in Chicó Norte, Bogotá",
       },
       {

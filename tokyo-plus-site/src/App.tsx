@@ -103,14 +103,14 @@ function setMeta(selector: string, content: string, attr: "name" | "property" = 
 
 
 
-type Showcase = { id: string; eyebrow: string; title: string; body: string; items: readonly string[]; src: string; alt: string };
+type Showcase = { id: string; eyebrow: string; title: string; body: string; items: readonly string[]; src: string; alt: string; srcSet?: string; sizes?: string };
 
 function ShowcaseBlock({ block, onOpen, reverse }: { block: Showcase; onOpen: () => void; reverse: boolean }) {
   return (
     <section className={`section showcase${reverse ? " is-reverse" : ""}`} id={`bloque-${block.id}`} aria-labelledby={`showcase-${block.id}-title`}>
       <div className="showcase-inner">
         <button type="button" className="showcase-media" onClick={onOpen} aria-label={`Ampliar imagen: ${block.title}`}>
-          <img src={block.src} alt={block.alt} loading="lazy" decoding="async" width={1600} height={1067} />
+          <img src={block.src} srcSet={block.srcSet} sizes={block.sizes} alt={block.alt} loading="lazy" decoding="async" width={1600} height={1200} />
           <span className="showcase-zoom" aria-hidden="true">+</span>
         </button>
         <div className="showcase-copy">
@@ -287,7 +287,7 @@ export default function App() {
           <figure className="hero-media">
             <img
               src="images/507/hero-tokyo-plus-edificio-atardecer-1000x1000.webp"
-              srcSet="images/507/hero-tokyo-plus-edificio-atardecer-1000x1000.webp 1000w, images/507/hero-tokyo-plus-edificio-atardecer-1600x1600.webp 1600w"
+              srcSet="images/507/hero-tokyo-plus-edificio-atardecer-800x800.webp 800w, images/507/hero-tokyo-plus-edificio-atardecer-1000x1000.webp 1000w, images/507/hero-tokyo-plus-edificio-atardecer-1600x1600.webp 1600w"
               sizes="(min-width: 1024px) 700px, 100vw"
               alt={tx(HERO_ALT_ES, HERO_ALT_EN)}
               width={1000}
