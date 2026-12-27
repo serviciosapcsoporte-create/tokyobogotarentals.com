@@ -24,13 +24,13 @@
   /* --- paleta corporativa (HEX exactos del sitio actual) --- */
   --color-primary: #2F2E2E;
   --color-secondary: #E55C5E;
-  --color-accent: #dc2626;
+  --color-accent: #C81E1E;
   --color-accent-dark: #9C2426;
   --color-accent-soft: #FCEBEB;
   --color-bg: #F1F0EF;
   --color-surface: #FFFFFF;
   --color-text: #2F2E2E;
-  --color-text-muted: #767574;
+  --color-text-muted: #666564;
   --color-border: #E0DFDF;
   --color-neutral-500: #8F8F8F;
 
@@ -1141,23 +1141,23 @@ h3 { font-size: 1.15rem; }
 .whatsapp-name { color: #F4B8B9; }
 .whatsapp-number { color: #fff; }
 .footer-line { color: #fff; font-family: var(--font-display); font-size: 1rem; }
-.footer-rights { padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / 14%); color: #8F8F8F; font-size: 0.72rem; }
+.footer-rights { padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / 14%); color: #BDBDBB; font-size: 0.72rem; }
 
 /* Marca de agua del creador */
 .site-watermark {
   margin: 0;
   padding: 0.85rem 1rem 1.1rem;
   background: #252424;
-  color: rgb(255 255 255 / 42%);
+  color: rgb(255 255 255 / 72%);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-align: center;
 }
 .site-watermark a {
-  color: rgb(255 255 255 / 72%);
+  color: rgb(255 255 255 / 88%);
   font-weight: 700;
   text-decoration: none;
-  border-bottom: 1px solid rgb(255 255 255 / 24%);
+  border-bottom: 1px solid rgb(255 255 255 / 40%);
   transition: color 140ms ease, border-color 140ms ease;
 }
 .site-watermark a:hover { color: #fff; border-color: rgb(255 255 255 / 60%); }
