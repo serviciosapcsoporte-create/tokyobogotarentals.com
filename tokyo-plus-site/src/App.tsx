@@ -448,7 +448,7 @@ export default function App() {
               const meta = [review.location, stay].filter(Boolean).join(" · ");
               return (
                 <li className="review-card" key={review.name}>
-                  <p className="review-stars" aria-label={isEs ? `${review.stars} de 5 estrellas` : `${review.stars} out of 5 stars`}>
+                  <p className="review-stars" role="img" aria-label={isEs ? `${review.stars} de 5 estrellas` : `${review.stars} out of 5 stars`}>
                     <span aria-hidden="true">{stars}</span>
                   </p>
                   <blockquote className="review-text">"{review.text}"</blockquote>
